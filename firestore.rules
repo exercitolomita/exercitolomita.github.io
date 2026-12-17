@@ -31,17 +31,18 @@ service cloud.firestore {
     function pat() { return linked() ? myEf().get('patente', '') : ''; }
     function mySet() { return linked() ? myEf().get('setor', '') : ''; }
     function myEq() { return linked() ? myEf().get('equipe', '—') : '—'; }
-    function isUnit(e) { return e in ['Operacional', 'COE', 'GOE', 'EAGLE', 'ETROM']; }
+    function isUnit(e) { return e in ['ETROM', 'GATS']; }
+    function agendaGeral() { return isGeneralEB() || (hasProfile() && papel() != 'pendente' && me().get('agenda', false) == true); }
     // quem pode registrar no cronograma de cada escopo
     function canAgenda(e) {
-      return (e == 'geral' && (isGeneralEB() || (hasProfile() && papel() != 'pendente' && me().get('agenda', false) == true)))
-        || (e == 'reg1' && pat() == 'TEN-GEN' && !isUnit(myEq()) && mySet() in ['SUL', 'TERRA', 'PAPA'])
-        || (e == 'reg2' && pat() == 'TEN-GEN' && !isUnit(myEq()) && mySet() in ['CENTRO', 'NORTE', 'LESTE'])
-        || (e == 'ops' && pat() == 'TEN-GEN' && isUnit(myEq()))
+      return (e == 'geral' && agendaGeral())
+        || (e == 'reg1' && pat() == 'TEN-GEN' && mySet() in ['SUL', 'TERRA', 'PAPA'])
+        || (e == 'reg2' && pat() == 'TEN-GEN' && mySet() in ['CENTRO', 'NORTE', 'LESTE'])
+        || (e == 'reg3' && pat() == 'TEN-GEN' && mySet() in ['COE', 'GOIE', 'EAGLE'])
         || (setorValido(e) && pat() == 'MAJ-GEN' && mySet() == e)
-        || (isUnit(e) && pat() == 'MAJ-GEN' && myEq() == e);
+        || (isUnit(e) && (agendaGeral() || (pat() == 'MAJ-GEN' && myEq() == e)));
     }
-    function setorValido(s) { return s in ['SUL', 'TERRA', 'PAPA', 'CENTRO', 'NORTE', 'LESTE', 'S.I.E.P']; }
+    function setorValido(s) { return s in ['SUL', 'TERRA', 'PAPA', 'CENTRO', 'NORTE', 'LESTE', 'COE', 'GOIE', 'EAGLE', 'S.I.E.P']; }
 
     // ---------- Contas de acesso ----------
     match /usuarios/{uid} {
@@ -117,7 +118,7 @@ service cloud.firestore {
       // aprovar ou abrir exoneração: líder do setor (1º Comando) ou Alto Comando
       // anotações: qualquer comando
       allow update: if isAlto() || leaderOf(resource.data.setor)
-        || (isComando() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notas']));
+        || (isComando() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notas', 'check']));
       allow delete: if isAlto();
     }
 
@@ -176,6 +177,34 @@ service cloud.firestore {
         && request.resource.data.tipo in ['individual', 'setor', 'comandos', 'alto']
         && (request.resource.data.tipo != 'alto' || isAlto());
       allow update, delete: if isAlto() || (signed() && resource.data.criadorUid == request.auth.uid);
+    }
+
+    // ---------- Comunicados do Alto Comando ----------
+    match /comunicados/{id} {
+      allow read: if resource.data.publico == true || isMilitar();
+      allow write: if isAlto();
+    }
+
+    // ---------- Condecorações (Federal e Generais Adjuntos) ----------
+    match /honrarias/{id} {
+      allow read: if true;
+      allow write: if isGeneralEB();
+    }
+
+    // ---------- Torneios ----------
+    match /torneios/{id} {
+      allow read: if true;
+      allow write: if isAlto();
+    }
+    match /sobrevivencia/{id} {
+      allow read: if true;
+      allow write: if isAlto();
+    }
+
+    // ---------- Configuração do mandato ----------
+    match /config/{id} {
+      allow read: if true;
+      allow write: if isGeneralEB();
     }
   }
 }
