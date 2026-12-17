@@ -34,7 +34,7 @@ service cloud.firestore {
       allow read: if isMilitar();
       allow create, delete: if isComando();
       allow update: if isComando()
-        || (isMilitar() && myMilitar() == id
+        || (isMilitar() && myMilitar() != '' && myMilitar() == id
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['emServico', 'servicoPor']));
     }
 
@@ -43,7 +43,7 @@ service cloud.firestore {
       allow read: if isMilitar();
       allow delete: if isComando();
       allow create, update: if isComando()
-        || (isMilitar() && request.resource.data.mid == myMilitar()
+        || (isMilitar() && myMilitar() != '' && request.resource.data.mid == myMilitar()
             && (resource == null || resource.data.mid == myMilitar()));
     }
 
