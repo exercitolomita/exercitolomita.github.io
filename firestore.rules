@@ -15,7 +15,9 @@ service cloud.firestore {
     }
     function me() { return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data; }
     function papel() { return hasProfile() ? me().papel : 'nenhum'; }
-    function isAlto()    { return isOwnerEmail() || papel() == 'alto'; }
+    // administração geral: o e-mail do Exército e as contas que ele marcar como admin
+    function isAdmin()   { return isOwnerEmail() || (hasProfile() && me().get('admin', false) == true); }
+    function isAlto()    { return isAdmin() || papel() == 'alto'; }
     function isComando() { return isAlto() || papel() == 'comando'; }
     function isMilitar() { return isComando() || papel() == 'militar'; }
     function myMilitar() { return hasProfile() && ('militarId' in me()) ? me().militarId : ''; }
@@ -28,7 +30,7 @@ service cloud.firestore {
         : (myEf().funcao == '3º Comando' ? 'c3' : 'x'));
     }
     function isCED() { return isAlto() || (hasProfile() && papel() != 'pendente' && ('ced' in me()) && me().ced == true); }
-    function isGeneralEB() { return isOwnerEmail() || (linked() && myEf().get('patente', '') in ['FEDERAL', 'GEN-ADJ']); }
+    function isGeneralEB() { return isAdmin() || (linked() && myEf().get('patente', '') in ['FEDERAL', 'GEN-ADJ']); }
     function pat() { return linked() ? myEf().get('patente', '') : ''; }
     function mySet() { return linked() ? myEf().get('setor', '') : ''; }
     function myEq() { return linked() ? myEf().get('equipe', '—') : '—'; }
@@ -52,10 +54,15 @@ service cloud.firestore {
       allow create: if signed() && request.auth.uid == uid
         && (request.resource.data.papel == 'pendente' || isOwnerEmail())
         && request.resource.data.email == request.auth.token.email
-        && request.resource.data.nome is string && request.resource.data.nome.size() <= 40;
+        && request.resource.data.nome is string && request.resource.data.nome.size() <= 40
+        // no cadastro só entram os campos básicos: acessos (CED, agenda, admin, vínculo) quem dá é o comando
+        && request.resource.data.keys().hasOnly(['email', 'nome', 'papel', 'militarId', 'criadoEm'])
+        && request.resource.data.get('militarId', '') == '';
       // só o Alto Comando muda nível e vínculo; a designação para a agenda geral é da Federal ou do General Adjunto
+      // a marca de administração geral só o e-mail do Exército concede ou retira
       allow update: if (isAlto()
-          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['agenda']) || isGeneralEB()))
+          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['agenda']) || isGeneralEB())
+          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['admin']) || isOwnerEmail()))
         // a própria pessoa pode corrigir só o nome no jogo
         || (signed() && request.auth.uid == uid
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nome'])
