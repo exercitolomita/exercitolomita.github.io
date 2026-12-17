@@ -182,7 +182,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}.toast{bottom:calc(
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--pan2);border:1px solid var(--line)}
 </style>
 <section data-view="alistamento" hidden>
- <div class="wrap ph"><h2>Alistamento</h2><p>O recrutamento acontece todos os dias na Portaria Sul. Preencha sua ficha abaixo: ela gera sua identidade militar provisória e um texto pronto para enviar ao recrutador no Discord.</p></div>
+ <div class="wrap ph"><h2>Alistamento</h2><p>O recrutamento acontece todos os dias na Portaria Sul. Preencha sua ficha abaixo: ela gera sua identidade militar provisória e um texto pronto para enviar ao recrutador no Discord.</p><p style="margin-top:12px"><a href="#recruta" style="color:#d3ad56;font-weight:600">Já passou pelo recrutamento? Faça o cadastro do recruta →</a></p></div>
  <div class="wrap" style="padding-bottom:40px">
   <div class="grid" style="margin:16px 0 24px">
    <div class="card"><h3>Horários de recrutamento</h3><div id="recH"></div><p class="small mute" style="margin:8px 0 0">Local: Portaria Sul · todos os dias</p></div>
@@ -224,6 +224,60 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}.toast{bottom:calc(
 
 <style>.dq{display:grid;gap:12px}.dq .card{padding:14px 16px}.acc{background:var(--pan2);border-radius:12px;border:1px solid var(--line)}.acc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;font:800 22px var(--dsp);min-height:52px}.acc summary::-webkit-details-marker{display:none}.acc summary::after{content:"+";font-size:26px;color:var(--br)}.acc[open] summary::after{content:"–"}.acc summary span{font:500 13px "IBM Plex Sans";color:var(--mute);margin-left:auto}.acc .ag{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));padding:0 12px 14px}.dq b{font:700 19px var(--dsp);display:block}.pen{font-size:13px;color:var(--red);font-weight:600}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}@media(max-width:820px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px;scroll-snap-type:x proximity}.tabs button{flex:none;scroll-snap-align:start}}.tabs button{min-height:40px}.tabs button[aria-selected=true]{background:var(--ol2);color:#f3ecd3;border-color:var(--ol2)}</style>
+<style>
+.trs{list-style:none;margin:18px 0 22px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.trs li{background:var(--pan);border:1px solid var(--line);border-top:4px solid var(--br);border-radius:var(--r);padding:12px 14px}
+.trs b{display:block;font:800 19px var(--dsp);margin-bottom:2px}.trs span{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.trs{grid-template-columns:1fr 1fr}}
+.pcs{display:grid;gap:12px}
+.pc{background:var(--pan);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.pc.ab{border-left:5px solid var(--warn)}.pc.ok{border-left:5px solid var(--ok)}.pc.no{border-left:5px solid var(--red)}
+.pch{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.pch b{display:block;font:800 21px var(--dsp);line-height:1.1}
+.pcd{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:8px;margin:12px 0}
+.pcd div{background:var(--pan2);border-radius:8px;padding:8px 10px}.pcd dt{font-size:12px;font-weight:600;color:var(--mute)}.pcd dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.nts{margin:8px 0;border-left:3px solid var(--line);padding-left:10px}.nts p{margin:0 0 6px;font-size:14px}.nts small{color:var(--mute)}
+.ntr{display:flex;gap:8px;margin-top:8px}.ntr input{flex:1}
+.pca{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);align-items:center}
+.jus{white-space:pre-wrap;background:var(--pan2);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:15px}
+.vg{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0}
+@media(max-width:760px){.vg{grid-template-columns:1fr}}
+.vg>div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--pan)}
+.vg h4{margin:0 0 2px;font:700 16px var(--dsp)}.vg .who{font-size:13px;color:var(--mute);margin-bottom:6px}
+.vg input{margin:6px 0}
+.chn{background:var(--pan2);border-radius:8px;padding:12px;margin-top:10px}
+.rcok .big{font:800 30px var(--dsp);letter-spacing:1px}
+.mono{font-family:"IBM Plex Mono",monospace}
+</style>
+<section data-view="recruta" hidden>
+ <div class="wrap ph"><h2>Cadastro do recruta</h2><p>Para quem acabou de passar pelo recrutamento. Preencha junto com o recrutador: o cadastro fica em observação até o líder do setor validar a sua entrada.</p></div>
+ <div class="wrap" style="padding-bottom:40px">
+  <ol class="trs">
+   <li><b>1. Cadastro</b><span>Você informa seus dados e quem conduziu o seu recrutamento.</span></li>
+   <li><b>2. Observação</b><span>Os comandos acompanham a sua conduta durante a triagem.</span></li>
+   <li><b>3. Validação</b><span>O líder do setor aprova a sua entrada ou abre a exoneração.</span></li>
+   <li><b>4. Efetivo</b><span>Aprovado, você entra no efetivo do setor como Recruta.</span></li>
+  </ol>
+  <div class="two">
+   <form class="card" id="fRc" autocomplete="off">
+    <h3>Seus dados</h3>
+    <div class="fg">
+     <div><label for="rcQ">Nome no RP (QRA)</label><input id="rcQ" required maxlength="40" placeholder="Ex.: João Silva"></div>
+     <div><label for="rcG">Tratamento</label><select id="rcG"><option value="M">Sr. (masculino)</option><option value="F">Sra. (feminina)</option></select></div>
+     <div><label for="rcI">ID do Discord</label><input id="rcI" required inputmode="numeric" maxlength="20" placeholder="Ex.: 123456789012345678"></div>
+     <div><label for="rcU">Usuário do Discord (opcional)</label><input id="rcU" maxlength="40" placeholder="Ex.: joaosilva"></div>
+     <div><label for="rcR">Quem está conduzindo seu recrutamento</label><input id="rcR" required maxlength="40" placeholder="Ex.: [SGT] Larissa Prado"></div>
+     <div><label for="rcS">Setor</label><select id="rcS"></select></div>
+     <div class="full"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:500"><input type="checkbox" id="rcK" style="width:22px;min-height:22px;margin-top:2px" required> Confirmo que os dados estão corretos e que o recrutador está acompanhando este cadastro.</label></div>
+    </div>
+    <details style="margin-top:12px"><summary class="small" style="cursor:pointer;font-weight:600">Como encontrar o ID do Discord</summary><p class="small mute" style="margin:8px 0 0">No Discord, abra Configurações do usuário › Avançado e ative o Modo de desenvolvedor. Depois clique no seu nome ou na sua foto e escolha <b>Copiar ID do usuário</b>. É um número de 17 a 20 dígitos.</p></details>
+    <p class="small" id="rcErr" style="color:var(--red);min-height:1em;margin:10px 0 0"></p>
+    <div class="row" style="margin-top:6px"><button class="pri" type="submit" id="rcB">Enviar para a triagem</button></div>
+   </form>
+   <div class="card rcok" id="rcOk"><h3>Depois do envio</h3><p class="mute" style="margin:0">Aqui aparece o seu protocolo. Guarde o número e informe ao recrutador. Enquanto estiver em observação, siga as regras da doutrina: a sua conduta faz parte da triagem.</p></div>
+  </div>
+ </div>
+</section>
 <section data-view="doutrina" hidden>
  <div class="wrap ph"><h2>Doutrina do Exército</h2><p>Baseada no material de estudo oficial do mandato Semideus Master e nas regras do Exército publicadas no Discord do OneState. As regras do Exército complementam as regras do jogo e não as substituem.</p></div>
  <div class="wrap" style="padding-bottom:40px">
@@ -423,6 +477,17 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--pan);col
    <div class="kb" id="kb" style="margin-top:12px"></div>
   </div>
 
+  <div data-tab="triagem" hidden>
+   <div class="row" style="justify-content:space-between;align-items:flex-end;gap:14px"><div style="min-width:200px"><label for="tgS">Setor</label><select id="tgS"></select></div><p class="small mute" style="margin:0;max-width:620px;flex:1">Recrutas cadastrados ficam em observação. Qualquer comando pode anotar a conduta. O 1º Comando do setor (ou o Alto Comando) aprova a entrada no efetivo ou abre a exoneração.</p></div>
+   <h3 style="margin:18px 0 10px">Em observação</h3><div id="tgL" class="pcs"></div>
+   <h3 style="margin:24px 0 10px">Decididos</h3><div id="tgD"></div>
+  </div>
+
+  <div data-tab="exoneracoes" hidden>
+   <div class="row" style="gap:14px;align-items:flex-end"><div style="min-width:180px"><label for="xS">Setor</label><select id="xS"></select></div><div style="min-width:180px"><label for="xF">Situação</label><select id="xF"><option value="ab">Em apreciação</option><option value="fim">Concluídos</option><option value="">Todos</option></select></div><p class="small mute" style="margin:0;max-width:520px;flex:1">Cada processo recebe o parecer dos três comandos do setor (1º, 2º e 3º Comando). Com os pareceres completos, pelo menos um Alto Comando chancela ou não a exoneração.</p></div>
+   <div id="xL" class="pcs" style="margin-top:16px"></div>
+  </div>
+
   <div data-tab="geradores" hidden>
    <div class="two">
     <div class="card"><label for="gS">Gerador</label><select id="gS"></select><form id="gF" class="fg" style="margin-top:12px"></form></div>
@@ -441,11 +506,20 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--pan);col
  <div class="small">Portal não oficial de apoio ao comando, baseado no material de estudo oficial (mandato Semideus Master) e nas regras públicas do OneState RP. Entrar no Discord oficial do Exército é obrigatório.</div>
 </div></footer>
 
+<dialog id="dX"><form id="xFm" method="dialog">
+ <h3>Abrir exoneração</h3>
+ <p id="xInfo" class="mute" style="margin-top:0"></p>
+ <label for="xJ">Justificativa</label><textarea id="xJ" required maxlength="1200" style="min-height:140px" placeholder="Descreva o motivo com fatos: o que aconteceu, quando e quem presenciou."></textarea>
+ <p class="small mute">A justificativa vai para a aba Exonerações. Os três comandos do setor dão parecer e pelo menos um Alto Comando chancela.</p>
+ <p id="xErr" class="small" style="color:var(--red);min-height:1em"></p>
+ <div class="row" style="justify-content:flex-end"><button type="button" id="xCan">Cancelar</button><button class="pri" type="submit">Abrir processo</button></div>
+</form></dialog>
 <dialog id="dE"><form id="eF" method="dialog">
  <h3 id="eTi">Militar</h3>
  <div class="fg">
   <div><label for="fQ">QRA</label><input id="fQ" required maxlength="40"></div>
   <div><label for="fD">Discord</label><input id="fD" maxlength="40"></div>
+  <div><label for="fDi">ID do Discord</label><input id="fDi" inputmode="numeric" maxlength="20"></div>
   <div><label for="fP">Patente</label><select id="fP"></select></div>
   <div><label for="fS">Setor</label><select id="fS"></select></div>
   <div><label for="fE">Equipe</label><select id="fE"></select></div>
@@ -743,10 +817,10 @@ $('#aSend').addEventListener('click',async()=>{if(!alTxt){toast('Gere a ficha pr
  try{await Promise.race([S.db.collection('recrutamento').doc().set(d),new Promise((_,rj)=>setTimeout(()=>rj({code:'timeout'}),15000))]);alSent=true;b.textContent='Ficha enviada';toast('Ficha enviada ao recrutamento. Aguarde o contato no Discord.')}catch(e){b.disabled=false;b.textContent='Enviar ao recrutamento';toast(e&&e.code==='timeout'?'A conexão está lenta e o envio não foi confirmado. Copie o texto e mande ao recrutador.':'Não foi possível enviar. Copie o texto e mande ao recrutador.')}});
 
 /* ---------- PAINEL DO COMANDO ---------- */
-const S={db:null,ro:false,ef:[],rec:[],oc:[],pres:{},ponto:{},loaded:false};
+const S={db:null,ro:false,ef:[],rec:[],oc:[],pres:{},ponto:{},tri:[],exo:[],loaded:false};
 $('#me').value=LS.get('me','');$('#me').addEventListener('input',()=>LS.set('me',$('#me').value));
 const me=()=>{const v=$('#me').value.trim();if(v)return v;if(S.user){const e=S.profile&&S.profile.militarId?efById(S.profile.militarId):null;return e?nomeM(e):(S.user.displayName||S.user.email||'Comando')}return 'Comando'};
-const TABS=[['acessos','Acessos'],['visao','Visão geral'],['setores','Cadastro por setor'],['efetivo','Efetivo'],['presenca','Presença'],['disciplina','Disciplina'],['recrutamento','Recrutamento'],['geradores','Geradores de texto']];
+const TABS=[['acessos','Acessos'],['visao','Visão geral'],['setores','Cadastro por setor'],['efetivo','Efetivo'],['presenca','Presença'],['disciplina','Disciplina'],['recrutamento','Recrutamento'],['triagem','Triagem'],['exoneracoes','Exonerações'],['geradores','Geradores de texto']];
 let cTab=LS.get('ctab','visao');
 $('#cT').innerHTML=TABS.map(t=>'<button type="button" role="tab" data-k="'+t[0]+'">'+t[1]+'</button>').join('');
 function showTab(){$$('[data-tab]').forEach(d=>d.hidden=d.dataset.tab!==cTab);$$('#cT button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===cTab));LS.set('ctab',cTab)}
@@ -768,7 +842,7 @@ const lastPres=id=>{let l='';for(const [d,doc] of Object.entries(S.pres)){const 
 const repN=(id,days=30)=>S.oc.filter(o=>o.mid===id&&o.tipo==='Reprimida'&&diffDays(o.data,today())<=days).length;
 const advN=(id)=>S.oc.filter(o=>o.mid===id&&o.tipo==='Advertência').length;
 
-function rAll(){rKP();rEf();rPres();rOc();rKb();fillMil();rGen();rPonto();rSet();rUsers()}
+function rAll(){rKP();rEf();rPres();rOc();rKb();fillMil();rGen();rPonto();rSet();rUsers();rTri();rExo()}
 function rKP(){const at=S.ef.filter(e=>e.status==='Ativo'),fe=S.ef.filter(e=>e.status==='Férias'),rc=S.rec.filter(r=>!['Incorporado','Reprovado'].includes(r.etapa));const t=today();const pres=S.pres[t];let pt=0;if(pres&&pres.slots){const set=new Set();for(const k in pres.slots)for(const id in pres.slots[k])if(pres.slots[k][id]===true)set.add(id);pt=set.size}
  const sv=S.ef.filter(e=>e.emServico>0).length;$('#kp').innerHTML=[[at.length,lw(at.length,'militar ativo','militares ativos')],[sv,'em serviço agora'],[pt,lw(pt,'presente hoje','presentes hoje')],[rc.length,lw(rc.length,'candidato em andamento','candidatos em andamento')]].map(k=>'<div class="card"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('');
  const mx=Math.max(1,...SET.map(s=>at.filter(e=>e.setor===s).length));$('#bySet').innerHTML=SET.map(s=>{const n=at.filter(e=>e.setor===s).length;return '<div class="sb"><b>'+s+'</b><div class="bar"><i style="width:'+(n/mx*100)+'%"></i></div><span>'+n+'</span></div>'}).join('');
@@ -784,11 +858,11 @@ function rEf(){const q=$('#eB').value.trim().toLowerCase(),fs=$('#eFs').value,fp
 
 /* diálogo efetivo */
 let edId=null,delArm=false;
-function openEf(id,preSet){edId=id;delArm=false;const e=id?efById(id):{qra:'',discord:'',patente:'REC',setor:preSet||'S.I.E.P',equipe:'—',status:'Ativo',instrutor:'',ingresso:today(),obs:'',genero:'M',funcao:'Efetivo',idJogo:'',recrutador:''};$('#fG').value=e.genero||'M';$('#fF').value=e.funcao||'Efetivo';$('#fJ').value=e.idJogo||'';$('#fR').value=e.recrutador||'';$('#eTi').textContent=id?'Editar militar':'Adicionar militar';$('#fQ').value=e.qra;$('#fD').value=e.discord||'';$('#fP').value=e.patente;$('#fS').value=e.setor;$('#fE').value=e.equipe||'—';$('#fT').value=e.status;$('#fI').value=e.instrutor||'';$('#fN').value=e.ingresso||'';$('#fO').value=e.obs||'';$('#eDel').hidden=!id;$('#eDel').textContent='Excluir';$('#eErr').textContent='';$('#dE').showModal()}
+function openEf(id,preSet){edId=id;delArm=false;const e=id?efById(id):{qra:'',discord:'',patente:'REC',setor:preSet||'S.I.E.P',equipe:'—',status:'Ativo',instrutor:'',ingresso:today(),obs:'',genero:'M',funcao:'Efetivo',idJogo:'',recrutador:''};$('#fG').value=e.genero||'M';$('#fF').value=e.funcao||'Efetivo';$('#fJ').value=e.idJogo||'';$('#fDi').value=e.discordId||'';$('#fR').value=e.recrutador||'';$('#eTi').textContent=id?'Editar militar':'Adicionar militar';$('#fQ').value=e.qra;$('#fD').value=e.discord||'';$('#fP').value=e.patente;$('#fS').value=e.setor;$('#fE').value=e.equipe||'—';$('#fT').value=e.status;$('#fI').value=e.instrutor||'';$('#fN').value=e.ingresso||'';$('#fO').value=e.obs||'';$('#eDel').hidden=!id;$('#eDel').textContent='Excluir';$('#eErr').textContent='';$('#dE').showModal()}
 $('#eAdd').addEventListener('click',()=>openEf(null));
 ['#eT','#eC'].forEach(s=>$(s).addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(b)openEf(b.dataset.ed)}));
 $('#eCan').addEventListener('click',()=>$('#dE').close());
-$('#eF').addEventListener('submit',async e=>{e.preventDefault();const q=$('#fQ').value.trim();if(!q){$('#eErr').textContent='Informe o QRA.';return}const old=edId?efById(edId):null;const base=old?Object.fromEntries(Object.entries(old).filter(([k])=>k!=='id')):{};const d={...base,qra:q,discord:$('#fD').value.trim().replace(/^@/,''),patente:$('#fP').value,setor:$('#fS').value,equipe:$('#fE').value,status:$('#fT').value,genero:$('#fG').value,funcao:$('#fF').value,idJogo:$('#fJ').value.trim(),recrutador:$('#fR').value.trim(),instrutor:$('#fI').value.trim(),ingresso:$('#fN').value,obs:$('#fO').value.trim(),ferFim:old&&old.ferFim||'',atualizadoPor:me(),atualizadoEm:today()};if(d.status!=='Ativo')d.emServico=0;const id=edId||uid();
+$('#eF').addEventListener('submit',async e=>{e.preventDefault();const q=$('#fQ').value.trim();if(!q){$('#eErr').textContent='Informe o QRA.';return}const old=edId?efById(edId):null;const base=old?Object.fromEntries(Object.entries(old).filter(([k])=>k!=='id')):{};const d={...base,qra:q,discord:$('#fD').value.trim().replace(/^@/,''),patente:$('#fP').value,setor:$('#fS').value,equipe:$('#fE').value,status:$('#fT').value,genero:$('#fG').value,funcao:$('#fF').value,idJogo:$('#fJ').value.trim(),discordId:$('#fDi').value.replace(/\D/g,''),recrutador:$('#fR').value.trim(),instrutor:$('#fI').value.trim(),ingresso:$('#fN').value,obs:$('#fO').value.trim(),ferFim:old&&old.ferFim||'',atualizadoPor:me(),atualizadoEm:today()};if(d.status!=='Ativo')d.emServico=0;const id=edId||uid();
  if(await W(()=>S.db.doc('efetivo/'+id).set(d))){$('#dE').close();toast(gw(d,'Militar salvo','Militar salva'));if(old&&old.patente!==d.patente){const up=PT.indexOf(d.patente)>PT.indexOf(old.patente);W(()=>S.db.collection('ocorrencias').doc().set({mid:id,qra:q,tipo:up?'Promoção':'Rebaixamento',motivo:'['+old.patente+'] → ['+d.patente+']',regra:'',prova:'',por:me(),data:today()}))}}});
 $('#eDel').addEventListener('click',async()=>{if(!delArm){delArm=true;$('#eDel').textContent='Clique de novo para excluir';return}if(await W(()=>S.db.doc('efetivo/'+edId).delete())){$('#dE').close();toast('Militar excluído')}});
 
@@ -927,6 +1001,107 @@ async function seedDemo(db){const t=today(),now=Date.now(),H=36e5;const M=[['Raf
 /* conexão com o banco */
 let lt=setTimeout(()=>{if(!S.loaded)setStatus('am','O banco do comando ainda não respondeu. Os dados podem estar desatualizados.')},10000);
 function sub(col,cb){return S.db.collection(col).onSnapshot(s=>{cb(s.docs.map(d=>({id:d.id,...d.data()})));if(!s.metadata.fromCache&&!S.loaded){S.loaded=true;clearTimeout(lt);setStatus('on',S.demo?'Modo demonstração: os dados ficam salvos só neste navegador':S.ro?'Somente leitura':'Banco do comando conectado · dados compartilhados em tempo real')}rAll();refreshMilSel()},e=>{clearTimeout(lt);setStatus('off','Conexão com o banco interrompida. Recarregue a página mais tarde.')})}
+
+/* ---------- TRIAGEM E EXONERAÇÃO ---------- */
+const CMDF=['1º Comando','2º Comando','3º Comando'];
+const myEf=()=>S.profile&&S.profile.militarId?efById(S.profile.militarId):null;
+const cmdsOf=st=>CMDF.map((f,i)=>({k:'c'+(i+1),f,h:S.ef.filter(e=>e.setor===st&&e.funcao===f&&e.status!=='Exonerado')}));
+const isLeader=st=>{const e=myEf();return lvl()>=2&&!!e&&e.setor===st&&e.funcao==='1º Comando'};
+const canDecide=st=>lvl()>=3||isLeader(st);
+const mySlot=st=>{const e=myEf();if(lvl()<2||!e||e.setor!==st)return null;const i=CMDF.indexOf(e.funcao);return i<0?null:'c'+(i+1)};
+const prot=id=>'TRG-'+String(id||'').replace(/^trg_?/,'').slice(-6).toUpperCase();
+const busy=sel=>{const a=document.activeElement;return !!(a&&a.closest&&a.closest(sel)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))};
+const SOPT=v=>'<option value="">Todos os setores</option>'+SET.map(x=>'<option'+(x===v?' selected':'')+'>'+x+'</option>').join('');
+$('#rcS').innerHTML=SET.map(x=>'<option>'+x+'</option>').join('');
+$('#tgS').innerHTML=SOPT('');$('#xS').innerHTML=SOPT('');
+function tabCount(k,n,base){const b=$('#cT button[data-k='+k+']');if(b)b.textContent=base+(n?' ('+n+')':'')}
+
+/* cadastro público do recruta */
+let rcSent=null;
+$('#fRc').addEventListener('submit',async e=>{e.preventDefault();
+ const q=$('#rcQ').value.trim(),di=$('#rcI').value.replace(/\s/g,''),r=$('#rcR').value.trim();const er=[];
+ if(q.length<2)er.push('Informe o seu nome no RP.');if(!/^\d{17,20}$/.test(di))er.push('O ID do Discord tem de 17 a 20 números.');if(r.length<2)er.push('Informe quem está conduzindo o recrutamento.');if(!$('#rcK').checked)er.push('Confirme os dados.');
+ $('#rcErr').textContent=er.join(' ');if(er.length)return;
+ if(rcSent){toast('Cadastro já enviado');return}
+ if(!S.db){$('#rcErr').textContent='O banco está indisponível agora. Tente de novo em alguns minutos.';return}
+ const id='trg_'+uid();const d={qra:q.slice(0,40),genero:$('#rcG').value,discordId:di,discord:$('#rcU').value.trim().replace(/^@/,'').slice(0,40),recrutador:r.slice(0,40),setor:$('#rcS').value,status:'observacao',origem:'site',data:today(),criadoEm:Date.now()};
+ const b=$('#rcB');b.disabled=true;b.textContent='Enviando…';
+ try{await Promise.race([S.db.doc('triagem/'+id).set(d),new Promise((_,rj)=>setTimeout(()=>rj({code:'timeout'}),15000))]);rcSent=id;b.textContent='Cadastro enviado';
+  const txt='**CADASTRO DE RECRUTA · EXÉRCITO DE LOMITA**\n\nProtocolo: '+prot(id)+'\nQRA: '+d.qra+'\nID do Discord: '+d.discordId+(d.discord?'\nDiscord: @'+d.discord:'')+'\nRecrutad'+(d.genero==='F'?'a':'o')+' por: '+d.recrutador+'\nSetor: '+d.setor+'\nSituação: em observação (triagem)\nData: '+fmtD(d.data);
+  $('#rcOk').innerHTML='<span class="badge w">Em observação</span><h3 style="margin:10px 0 4px">Cadastro enviado</h3><p class="mute" style="margin:0">Protocolo</p><div class="big mono">'+prot(id)+'</div><p style="margin:10px 0">'+'Você ficará em observação no setor <b>'+esc(d.setor)+'</b> até a validação do líder do setor. Mande o texto abaixo no canal de recrutamento do Discord.</p><div class="out">'+esc(txt)+'</div><div class="row" style="margin-top:10px"><button type="button" class="pri" id="rcCp">Copiar texto</button></div>';
+  $('#rcCp').addEventListener('click',()=>copy(txt));toast('Cadastro enviado para a triagem')}
+ catch(x){b.disabled=false;b.textContent='Enviar para a triagem';$('#rcErr').textContent=x&&x.code==='timeout'?'A conexão está lenta e o envio não foi confirmado. Tente de novo.':'Não foi possível enviar. Confira os dados e tente de novo.'}});
+
+/* aba Triagem */
+let tgArm=null,tgArmT=null;
+function rTri(){const st=$('#tgS').value;const obs=S.tri.filter(t=>t.status==='observacao');tabCount('triagem',obs.length,'Triagem');
+ if(busy('#tgL'))return;
+ const l=obs.filter(t=>!st||t.setor===st).sort((a,b)=>(a.criadoEm||0)-(b.criadoEm||0));
+ $('#tgL').innerHTML=l.length?l.map(t=>{const dd=diffDays(t.data||today(),today());const ld=cmdsOf(t.setor)[0].h;const can=canDecide(t.setor);
+  const nts=(t.notas||[]).map(n=>'<p>'+esc(n.txt)+' <small>· '+esc(n.por)+', '+fmtD(n.em)+'</small></p>').join('');
+  return '<div class="pc ab" data-t="'+esc(t.id)+'"><div class="pch"><div><b>'+esc(t.qra)+'</b><span class="small mute">Setor '+esc(t.setor)+' · desde '+fmtD(t.data)+' · '+(dd<1?'entrou hoje':pl(dd,'dia','dias')+' em observação')+'</span></div><span class="badge w">Em observação</span></div>'+
+  '<dl class="pcd"><div><dt>ID do Discord</dt><dd class="mono">'+esc(t.discordId)+'</dd></div><div><dt>Discord</dt><dd>'+(t.discord?'@'+esc(t.discord):'—')+'</dd></div><div><dt>Recrutad'+(t.genero==='F'?'a':'o')+' por</dt><dd>'+esc(t.recrutador)+'</dd></div><div><dt>Protocolo</dt><dd class="mono">'+prot(t.id)+'</dd></div></dl>'+
+  (nts?'<div class="nts">'+nts+'</div>':'<p class="small mute" style="margin:0">Nenhuma anotação de triagem ainda.</p>')+
+  '<div class="ntr"><input data-nt maxlength="300" placeholder="Anotar conduta, presença, comportamento…" aria-label="Anotação da triagem"><button type="button" data-ns>Anotar</button></div>'+
+  '<div class="pca">'+(can?'<button type="button" class="pri" data-ap>'+(tgArm===t.id?'Confirmar aprovação':'Aprovar')+'</button><button type="button" class="dng" data-ex>Exonerar</button><span class="small mute">Se '+gw(t,'aprovado','aprovada')+', entra no efetivo de '+esc(t.setor)+' como Recruta.</span>':'<span class="small mute">Validação: '+(ld.length?esc(ld.map(nomeM).join(' ou '))+' (1º Comando de '+esc(t.setor)+') ou Alto Comando.':'o setor '+esc(t.setor)+' não tem 1º Comando cadastrado; o Alto Comando decide.')+'</span>')+'</div></div>'}).join(''):'<p class="mute">Nenhum recruta em observação'+(st?' no setor '+esc(st):'')+'.</p>';
+ const dl=S.tri.filter(t=>t.status!=='observacao'&&(!st||t.setor===st)).sort((a,b)=>(b.decididoEm||'').localeCompare(a.decididoEm||'')||(b.criadoEm||0)-(a.criadoEm||0)).slice(0,40);
+ const BD={aprovado:['g','Aprovado'],exoneracao:['w','Em exoneração'],exonerado:['r','Exonerado']};
+ $('#tgD').innerHTML=dl.length?'<div class="scroll"><table class="stack"><thead><tr><th>Recruta</th><th>Setor</th><th>Situação</th><th>Decisão</th><th>Data</th></tr></thead><tbody>'+dl.map(t=>{const b=BD[t.status]||['','—'];return '<tr><td data-l="Recruta"><b>'+esc(t.qra)+'</b><div class="small mute mono">'+prot(t.id)+'</div></td><td data-l="Setor">'+esc(t.setor)+'</td><td data-l="Situação"><span class="badge '+b[0]+'">'+gw(t,b[1],b[1].replace(/o$/,'a'))+'</span></td><td data-l="Decisão">'+esc(t.decididoPor||'—')+'</td><td data-l="Data">'+fmtD(t.decididoEm)+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="mute">Nenhuma decisão registrada ainda.</p>'}
+$('#tgS').addEventListener('change',rTri);
+$('#tgL').addEventListener('focusout',e=>{if(!e.relatedTarget||!$('#tgL').contains(e.relatedTarget))setTimeout(rTri,0)});
+$('#tgL').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-nt]')){e.preventDefault();e.target.closest('.ntr').querySelector('[data-ns]').click()}});
+$('#tgL').addEventListener('click',async e=>{const c=e.target.closest('.pc');if(!c)return;const t=S.tri.find(x=>x.id===c.dataset.t);if(!t)return;
+ if(e.target.closest('[data-ns]')){const i=c.querySelector('[data-nt]');const v=i.value.trim();if(!v){toast('Escreva a anotação');return}
+  if(await W(()=>S.db.doc('triagem/'+t.id).update({notas:[...(t.notas||[]),{txt:v.slice(0,300),por:me(),em:today()}]}))){i.value='';i.blur();toast('Anotação registrada')}return}
+ if(e.target.closest('[data-ap]')){if(!canDecide(t.setor))return;if(tgArm!==t.id){tgArm=t.id;clearTimeout(tgArmT);tgArmT=setTimeout(()=>{tgArm=null;rTri()},4000);rTri();return}tgArm=null;
+  const eid=uid();const ok=await W(async()=>{await S.db.doc('efetivo/'+eid).set({qra:t.qra,discord:t.discord||'',discordId:t.discordId||'',patente:'REC',setor:t.setor,equipe:'—',status:'Ativo',genero:t.genero||'M',funcao:'Efetivo',idJogo:'',recrutador:t.recrutador||'',instrutor:'',ingresso:today(),obs:gw(t,'Aprovado','Aprovada')+' na triagem por '+me()+' em '+fmtD(today())+'. Protocolo '+prot(t.id)+'.',ferFim:'',atualizadoPor:me(),atualizadoEm:today()});
+   await S.db.doc('triagem/'+t.id).update({status:'aprovado',efId:eid,decididoPor:me(),decididoEm:today()})});
+  if(ok)toast(t.qra+' entrou no efetivo de '+t.setor);return}
+ if(e.target.closest('[data-ex]')){if(!canDecide(t.setor))return;xT=t;$('#xInfo').textContent=t.qra+' · setor '+t.setor+' · recrutad'+(t.genero==='F'?'a':'o')+' por '+t.recrutador+' · protocolo '+prot(t.id);$('#xJ').value='';$('#xErr').textContent='';$('#dX').showModal();$('#xJ').focus()}});
+let xT=null;
+$('#xCan').addEventListener('click',()=>$('#dX').close());
+$('#xFm').addEventListener('submit',async e=>{e.preventDefault();const t=xT;if(!t)return;const j=$('#xJ').value.trim();if(j.length<20){$('#xErr').textContent='Escreva uma justificativa com pelo menos 20 caracteres.';return}
+ const xid='exo_'+uid();const e0=myEf();
+ const ok=await W(async()=>{await S.db.doc('exoneracoes/'+xid).set({tipo:'triagem',triagemId:t.id,qra:t.qra,genero:t.genero||'M',discordId:t.discordId||'',discord:t.discord||'',recrutador:t.recrutador||'',setor:t.setor,justificativa:j.slice(0,1200),abertoPor:me(),abertoPorId:e0?e0.id:'',abertoEm:today(),criadoEm:Date.now(),status:'apreciacao',pareceres:{},chancela:null});
+  await S.db.doc('triagem/'+t.id).update({status:'exoneracao',exoId:xid,decididoPor:me(),decididoEm:today()})});
+ if(ok){$('#dX').close();toast('Processo de exoneração aberto');cTab='exoneracoes';showTab();$('#xF').value='ab';rExo()}});
+
+/* aba Exonerações */
+const VOTO={favor:['g','De acordo'],contra:['r','Contrário']};
+function exoTxt(x){const cs=cmdsOf(x.setor);const p=x.pareceres||{};
+ return '**EXONERAÇÃO · EXÉRCITO DE LOMITA**\n\nO Exército de Lomita comunica a exoneração d'+gw(x,'o','a')+' recruta '+x.qra+', que estava em observação no setor '+x.setor+'.\n\nJustificativa: '+x.justificativa+'\n\nPareceres:\n'+cs.map(c=>'• '+c.f+': '+(p[c.k]?VOTO[p[c.k].voto][1].toLowerCase()+' ('+p[c.k].nome+')':'cargo vago')).join('\n')+'\n\nChancelado por: '+((x.chancela&&x.chancela.por)||'—')+'\nData: '+fmtD(x.chancela&&x.chancela.em)}
+function rExo(){const ab=S.exo.filter(x=>x.status==='apreciacao');tabCount('exoneracoes',ab.length,'Exonerações');
+ if(busy('#xL'))return;
+ const st=$('#xS').value,f=$('#xF').value;
+ const l=S.exo.filter(x=>(!st||x.setor===st)&&(f===''||(f==='ab'?x.status==='apreciacao':x.status!=='apreciacao'))).sort((a,b)=>(b.criadoEm||0)-(a.criadoEm||0));
+ $('#xL').innerHTML=l.length?l.map(x=>{const cs=cmdsOf(x.setor),p=x.pareceres||{},open=x.status==='apreciacao',ms=open?mySlot(x.setor):null;
+  const pend=cs.filter(c=>c.h.length&&!p[c.k]);
+  const bd=open?['w','Em apreciação']:x.status==='chancelada'?['r','Exoneração chancelada']:['g','Não chancelada'];
+  const slots=cs.map(c=>{const v=p[c.k];let body;
+   if(v)body='<span class="badge '+VOTO[v.voto][0]+'">'+VOTO[v.voto][1]+'</span><div class="small" style="margin-top:6px">'+(c.h.some(e=>e.id===v.mid)?'Parecer em ':esc(v.nome)+' · ')+fmtD(v.em)+'</div>'+(v.obs?'<div class="small mute" style="margin-top:4px">'+esc(v.obs)+'</div>':'');
+   else if(!c.h.length)body='<span class="badge">Cargo vago</span><div class="small mute" style="margin-top:6px">Não bloqueia a chancela.</div>';
+   else if(open&&ms===c.k)body='<input data-po maxlength="300" placeholder="Parecer (opcional)" aria-label="Parecer"><div class="row" style="gap:6px"><button type="button" class="pri" data-v="favor" data-k="'+c.k+'">De acordo</button><button type="button" class="dng" data-v="contra" data-k="'+c.k+'">Contrário</button></div>';
+   else body='<span class="badge w">'+(open?'Aguardando parecer':'Sem parecer')+'</span>';
+   return '<div><h4>'+c.f+'</h4><div class="who">'+(c.h.length?esc(c.h.map(nomeM).join(' · ')):'—')+'</div>'+body+'</div>'}).join('');
+  let ch;
+  if(open){if(pend.length)ch='<p class="small" style="margin:0">Aguardando o parecer '+pend.map(c=>'do '+c.f).join(', ').replace(/, ([^,]*)$/,' e $1')+'. Com os pareceres completos, o Alto Comando faz a chancela.</p>';
+   else if(lvl()>=3)ch='<p class="small" style="margin:0 0 8px"><b>Pareceres completos.</b> Como Alto Comando, você pode chancelar a exoneração ou devolver '+gw(x,'o recruta','a recruta')+' para a observação.</p><input data-co maxlength="300" placeholder="Observação da chancela (opcional)" aria-label="Observação da chancela"><div class="row" style="gap:8px;margin-top:8px"><button type="button" class="pri" data-ch="chancelada">Chancelar exoneração</button><button type="button" data-ch="negada">Não chancelar</button></div>';
+   else ch='<p class="small" style="margin:0"><b>Pareceres completos.</b> Aguardando a chancela de um Alto Comando.</p>'}
+  else ch='<p class="small" style="margin:0"><b>'+(x.status==='chancelada'?'Chancelado':'Não chancelado')+' por '+esc(x.chancela&&x.chancela.por||'—')+'</b> em '+fmtD(x.chancela&&x.chancela.em)+'.'+(x.chancela&&x.chancela.obs?' '+esc(x.chancela.obs):'')+'</p>'+(x.status==='chancelada'?'<div class="row" style="margin-top:8px"><button type="button" data-cp>Copiar publicação</button></div>':'');
+  return '<div class="pc '+(open?'ab':x.status==='chancelada'?'no':'ok')+'" data-x="'+esc(x.id)+'"><div class="pch"><div><b>'+esc(x.qra)+'</b><span class="small mute">Setor '+esc(x.setor)+' · aberto por '+esc(x.abertoPor)+' em '+fmtD(x.abertoEm)+' · recrutad'+(x.genero==='F'?'a':'o')+' por '+esc(x.recrutador||'—')+'</span></div><span class="badge '+bd[0]+'">'+bd[1]+'</span></div><div class="jus">'+esc(x.justificativa)+'</div><h4 style="margin:4px 0 0;font:700 17px var(--dsp)">Pareceres dos comandos de '+esc(x.setor)+'</h4><div class="vg">'+slots+'</div><div class="chn">'+ch+'</div></div>'}).join(''):'<p class="mute">Nenhum processo '+(f==='ab'?'em apreciação':f==='fim'?'concluído':'')+(st?' no setor '+esc(st):'')+'.</p>'}
+$('#xS').addEventListener('change',rExo);$('#xF').addEventListener('change',rExo);
+$('#xL').addEventListener('focusout',e=>{if(!e.relatedTarget||!$('#xL').contains(e.relatedTarget))setTimeout(rExo,0)});
+$('#xL').addEventListener('click',async e=>{const c=e.target.closest('.pc');if(!c)return;const x=S.exo.find(y=>y.id===c.dataset.x);if(!x)return;
+ const v=e.target.closest('[data-v]');
+ if(v){const k=v.dataset.k;if(mySlot(x.setor)!==k||x.status!=='apreciacao')return;const e0=myEf();const o=c.querySelector('[data-po]');
+  if(await W(()=>S.db.doc('exoneracoes/'+x.id).update({pareceres:{[k]:{mid:e0.id,nome:nomeM(e0),voto:v.dataset.v,obs:(o&&o.value.trim()||'').slice(0,300),em:today()}}}))){document.activeElement&&document.activeElement.blur();toast('Parecer registrado')}return}
+ const h=e.target.closest('[data-ch]');
+ if(h){if(lvl()<3||x.status!=='apreciacao')return;const dec=h.dataset.ch;const o=c.querySelector('[data-co]');const obs=(o&&o.value.trim()||'').slice(0,300);const t=S.tri.find(y=>y.id===x.triagemId);
+  const ok=await W(async()=>{await S.db.doc('exoneracoes/'+x.id).update({status:dec,chancela:{por:me(),em:today(),obs}});
+   if(t){if(dec==='chancelada')await S.db.doc('triagem/'+t.id).update({status:'exonerado',decididoPor:me(),decididoEm:today()});
+    else await S.db.doc('triagem/'+t.id).update({status:'observacao',exoId:'',decididoPor:'',decididoEm:'',notas:[...(t.notas||[]),{txt:'Exoneração não chancelada pelo Alto Comando'+(obs?': '+obs:'')+'. Volta para a observação.',por:me(),em:today()}]})}});
+  if(ok){document.activeElement&&document.activeElement.blur();toast(dec==='chancelada'?'Exoneração chancelada':gw(x,'Recruta devolvido','Recruta devolvida')+' para a observação')}return}
+ if(e.target.closest('[data-cp]'))copy(exoTxt(x))});
 /* ---------- FIREBASE (site publicado) ---------- */
 const FB_CONFIG={apiKey:"AIzaSyB3NkpbHxgW-g_xEB7UKlE3QxnF55YYBwI",authDomain:"qg-exercito-lomita.firebaseapp.com",projectId:"qg-exercito-lomita",storageBucket:"qg-exercito-lomita.firebasestorage.app",messagingSenderId:"953137378093",appId:"1:953137378093:web:89e9b661c9aa8b5a6519a4"};
 const ADMIN_EMAIL='exercitobrasileirolomita@gmail.com';
@@ -942,7 +1117,7 @@ function startSubs(){if(S.subStarted)return;S.subStarted=true;S.subLevel=S.papel
  S.db.collection('ponto').where('mes','in',[pm,nm]).onSnapshot(s=>{const o={};s.docs.forEach(d=>{o[d.id]={id:d.id,...d.data()}});S.ponto=o;rPonto();rSet();rKP()},()=>{});
  sub('efetivo',a=>S.ef=a.filter(x=>x.qra));
  S.db.collection('presenca').where('date','>=',addDays(today(),-45)).onSnapshot(s=>{const o={};s.docs.forEach(d=>{o[d.id]=d.data()});S.pres=o;rKP();rEf();rPres()},()=>{});
- if(lvl()>=2){sub('recrutamento',a=>S.rec=a.filter(x=>x.qra));sub('ocorrencias',a=>S.oc=a);S.db.collection('usuarios').onSnapshot(s=>{S.users=s.docs.map(d=>({id:d.id,...d.data()}));rUsers()},()=>{})}}
+ if(lvl()>=2){sub('triagem',a=>S.tri=a.filter(x=>x.qra));sub('exoneracoes',a=>S.exo=a.filter(x=>x.qra));sub('recrutamento',a=>S.rec=a.filter(x=>x.qra));sub('ocorrencias',a=>S.oc=a);S.db.collection('usuarios').onSnapshot(s=>{S.users=s.docs.map(d=>({id:d.id,...d.data()}));rUsers()},()=>{})}}
 function gate(id,title,msg,login,logout){const g=$('#'+id);g.hidden=!title;if(!title)return;g.querySelector('.gt').textContent=title;g.querySelector('.gm').textContent=msg;g.querySelector('.glog').hidden=!login;g.querySelector('.gout').hidden=!logout}
 function renderGate(){if(!S.fb)return;const L=lvl(),u=S.user;
  const ac=$('#acct');ac.hidden=false;ac.textContent=u?((u.displayName||u.email||'Conta').split(' ')[0]+' · '+(NIVEL[S.papel]||'')):'Entrar';
@@ -973,13 +1148,13 @@ $('#usL').addEventListener('click',async e=>{const b=e.target.closest('[data-sv]
   return}
  S.demo=!window.claude;try{db=S.demo?localDB():await window.claude.use('db')}catch(e){db=null}if(S.demo&&db){S.demoDb=db;$('#demo').hidden=false}
  if(!db){clearTimeout(lt);setStatus('off','Banco do comando indisponível nesta visualização. Os geradores de texto funcionam normalmente; o controle de efetivo exige acesso de editor no link compartilhado.');S.loaded=true;rAll();return}
- S.db=db;S.papel='alto';startSubs();if(S.demo)S.users=[]})();
+ S.db=db;S.papel='alto';startSubs();if(S.demo){S.users=[];window.__qg=S}})();
 
 let dmArm=false;
 $('#dmS').addEventListener('click',async()=>{if(!S.demoDb)return;await seedDemo(S.demoDb);toast('Dados de exemplo carregados');location.hash='comando'});
 $('#dmX').addEventListener('click',()=>{if(!S.demoDb)return;if(!dmArm){dmArm=true;$('#dmX').textContent='Clique de novo para apagar';setTimeout(()=>{dmArm=false;$('#dmX').textContent='Apagar dados'},4000);return}dmArm=false;$('#dmX').textContent='Apagar dados';S.demoDb._reset();toast('Dados apagados')});
 /* rotas */
-const VIEWS=['inicio','alistamento','doutrina','hierarquia','organizacao','operacoes','codigos','macros','ponto','comando'];
+const VIEWS=['inicio','alistamento','recruta','doutrina','hierarquia','organizacao','operacoes','codigos','macros','ponto','comando'];
 $('#sheetL').innerHTML=$$('#nav a').map(a=>'<a href="'+a.getAttribute('href')+'">'+a.textContent+'</a>').join('');
 const menuOpen=o=>{$('.top').classList.toggle('open',o);$('#mbtn').setAttribute('aria-expanded',o)};
 const sheetOpen=o=>{$('#sheet').hidden=!o;$('#bmore').setAttribute('aria-expanded',o)};

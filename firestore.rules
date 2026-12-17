@@ -18,6 +18,15 @@ service cloud.firestore {
     function isComando() { return isAlto() || papel() == 'comando'; }
     function isMilitar() { return isComando() || papel() == 'militar'; }
     function myMilitar() { return hasProfile() && ('militarId' in me()) ? me().militarId : ''; }
+    function linked() { return myMilitar() != '' && exists(/databases/$(database)/documents/efetivo/$(myMilitar())); }
+    function myEf() { return get(/databases/$(database)/documents/efetivo/$(myMilitar())).data; }
+    function leaderOf(setor) { return isComando() && linked() && myEf().setor == setor && myEf().funcao == '1º Comando'; }
+    function cmdSlot() {
+      return myEf().funcao == '1º Comando' ? 'c1'
+        : (myEf().funcao == '2º Comando' ? 'c2'
+        : (myEf().funcao == '3º Comando' ? 'c3' : 'x'));
+    }
+    function setorValido(s) { return s in ['SUL', 'TERRA', 'PAPA', 'CENTRO', 'NORTE', 'LESTE', 'S.I.E.P']; }
 
     // ---------- Contas de acesso ----------
     match /usuarios/{uid} {
@@ -70,6 +79,43 @@ service cloud.firestore {
         && request.resource.data.obs is string && request.resource.data.obs.size() <= 600
         && request.resource.data.idade is number && request.resource.data.idade >= 16
       );
+    }
+
+    // ---------- Triagem de recrutas ----------
+    match /triagem/{id} {
+      allow read: if isComando();
+      // cadastro público feito pelo próprio recruta
+      allow create: if isComando() || (
+        request.resource.data.keys().hasOnly(['qra','genero','discordId','discord','recrutador','setor','status','origem','data','criadoEm'])
+        && request.resource.data.status == 'observacao'
+        && request.resource.data.origem == 'site'
+        && request.resource.data.qra is string && request.resource.data.qra.size() >= 2 && request.resource.data.qra.size() <= 40
+        && request.resource.data.discordId is string && request.resource.data.discordId.matches('^[0-9]{17,20}$')
+        && request.resource.data.discord is string && request.resource.data.discord.size() <= 40
+        && request.resource.data.recrutador is string && request.resource.data.recrutador.size() >= 2 && request.resource.data.recrutador.size() <= 40
+        && request.resource.data.genero in ['M', 'F']
+        && setorValido(request.resource.data.setor)
+      );
+      // aprovar ou abrir exoneração: líder do setor (1º Comando) ou Alto Comando
+      // anotações: qualquer comando
+      allow update: if isAlto() || leaderOf(resource.data.setor)
+        || (isComando() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notas']));
+      allow delete: if isAlto();
+    }
+
+    // ---------- Processos de exoneração ----------
+    match /exoneracoes/{id} {
+      allow read: if isComando();
+      allow create: if (isAlto() || leaderOf(request.resource.data.setor))
+        && request.resource.data.status == 'apreciacao';
+      // parecer: cada comando do setor só preenche o próprio campo
+      // chancela: Alto Comando
+      allow update: if isAlto()
+        || (isComando() && linked() && resource.data.status == 'apreciacao'
+            && myEf().setor == resource.data.setor && cmdSlot() != 'x'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pareceres'])
+            && request.resource.data.pareceres.diff(resource.data.pareceres).affectedKeys().hasOnly([cmdSlot()]));
+      allow delete: if isAlto();
     }
   }
 }
