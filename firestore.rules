@@ -3,7 +3,8 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // ---------- Funções de apoio ----------
-    function signed() { return request.auth != null; }
+    // só contas com o e-mail confirmado têm acesso
+    function signed() { return request.auth != null && request.auth.token.email_verified == true; }
     function isOwnerEmail() {
       return signed()
         && request.auth.token.email == 'exercitobrasileirolomita@gmail.com'
@@ -49,10 +50,16 @@ service cloud.firestore {
       allow read: if signed() && (request.auth.uid == uid || isComando());
       // cada pessoa cria o próprio cadastro, sempre como "pendente"
       allow create: if signed() && request.auth.uid == uid
-        && (request.resource.data.papel == 'pendente' || isOwnerEmail());
+        && (request.resource.data.papel == 'pendente' || isOwnerEmail())
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.nome is string && request.resource.data.nome.size() <= 40;
       // só o Alto Comando muda nível e vínculo; a designação para a agenda geral é da Federal ou do General Adjunto
-      allow update: if isAlto()
-        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['agenda']) || isGeneralEB());
+      allow update: if (isAlto()
+          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['agenda']) || isGeneralEB()))
+        // a própria pessoa pode corrigir só o nome no jogo
+        || (signed() && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nome'])
+          && request.resource.data.nome is string && request.resource.data.nome.size() >= 2 && request.resource.data.nome.size() <= 40);
       allow delete: if isAlto();
     }
 

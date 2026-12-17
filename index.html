@@ -406,7 +406,7 @@ body:not(.efv) .hero h1{max-width:760px}
 <section data-view="ced" hidden>
  <div class="wrap ph"><h2>Conselho de Ética e Disciplina</h2><p>O CED avalia as denúncias à luz do código de ética e disciplina, discute a conduta dos militares envolvidos e decide entre arquivar, aplicar punição ou abrir processo de exoneração.</p></div>
  <div class="wrap" style="padding-bottom:40px">
-  <div class="card gate" id="gateE" hidden><div class="gin"><svg aria-hidden="true"><use href="#embs"/></svg><div><h3 class="gt"></h3><p class="gm mute"></p><div class="row"><button type="button" class="pri glog" hidden>Entrar com Google</button></div></div></div></div>
+  <div class="card gate" id="gateE" hidden><div class="gin"><svg aria-hidden="true"><use href="#embs"/></svg><div><h3 class="gt"></h3><p class="gm mute"></p><div class="row"><button type="button" class="pri glog" hidden>Entrar ou criar conta</button></div></div></div></div>
   <div id="cedArea" hidden>
    <div class="kp" id="cedK" style="margin-top:16px"></div>
    <div class="row" style="gap:14px;align-items:flex-end;margin-top:16px"><div style="min-width:170px"><label for="cdF">Situação</label><select id="cdF"><option value="ab">Em aberto</option><option value="fim">Concluídas</option><option value="">Todas</option></select></div><div style="min-width:170px"><label for="cdT">Origem</label><select id="cdT"><option value="">Todas</option><option value="externa">Externas</option><option value="interna">Internas</option></select></div><div style="flex:1;min-width:200px"><label for="cdB">Buscar</label><input id="cdB" type="search" placeholder="Protocolo, nome, militar ou trecho do relato"></div></div>
@@ -544,7 +544,7 @@ body:not(.efv) .hero h1{max-width:760px}
  <div class="wrap ph"><h2>Ponto eletrônico</h2><p>Registre a entrada e a saída de serviço. O tempo de atividade de cada militar é somado automaticamente por dia, semana e mês, e alimenta os relatórios do comando.</p></div>
  <div class="wrap" style="padding-bottom:40px">
   <div class="stat" id="ptS"><span class="dot am"></span><span>Conectando ao banco do comando…</span></div>
-  <div class="card gate" id="gateP" hidden><div class="gin"><svg aria-hidden="true"><use href="#embs"/></svg><div><h3 class="gt"></h3><p class="gm mute"></p><div class="row"><button type="button" class="pri glog" hidden>Entrar com Google</button><button type="button" class="gout" hidden>Sair</button></div></div></div></div>
+  <div class="card gate" id="gateP" hidden><div class="gin"><svg aria-hidden="true"><use href="#embs"/></svg><div><h3 class="gt"></h3><p class="gm mute"></p><div class="row"><button type="button" class="pri glog" hidden>Entrar ou criar conta</button><button type="button" class="gout" hidden>Sair</button></div></div></div></div>
   <div id="ptArea">
   <div class="two" style="margin-top:16px">
    <div class="card term">
@@ -586,7 +586,8 @@ body:not(.efv) .hero h1{max-width:760px}
 .badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--pan2)}.badge.r{color:var(--red);border-color:var(--red)}.badge.w{color:var(--warn);border-color:var(--warn)}.badge.g{color:var(--ok);border-color:var(--ok)}
 .kb{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}.kb>div{background:var(--pan2);border-radius:10px;padding:10px;min-height:120px}.kb h4{margin:0 0 8px;font:700 18px var(--dsp)}.kc{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;font-size:14px}.kc b{display:block;font-size:15px}
 .pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:6px}.pl label{display:flex;gap:10px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-weight:500;margin:0;min-height:44px;cursor:pointer}.pl input{width:22px;min-height:22px}
-dialog{border:1px solid var(--line);border-radius:14px;background:var(--pan);color:var(--ink);padding:20px;width:min(680px,94vw)}dialog::backdrop{background:#0009}
+@media(min-width:601px){dialog.au{width:min(440px,94vw)}}.auh{display:flex;gap:12px;align-items:center;margin-bottom:14px}.auh svg{width:40px;height:40px;flex:none}.auh>div{flex:1;display:flex;flex-direction:column}.auh b{font:800 20px var(--dsp);letter-spacing:.3px}.aux{min-width:44px;padding:0;border:0;background:none;color:var(--mute);font-size:18px}.aut{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--pan2);padding:4px;border-radius:10px;margin-bottom:14px}.aut button{border:0;background:none;font-weight:600}.aut button[aria-selected=true]{background:var(--pan);box-shadow:0 1px 2px #0003;color:var(--ink)}.aup{display:flex;flex-direction:column;gap:12px}.pwf{display:flex;gap:6px}.pwf input{flex:1;min-width:0}.pwf button{flex:none;min-width:84px}.lnk{align-self:flex-start;border:0;background:none;padding:0;min-height:32px;color:var(--br);font-weight:600;text-decoration:underline;text-underline-offset:3px}.aui{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:baseline;background:var(--pan2);border-radius:10px;padding:10px 12px}.aui b{overflow-wrap:anywhere}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--pan);color:var(--ink);padding:20px;width:min(680px,94vw)}dialog::backdrop{background:#0009}@media(max-width:600px){dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;border:0;padding:16px 16px 0}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ol);color:#f3ecd3;padding:12px 18px;border-radius:10px;border:1px solid #d3ad56;z-index:50;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
 .qz label{display:flex;gap:10px;align-items:flex-start;font-weight:500;padding:6px 0;margin:0}.qz input{width:22px;min-height:22px;margin-top:2px;flex:none}
 </style>
@@ -594,7 +595,7 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--pan);col
  <div class="wrap ph"><h2>Painel do comando</h2><p>Controle de efetivo, presença nos eventos, disciplina e recrutamento, com dados compartilhados entre os comandos. Os geradores criam textos prontos para os canais do Discord.</p></div>
  <div class="wrap cmd">
   <div class="stat" id="dbS"><span class="dot am"></span><span>Conectando ao banco do comando…</span></div>
-  <div class="card gate" id="gateC" hidden><div class="gin"><svg aria-hidden="true"><use href="#embs"/></svg><div><h3 class="gt"></h3><p class="gm mute"></p><div class="row"><button type="button" class="pri glog" hidden>Entrar com Google</button><button type="button" class="gout" hidden>Sair</button></div></div></div></div>
+  <div class="card gate" id="gateC" hidden><div class="gin"><svg aria-hidden="true"><use href="#embs"/></svg><div><h3 class="gt"></h3><p class="gm mute"></p><div class="row"><button type="button" class="pri glog" hidden>Entrar ou criar conta</button><button type="button" class="gout" hidden>Sair</button></div></div></div></div>
   <div class="row" id="sigRow" style="margin-top:12px"><div style="flex:1;min-width:220px;max-width:360px"><label for="me">Sua assinatura (patente e QRA)</label><input id="me" placeholder="Ex.: [MAJ-GEN] Fulano"></div><p class="small mute" style="margin:22px 0 0;flex:1;min-width:220px">Fica registrada em cada lançamento que você fizer.</p></div>
   <div class="cmdl" id="cmdArea"><div class="tabs ctabs" id="cT" role="tablist"></div><div class="cbody">
 
@@ -607,7 +608,7 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--pan);col
   </div>
 
   <div data-tab="acessos" hidden>
-   <div class="card"><h3>Liberação de acessos</h3><p class="mute" style="margin:0 0 12px">Quem entra com a conta Google aparece aqui como pendente. Defina o nível e vincule a pessoa ao militar do efetivo: o militar só bate o próprio ponto; o comando gerencia tudo; o Alto Comando também libera acessos. Marque <b>CED</b> para quem integra o Conselho de Ética e Disciplina. <b>Agenda EB</b> (só a Federal e o General Adjunto marcam) libera a pessoa para definir as atividades gerais do EB.</p><div id="usL"></div></div>
+   <div class="card"><h3>Liberação de acessos</h3><p class="mute" style="margin:0 0 12px">Quem cria a conta no site (nome no jogo, e-mail e senha) e confirma o e-mail aparece aqui como pendente. Defina o nível e vincule a pessoa ao militar do efetivo: o militar só bate o próprio ponto; o comando gerencia tudo; o Alto Comando também libera acessos. Marque <b>CED</b> para quem integra o Conselho de Ética e Disciplina. <b>Agenda EB</b> (só a Federal e o General Adjunto marcam) libera a pessoa para definir as atividades gerais do EB.</p><div id="usL"></div></div>
   </div>
 
   <div data-tab="setores" hidden>
@@ -680,6 +681,43 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--pan);col
  <div class="small">Portal não oficial de apoio ao comando, baseado no material de estudo oficial (mandato Semideus Master) e nas regras públicas do OneState RP. Entrar no Discord oficial do Exército é obrigatório.</div>
 </div></footer>
 
+<dialog id="dAu" class="au" aria-labelledby="auTi"><form id="auF" method="dialog" novalidate>
+ <div class="auh"><svg aria-hidden="true"><use href="#embs"/></svg><div><b id="auTi">Entrar na conta</b><span class="small mute">QG Digital · Exército de Lomita</span></div><button type="button" class="aux" id="auX" aria-label="Fechar">✕</button></div>
+ <div class="aut" id="auTabs" role="tablist"><button type="button" role="tab" data-at="in">Entrar</button><button type="button" role="tab" data-at="up">Criar conta</button></div>
+ <div data-ap="in" class="aup">
+  <div><label for="auE">E-mail</label><input id="auE" type="email" inputmode="email" autocomplete="username" maxlength="120"></div>
+  <div><label for="auS">Senha</label><div class="pwf"><input id="auS" type="password" autocomplete="current-password" maxlength="64"><button type="button" data-pv="auS" aria-pressed="false">Mostrar</button></div></div>
+  <button type="button" class="lnk" data-go="fg">Esqueci minha senha</button>
+ </div>
+ <div data-ap="up" class="aup" hidden>
+  <div><label for="auN">Nome no jogo</label><input id="auN" maxlength="40" autocomplete="nickname" placeholder="Igual aparece no jogo"><p class="small mute" style="margin:4px 0 0">É o nome que o comando usa para vincular você ao seu militar no efetivo.</p></div>
+  <div><label for="auE2">E-mail</label><input id="auE2" type="email" inputmode="email" autocomplete="email" maxlength="120"></div>
+  <div><label for="auS2">Senha</label><div class="pwf"><input id="auS2" type="password" autocomplete="new-password" maxlength="64"><button type="button" data-pv="auS2" aria-pressed="false">Mostrar</button></div></div>
+  <div><label for="auS3">Repita a senha</label><div class="pwf"><input id="auS3" type="password" autocomplete="new-password" maxlength="64"><button type="button" data-pv="auS3" aria-pressed="false">Mostrar</button></div><p class="small mute" style="margin:4px 0 0">Pelo menos 8 caracteres, com letras e números. Não use a mesma senha do jogo ou do Discord.</p></div>
+  <p class="small mute" style="margin:0">Depois de criar, você recebe um link no e-mail para confirmar a conta.</p>
+ </div>
+ <div data-ap="fg" class="aup" hidden>
+  <p style="margin:0">Informe o e-mail da sua conta. Enviaremos um link para você criar uma senha nova.</p>
+  <div><label for="auE3">E-mail</label><input id="auE3" type="email" inputmode="email" autocomplete="email" maxlength="120"></div>
+ </div>
+ <div data-ap="vf" class="aup" hidden>
+  <p id="auVm" style="margin:0"></p>
+  <button type="button" class="lnk" id="auOut">Entrar com outra conta</button>
+ </div>
+ <div data-ap="rp" class="aup" hidden>
+  <p style="margin:0">Crie a senha nova da conta <b id="auRe"></b>.</p>
+  <div><label for="auR1">Senha nova</label><div class="pwf"><input id="auR1" type="password" autocomplete="new-password" maxlength="64"><button type="button" data-pv="auR1" aria-pressed="false">Mostrar</button></div></div>
+  <div><label for="auR2">Repita a senha nova</label><div class="pwf"><input id="auR2" type="password" autocomplete="new-password" maxlength="64"><button type="button" data-pv="auR2" aria-pressed="false">Mostrar</button></div><p class="small mute" style="margin:4px 0 0">Pelo menos 8 caracteres, com letras e números.</p></div>
+ </div>
+ <div data-ap="ac" class="aup" hidden>
+  <div class="aui"><span class="small mute">E-mail</span><b id="auAcE"></b><span class="small mute">Nível de acesso</span><b id="auAcL"></b></div>
+  <div><label for="auAcN">Nome no jogo</label><input id="auAcN" maxlength="40" autocomplete="nickname"></div>
+  <button type="button" class="lnk" id="auPw">Enviar link para trocar a senha</button>
+ </div>
+ <div data-ap="ok" class="aup" hidden><p id="auOk" style="margin:0"></p></div>
+ <p id="auErr" class="small" role="alert" style="color:var(--red);min-height:1em;margin:10px 0 0"></p>
+ <div class="row" style="justify-content:flex-end"><button type="button" id="auB2" hidden></button><button class="pri" type="submit" id="auB">Entrar</button></div>
+</form></dialog>
 <dialog id="dMu"><form id="muFm" method="dialog">
  <h3 id="muTi">Novo comunicado</h3>
  <div class="fg">
@@ -1597,7 +1635,7 @@ function rDnForm(){const int=dnTipo==='interna';const e=int&&S.fb&&S.user?myEf()
  $('#dnH').textContent=int?'Denúncia interna':'Denúncia externa';
  $('#dnVw').hidden=int;$('#dnPw').hidden=!int||!!e;$('#dnNw').hidden=!!e;
  $('#dnId').hidden=!int;
- $('#dnId').innerHTML=!int?'':e?'Denúncia identificada como <b>'+esc(nomeM(e))+'</b>, setor '+esc(e.setor)+'. Seu nome fica visível só para o Conselho de Ética.':'Se você tiver acesso liberado no site, <b>entre com a conta Google</b> antes de enviar: a denúncia fica identificada e ganha mais peso. Também é possível enviar sem login.';
+ $('#dnId').innerHTML=!int?'':e?'Denúncia identificada como <b>'+esc(nomeM(e))+'</b>, setor '+esc(e.setor)+'. Seu nome fica visível só para o Conselho de Ética.':'Se você tiver acesso liberado no site, <b>entre na sua conta</b> antes de enviar: a denúncia fica identificada e ganha mais peso. Também é possível enviar sem login.';
  if(S.ef.length&&!$('#dnEl').children.length)$('#dnEl').innerHTML=S.ef.filter(x=>x.status!=='Exonerado').map(x=>'<option value="'+esc(nomeM(x))+'">').join('')}
 $('#fDn').addEventListener('submit',async ev=>{ev.preventDefault();const int=dnTipo==='interna';const e=int&&S.fb&&S.user?myEf():null;
  const nome=e?nomeM(e):$('#dnN').value.trim(),vinc=e?'Militar · '+e.setor:int?('Militar'+($('#dnP').value.trim()?' · '+$('#dnP').value.trim():'')):$('#dnV').value,dc=$('#dnD').value.trim().replace(/^@/,''),env=$('#dnE').value.trim(),rel=$('#dnR').value.trim(),pr=$('#dnPr').value.trim();const er=[];
@@ -1618,7 +1656,7 @@ function renderCed(){const ok=isCEDu();const g=$('#gateE');
  if(!S.db){g.hidden=true;$('#cedArea').hidden=true;return}
  g.hidden=ok;$('#cedArea').hidden=!ok;if(ok)return;
  g.querySelector('.gt').textContent=S.user?'Acesso restrito ao Conselho de Ética':'Área do Conselho de Ética e Disciplina';
- g.querySelector('.gm').textContent=S.user?'Esta área é exclusiva dos membros do CED e do Alto Comando. Para fazer uma denúncia, use o Canal de denúncias.':'Entre com a conta Google de um membro do CED ou do Alto Comando. Para fazer uma denúncia, use o Canal de denúncias.';
+ g.querySelector('.gm').textContent=S.user?'Esta área é exclusiva dos membros do CED e do Alto Comando. Para fazer uma denúncia, use o Canal de denúncias.':'Entre com a conta de um membro do CED ou do Alto Comando. Para fazer uma denúncia, use o Canal de denúncias.';
  g.querySelector('.glog').hidden=!!S.user}
 $('#gateE .glog').addEventListener('click',()=>{if(typeof login==='function')login()});
 function rCed(){renderCed();if(!isCEDu())return;
@@ -1700,31 +1738,92 @@ function startSubs(){if(S.subStarted)return;S.subStarted=true;S.subLevel=S.papel
  if(lvl()>=2){sub('triagem',a=>S.tri=a.filter(x=>x.qra));sub('exoneracoes',a=>S.exo=a.filter(x=>x.qra));sub('recrutamento',a=>S.rec=a.filter(x=>x.qra));sub('ocorrencias',a=>S.oc=a);S.db.collection('usuarios').onSnapshot(s=>{S.users=s.docs.map(d=>({id:d.id,...d.data()}));rUsers()},()=>{})}}
 function gate(id,title,msg,login,logout){const g=$('#'+id);g.hidden=!title;if(!title)return;g.querySelector('.gt').textContent=title;g.querySelector('.gm').textContent=msg;g.querySelector('.glog').hidden=!login;g.querySelector('.gout').hidden=!logout}
 function renderGate(){if(!S.fb)return;const L=lvl(),u=S.user;
- const ac=$('#acct');ac.hidden=false;ac.textContent=u?((u.displayName||u.email||'Conta').split(' ')[0]+' · '+(NIVEL[S.papel]||'')):'Entrar';
- const pend=u&&S.papel==='pendente';const msgP=pend?'Sua conta ('+(u.email||'')+') entrou, mas ainda não foi liberada. Peça ao Alto Comando para liberar seu acesso e vincular você ao seu militar no efetivo.':'';
- if(!u){gate('gateC','Área restrita ao comando','Entre com a conta Google liberada pelo Alto Comando para acessar o painel.',true,false);gate('gateP','Ponto eletrônico','Entre com a sua conta Google para bater o seu ponto.',true,false)}
+ const ac=$('#acct');ac.hidden=false;ac.textContent=u?(((S.profile&&S.profile.nome)||u.displayName||(u.email||'Conta').split('@')[0]).split(' ')[0].slice(0,18)+' · '+(NIVEL[S.papel]||'')):(S.authUser?'Confirmar e-mail':'Entrar');
+ const pend=u&&S.papel==='pendente';const msgP=pend?'Sua conta ('+(u.email||'')+') está ativa, mas ainda não foi liberada. Peça ao Alto Comando para liberar seu acesso e vincular você ao seu militar no efetivo.':'';
+ if(!u){gate('gateC','Área restrita ao comando',S.authUser?'Confirme o seu e-mail para liberar a conta. Depois disso, o Alto Comando define o seu nível de acesso.':'Entre com a sua conta liberada pelo Alto Comando para acessar o painel. Ainda não tem conta? Crie a sua com o nome no jogo, e-mail e senha.',true,false);gate('gateP','Ponto eletrônico',S.authUser?'Confirme o seu e-mail para liberar a conta.':'Entre com a sua conta para bater o seu ponto.',true,false)}
  else if(pend){gate('gateC','Acesso aguardando liberação',msgP,false,true);gate('gateP','Acesso aguardando liberação',msgP,false,true)}
  else{gate('gateC',L<2?'Área restrita ao comando':'',L<2?'Seu nível de acesso é Militar. O painel é exclusivo do comando; você pode usar o ponto eletrônico.':'',false,L<2);gate('gateP',(L===1&&!S.profile.militarId)?'Conta ainda sem vínculo':'',(L===1&&!S.profile.militarId)?'Seu acesso foi liberado, mas ainda não está vinculado ao seu militar no efetivo. Peça ao comando para fazer o vínculo.':'',false,false)}
  $('#cmdArea').hidden=L<2;$('#sigRow').hidden=L<2;$('#dbS').hidden=L<2;$('#ptArea').hidden=L<1||(L===1&&!S.profile.militarId);$('#ptS').hidden=L<1;
  $('#mF').hidden=L<2;$$('#cT button[data-k=acessos]').forEach(b=>b.hidden=L<3);if(L<3&&cTab==='acessos'){cTab='visao';showTab()}
  document.body.classList.toggle('lvl-mil',L===1);rPonto();rDnForm();rCed();rMil();rPub()}
-async function login(){try{await S.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){if(e&&e.code==='auth/popup-blocked'){try{await S.auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider())}catch(x){toast('Não foi possível entrar')}}else if(!(e&&/cancelled|closed/.test(e.code||'')))toast('Não foi possível entrar. Tente de novo.')}}
+function login(){openAuth(S.authUser&&!S.authUser.emailVerified?'vf':'in')}
 let acArm=false;
-$('#acct').addEventListener('click',()=>{if(!S.user){login();return}if(!acArm){acArm=true;$('#acct').textContent='Sair da conta?';setTimeout(()=>{acArm=false;renderGate()},3500);return}S.auth.signOut().then(()=>location.reload())});
+$('#acct').addEventListener('click',()=>{if(!S.user){login();return}openAuth('ac')});
 $$('.glog').forEach(b=>b.addEventListener('click',login));$$('.gout').forEach(b=>b.addEventListener('click',()=>S.auth.signOut().then(()=>location.reload())));
 function rUsers(){if(lvl()<3){$('#usL').innerHTML='';return}const ord={pendente:0,militar:1,comando:2,alto:3};const l=[...S.users].sort((a,b)=>(ord[a.papel]||0)-(ord[b.papel]||0)||(a.email||'').localeCompare(b.email||''));
  const efo=['<option value="">Sem vínculo</option>',...S.ef.filter(e=>e.status!=='Exonerado').sort((a,b)=>a.qra.localeCompare(b.qra)).map(e=>'<option value="'+esc(e.id)+'">'+esc(nomeM(e)+' · '+e.setor)+'</option>')].join('');
  const act=document.activeElement&&document.activeElement.closest?document.activeElement.closest('.usr'):null;if(act)return;
- $('#usL').innerHTML=l.length?l.map(u=>'<div class="usr" data-u="'+esc(u.id)+'"><div><b>'+esc(u.nome||'Sem nome')+'</b><div class="small mute">'+esc(u.email||'')+'</div></div><select data-f="papel">'+['pendente','militar','comando','alto'].map(p=>'<option value="'+p+'"'+(u.papel===p?' selected':'')+'>'+NIVEL[p]+'</option>').join('')+'</select><select data-f="militarId">'+efo+'</select><label style="display:flex;gap:6px;align-items:center;font-weight:600;white-space:nowrap"><input type="checkbox" data-f="ced" style="width:20px;min-height:20px"'+(u.ced?' checked':'')+'> CED</label>'+(canGenEB()?'<label style="display:flex;gap:6px;align-items:center;font-weight:600;white-space:nowrap" title="Pode definir as atividades gerais do EB"><input type="checkbox" data-f="agenda" style="width:20px;min-height:20px"'+(u.agenda?' checked':'')+'> Agenda EB</label>':'<span></span>')+'<button type="button" data-sv="1">Salvar</button></div>').join(''):'<p class="mute">Ninguém entrou ainda. Peça para os militares entrarem no site com a conta Google.</p>';
+ $('#usL').innerHTML=l.length?l.map(u=>'<div class="usr" data-u="'+esc(u.id)+'"><div><b>'+esc(u.nome||'Sem nome')+'</b><div class="small mute">'+esc(u.email||'')+'</div></div><select data-f="papel">'+['pendente','militar','comando','alto'].map(p=>'<option value="'+p+'"'+(u.papel===p?' selected':'')+'>'+NIVEL[p]+'</option>').join('')+'</select><select data-f="militarId">'+efo+'</select><label style="display:flex;gap:6px;align-items:center;font-weight:600;white-space:nowrap"><input type="checkbox" data-f="ced" style="width:20px;min-height:20px"'+(u.ced?' checked':'')+'> CED</label>'+(canGenEB()?'<label style="display:flex;gap:6px;align-items:center;font-weight:600;white-space:nowrap" title="Pode definir as atividades gerais do EB"><input type="checkbox" data-f="agenda" style="width:20px;min-height:20px"'+(u.agenda?' checked':'')+'> Agenda EB</label>':'<span></span>')+'<button type="button" data-sv="1">Salvar</button></div>').join(''):'<p class="mute">Ninguém criou conta ainda. Peça para os militares criarem a conta no site com o nome no jogo, e-mail e senha.</p>';
  l.forEach(u=>{const r=$('#usL [data-u="'+CSS.escape(u.id)+'"] [data-f=militarId]');if(r)r.value=u.militarId||''})}
 $('#usL').addEventListener('click',async e=>{const b=e.target.closest('[data-sv]');if(!b)return;const row=b.closest('.usr'),id=row.dataset.u;const papel=row.querySelector('[data-f=papel]').value,mid=row.querySelector('[data-f=militarId]').value;if(papel==='militar'&&!mid){toast('Vincule o militar do efetivo para liberar o ponto');}if(await W(()=>S.db.doc('usuarios/'+id).update((()=>{const o={papel,militarId:mid,ced:row.querySelector('[data-f=ced]').checked,liberadoPor:me(),liberadoEm:today()};const ag=row.querySelector('[data-f=agenda]');const u0=S.users.find(x=>x.id===id)||{};if(ag&&ag.checked!==!!u0.agenda)o.agenda=ag.checked;return o})()))){toast('Acesso atualizado');b.blur();rUsers()}});
+/* conta: nome no jogo, e-mail e senha */
+function authReady(u){S.authUser=u;S.user=u;if(S.profUid===u.uid){renderGate();return}S.profUid=u.uid;
+ const ref=firebase.firestore().doc('usuarios/'+u.uid);
+ (async()=>{let snap=null;try{snap=await ref.get()}catch(e){}
+  if(snap&&!snap.exists){try{await ref.set({email:u.email||'',nome:(u.displayName||'').slice(0,40),papel:u.email===ADMIN_EMAIL?'alto':'pendente',militarId:'',criadoEm:Date.now()})}catch(e){}}
+  ref.onSnapshot(x=>{const d=x.data()||{};const p=u.email===ADMIN_EMAIL?'alto':(d.papel||'pendente');S.profile=d;S.papel=p;if(S.subStarted&&(S.subLevel!==p||S.subCed!==!!d.ced||S.subMid!==(d.militarId||''))){location.reload();return}renderGate();if(lvl()>=1)startSubs();rAll()},()=>{S.papel='pendente';renderGate()})})()}
+const AERR={'auth/invalid-email':'Confira o e-mail: o endereço não é válido.','auth/missing-email':'Informe o e-mail.','auth/user-disabled':'Esta conta foi desativada. Procure o Alto Comando.','auth/invalid-credential':'E-mail ou senha incorretos.','auth/invalid-login-credentials':'E-mail ou senha incorretos.','auth/wrong-password':'E-mail ou senha incorretos.','auth/user-not-found':'E-mail ou senha incorretos.','auth/too-many-requests':'Muitas tentativas seguidas. Aguarde alguns minutos e tente de novo.','auth/email-already-in-use':'Já existe uma conta com este e-mail. Se você não lembra a senha, use "Esqueci minha senha".','auth/weak-password':'Senha fraca. Use pelo menos 8 caracteres, com letras e números.','auth/network-request-failed':'Sem conexão com o servidor. Confira a internet e tente de novo.','auth/operation-not-allowed':'O login por e-mail ainda não foi ativado no sistema. Avise o Alto Comando.','auth/expired-action-code':'Este link expirou. Peça um novo.','auth/invalid-action-code':'Este link já foi usado ou não é mais válido. Peça um novo.','auth/requires-recent-login':'Por segurança, saia e entre de novo antes de fazer isso.'};
+const aErr=e=>AERR[e&&e.code]||'Não foi possível concluir agora. Tente de novo.';
+const AUT={in:['Entrar na conta','Entrar'],up:['Criar conta','Criar conta'],fg:['Recuperar a senha','Enviar link'],vf:['Confirme o seu e-mail','Já confirmei'],rp:['Criar senha nova','Salvar senha nova'],ac:['Minha conta','Salvar nome'],ok:['','Fechar']};
+const auAcs=()=>({url:location.origin+location.pathname});
+const pwOk=s=>s.length>=8&&/[A-Za-zÀ-ÿ]/.test(s)&&/\d/.test(s);
+const emOk=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+let auP='in',auBusy=false,auNext=null,rpCode='',vfWait=0;
+function auShow(p){auP=p;$$('#dAu [data-ap]').forEach(d=>d.hidden=d.dataset.ap!==p);$('#auTabs').hidden=!(p==='in'||p==='up');$$('#auTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.at===p));
+ $('#auTi').textContent=AUT[p][0]||$('#auTi').textContent;$('#auB').textContent=p==='ok'?(auNext?'Ir para o login':'Fechar'):AUT[p][1];$('#auErr').textContent='';
+ const b2=$('#auB2');b2.hidden=!['fg','vf','rp','ac'].includes(p);b2.className=p==='ac'?'dng':'';b2.textContent={fg:'Voltar',vf:'Reenviar link',rp:'Cancelar',ac:'Sair da conta'}[p]||'';
+ const u=S.auth&&S.auth.currentUser;
+ if(p==='vf'&&u)$('#auVm').innerHTML='Enviamos um link de confirmação para <b>'+esc(u.email||'')+'</b>. Abra o e-mail, toque no link e volte aqui. Se não chegar em alguns minutos, confira a caixa de spam ou reenvie.';
+ if(p==='ac'&&S.user){$('#auAcE').textContent=S.user.email||'';$('#auAcL').textContent=NIVEL[S.papel]||'';$('#auAcN').value=(S.profile&&S.profile.nome)||S.user.displayName||''}
+ if(p==='up'||p==='fg'){const e=$('#auE').value.trim();if(e){if(p==='fg'&&!$('#auE3').value)$('#auE3').value=e;if(p==='up'&&!$('#auE2').value)$('#auE2').value=e}}
+ const f=$('#dAu [data-ap="'+p+'"] input');if(f&&$('#dAu').open&&matchMedia('(pointer:fine)').matches)setTimeout(()=>f.focus(),30)}
+function openAuth(p){if(!S.auth){toast('O login está indisponível agora. Tente de novo em instantes.');return}auNext=null;auShow(p||'in');if(!$('#dAu').open)$('#dAu').showModal();const f=$('#dAu [data-ap="'+auP+'"] input');if(f&&matchMedia('(pointer:fine)').matches)f.focus()}
+function auMsg(html,next,err){auNext=next||null;$('#auTi').textContent=err?'Não deu certo':'Tudo certo';$('#auOk').innerHTML=html;auShow('ok');if(!$('#dAu').open)$('#dAu').showModal()}
+$$('#auTabs button').forEach(b=>b.addEventListener('click',()=>auShow(b.dataset.at)));
+$('#dAu').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){auShow(g.dataset.go);return}const v=e.target.closest('[data-pv]');if(v){const i=$('#'+v.dataset.pv);const sh=i.type==='password';i.type=sh?'text':'password';v.textContent=sh?'Ocultar':'Mostrar';v.setAttribute('aria-pressed',sh)}});
+$('#auX').addEventListener('click',()=>$('#dAu').close());
+$('#dAu').addEventListener('close',()=>{['auS','auS2','auS3','auR1','auR2'].forEach(i=>{const x=$('#'+i);x.value='';x.type='password'});$$('#dAu [data-pv]').forEach(v=>v.textContent='Mostrar')});
+$('#auB2').addEventListener('click',async()=>{const er=$('#auErr');er.textContent='';
+ if(auP==='fg'){auShow('in');return}
+ if(auP==='rp'){rpCode='';$('#dAu').close();return}
+ if(auP==='ac'){S.auth.signOut().then(()=>location.reload());return}
+ if(auP==='vf'){const u=S.auth.currentUser;if(!u){auShow('in');return}const w=Math.ceil((vfWait-Date.now())/1000);if(w>0){er.textContent='Aguarde '+w+' s para reenviar.';return}
+  try{await u.sendEmailVerification(auAcs());vfWait=Date.now()+60000;toast('Link reenviado para '+u.email)}catch(x){er.textContent=aErr(x)}}});
+$('#auOut').addEventListener('click',()=>S.auth.signOut().then(()=>{auShow('in')}));
+$('#auPw').addEventListener('click',async()=>{const u=S.user;if(!u)return;try{await S.auth.sendPasswordResetEmail(u.email,auAcs());toast('Link para trocar a senha enviado para '+u.email)}catch(x){$('#auErr').textContent=aErr(x)}});
+$('#auF').addEventListener('submit',async ev=>{ev.preventDefault();if(auBusy)return;const er=$('#auErr');er.textContent='';const v=i=>$('#'+i).value;
+ const run=async fn=>{auBusy=true;const b=$('#auB');b.disabled=true;b.textContent='Aguarde…';try{await fn()}catch(x){er.textContent=aErr(x)}finally{auBusy=false;b.disabled=false;if(auP!=='ok')b.textContent=AUT[auP][1]}};
+ if(auP==='in'){const e=v('auE').trim(),s=v('auS');if(!e||!s){er.textContent='Informe o e-mail e a senha.';return}if(!emOk(e)){er.textContent=AERR['auth/invalid-email'];return}
+  await run(async()=>{const c=await S.auth.signInWithEmailAndPassword(e,s);$('#auS').value='';if(c.user&&!c.user.emailVerified){auShow('vf');return}$('#dAu').close();toast('Conta conectada')})}
+ else if(auP==='up'){const n=v('auN').trim().replace(/\s+/g,' '),e=v('auE2').trim(),s=v('auS2'),s2=v('auS3');const m=[];
+  if(n.length<2)m.push('Informe o seu nome no jogo.');else if(/[<>]/.test(n))m.push('O nome no jogo não pode ter os símbolos < e >.');
+  if(!emOk(e))m.push('Informe um e-mail válido.');if(!pwOk(s))m.push('A senha precisa ter pelo menos 8 caracteres, com letras e números.');else if(s!==s2)m.push('As duas senhas não são iguais.');
+  if(m.length){er.textContent=m.join(' ');return}
+  await run(async()=>{const c=await S.auth.createUserWithEmailAndPassword(e,s);try{await c.user.updateProfile({displayName:n.slice(0,40)})}catch(x){}$('#auS2').value='';$('#auS3').value='';await c.user.sendEmailVerification(auAcs());vfWait=Date.now()+60000;$('#auE').value=e;auShow('vf')})}
+ else if(auP==='fg'){const e=v('auE3').trim();if(!emOk(e)){er.textContent='Informe o e-mail da sua conta.';return}
+  await run(async()=>{await S.auth.sendPasswordResetEmail(e,auAcs());$('#auE').value=e;auMsg('Se houver uma conta com <b>'+esc(e)+'</b>, o link para criar a senha nova chega em alguns minutos. Confira também a caixa de spam. O link vale por pouco tempo e só pode ser usado uma vez.','in')})}
+ else if(auP==='vf'){await run(async()=>{const u=S.auth.currentUser;if(!u){auShow('in');return}await u.reload();const c=S.auth.currentUser;if(!c.emailVerified){er.textContent='A confirmação ainda não chegou ao sistema. Abra o link que enviamos para '+c.email+' e toque aqui de novo.';return}await c.getIdToken(true);$('#dAu').close();authReady(c);toast('E-mail confirmado. Conta ativa.')})}
+ else if(auP==='rp'){const s=v('auR1'),s2=v('auR2');if(!pwOk(s)){er.textContent='A senha precisa ter pelo menos 8 caracteres, com letras e números.';return}if(s!==s2){er.textContent='As duas senhas não são iguais.';return}
+  await run(async()=>{await S.auth.confirmPasswordReset(rpCode,s);rpCode='';const em=$('#auRe').textContent;if(em)$('#auE').value=em;auMsg('Senha nova salva. Agora entre com o seu e-mail e a senha nova.','in')})}
+ else if(auP==='ac'){const n=v('auAcN').trim().replace(/\s+/g,' ');if(n.length<2||n.length>40||/[<>]/.test(n)){er.textContent='Informe o nome no jogo (2 a 40 caracteres, sem < e >).';return}
+  await run(async()=>{await S.db.doc('usuarios/'+S.user.uid).update({nome:n});try{await S.user.updateProfile({displayName:n})}catch(x){}toast('Nome no jogo atualizado');renderGate()})}
+ else if(auP==='ok'){if(auNext){const n=auNext;auNext=null;auShow(n)}else $('#dAu').close()}});
+async function handleAction(){const q=new URLSearchParams(location.search);const mode=q.get('mode'),code=q.get('oobCode');if(!mode||!code||!S.auth)return;
+ S.actBusy=true;try{['mode','oobCode','apiKey','lang','continueUrl','tenantId'].forEach(k=>q.delete(k));const r=q.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash)}catch(e){}
+ await new Promise(r=>{const un=S.auth.onAuthStateChanged(x=>{un();r(x)})});
+ try{if(mode==='verifyEmail'){await S.auth.applyActionCode(code);const u=S.auth.currentUser;if(u){await u.reload();const c=S.auth.currentUser;await c.getIdToken(true);if(c.emailVerified)authReady(c);auMsg('E-mail confirmado. Sua conta está ativa. Agora o Alto Comando libera o seu nível de acesso e vincula você ao seu militar no efetivo.')}else auMsg('E-mail confirmado. Agora entre com o seu e-mail e a senha.','in')}
+  else if(mode==='resetPassword'){const em=await S.auth.verifyPasswordResetCode(code);rpCode=code;$('#auRe').textContent=em;auNext=null;auShow('rp');if(!$('#dAu').open)$('#dAu').showModal()}
+  else if(mode==='recoverEmail'){const i=await S.auth.checkActionCode(code);await S.auth.applyActionCode(code);auMsg('O e-mail da conta voltou a ser <b>'+esc(i.data.email||'')+'</b>. Se você não pediu a troca, crie uma senha nova em "Esqueci minha senha".','in')}
+  else auMsg('Este link não é reconhecido pelo site.','in',true)}
+ catch(x){auMsg(esc(aErr(x)),mode==='resetPassword'?'fg':'in',true)}finally{S.actBusy=false}}
 (async()=>{let db=null;
- if(!window.claude&&window.firebase&&firebase.initializeApp){try{firebase.initializeApp(FB_CONFIG);const fs=firebase.firestore();S.fb=true;S.db=fbDB(fs);S.auth=firebase.auth();}catch(e){S.fb=false}}
+ if(!window.claude&&window.firebase&&firebase.initializeApp){try{firebase.initializeApp(FB_CONFIG);const fs=firebase.firestore();S.auth=firebase.auth();if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]emu=1/.test(location.search)){S.auth.useEmulator('http://127.0.0.1:9099');fs.useEmulator('127.0.0.1',8080)}S.auth.languageCode='pt-BR';S.fb=true;S.db=fbDB(fs);}catch(e){S.fb=false}}
  if(S.fb){clearTimeout(lt);S.loaded=true;setStatus('on','Banco do Exército conectado · dados compartilhados em tempo real');$('#ptS').innerHTML='';renderGate();rAll();
-  S.auth.onAuthStateChanged(async u=>{S.user=u;if(!u){S.papel='visitante';renderGate();return}
-   const ref=firebase.firestore().doc('usuarios/'+u.uid);let snap=null;try{snap=await ref.get()}catch(e){}
-   if(snap&&!snap.exists){try{await ref.set({email:u.email||'',nome:u.displayName||'',papel:u.email===ADMIN_EMAIL?'alto':'pendente',militarId:'',criadoEm:Date.now()})}catch(e){}}
-   ref.onSnapshot(x=>{const d=x.data()||{};const p=u.email===ADMIN_EMAIL?'alto':(d.papel||'pendente');S.profile=d;const was=S.papel;S.papel=p;if(S.subStarted&&(S.subLevel!==p||S.subCed!==!!d.ced||S.subMid!==(d.militarId||''))){location.reload();return}renderGate();if(lvl()>=1)startSubs();rAll()},()=>{S.papel='pendente';renderGate()})});
+  S.auth.onAuthStateChanged(async u=>{S.authUser=u;if(!u){S.user=null;S.papel='visitante';renderGate();return}
+   if(!u.emailVerified){try{await u.reload()}catch(e){}const c=S.auth.currentUser;if(c&&c.emailVerified){try{await c.getIdToken(true)}catch(e){}authReady(c);return}
+    S.user=null;S.papel='visitante';renderGate();if(!S.actBusy&&!($('#dAu').open))openAuth('vf');return}
+   authReady(u)});
+  handleAction();
   return}
  S.demo=!window.claude;try{db=S.demo?localDB():await window.claude.use('db')}catch(e){db=null}if(S.demo&&db){S.demoDb=db;$('#demo').hidden=false}
  if(!db){clearTimeout(lt);setStatus('off','Banco do comando indisponível nesta visualização. Os geradores de texto funcionam normalmente; o controle de efetivo exige acesso de editor no link compartilhado.');S.loaded=true;rAll();return}
