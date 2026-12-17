@@ -1,0 +1,75 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Funções de apoio ----------
+    function signed() { return request.auth != null; }
+    function isOwnerEmail() {
+      return signed()
+        && request.auth.token.email == 'exercitobrasileirolomita@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function hasProfile() {
+      return signed() && exists(/databases/$(database)/documents/usuarios/$(request.auth.uid));
+    }
+    function me() { return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data; }
+    function papel() { return hasProfile() ? me().papel : 'nenhum'; }
+    function isAlto()    { return isOwnerEmail() || papel() == 'alto'; }
+    function isComando() { return isAlto() || papel() == 'comando'; }
+    function isMilitar() { return isComando() || papel() == 'militar'; }
+    function myMilitar() { return hasProfile() && ('militarId' in me()) ? me().militarId : ''; }
+
+    // ---------- Contas de acesso ----------
+    match /usuarios/{uid} {
+      allow read: if signed() && (request.auth.uid == uid || isComando());
+      // cada pessoa cria o próprio cadastro, sempre como "pendente"
+      allow create: if signed() && request.auth.uid == uid
+        && (request.resource.data.papel == 'pendente' || isOwnerEmail());
+      // só o Alto Comando muda nível e vínculo
+      allow update, delete: if isAlto();
+    }
+
+    // ---------- Efetivo ----------
+    match /efetivo/{id} {
+      allow read: if isMilitar();
+      allow create, delete: if isComando();
+      allow update: if isComando()
+        || (isMilitar() && myMilitar() == id
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['emServico', 'servicoPor']));
+    }
+
+    // ---------- Ponto eletrônico ----------
+    match /ponto/{docId} {
+      allow read: if isMilitar();
+      allow delete: if isComando();
+      allow create, update: if isComando()
+        || (isMilitar() && request.resource.data.mid == myMilitar()
+            && (resource == null || resource.data.mid == myMilitar()));
+    }
+
+    // ---------- Presença ----------
+    match /presenca/{dia} {
+      allow read: if isMilitar();
+      allow write: if isComando();
+    }
+
+    // ---------- Disciplina ----------
+    match /ocorrencias/{id} {
+      allow read, write: if isComando();
+    }
+
+    // ---------- Recrutamento ----------
+    match /recrutamento/{id} {
+      allow read, update, delete: if isComando();
+      allow create: if isComando() || (
+        request.resource.data.keys().hasOnly(['qra','discord','level','idade','setor','genero','obs','etapa','origem','data','quiz','score','recrutador','efId'])
+        && request.resource.data.etapa == 'Inscrito'
+        && request.resource.data.origem == 'site'
+        && request.resource.data.qra is string && request.resource.data.qra.size() >= 2 && request.resource.data.qra.size() <= 40
+        && request.resource.data.discord is string && request.resource.data.discord.size() <= 40
+        && request.resource.data.obs is string && request.resource.data.obs.size() <= 600
+        && request.resource.data.idade is number && request.resource.data.idade >= 16
+      );
+    }
+  }
+}
