@@ -27,6 +27,20 @@ service cloud.firestore {
         : (myEf().funcao == '3º Comando' ? 'c3' : 'x'));
     }
     function isCED() { return isAlto() || (hasProfile() && papel() != 'pendente' && ('ced' in me()) && me().ced == true); }
+    function isGeneralEB() { return isOwnerEmail() || (linked() && myEf().get('patente', '') in ['FEDERAL', 'GEN-ADJ']); }
+    function pat() { return linked() ? myEf().get('patente', '') : ''; }
+    function mySet() { return linked() ? myEf().get('setor', '') : ''; }
+    function myEq() { return linked() ? myEf().get('equipe', '—') : '—'; }
+    function isUnit(e) { return e in ['Operacional', 'COE', 'GOE', 'EAGLE', 'ETROM']; }
+    // quem pode registrar no cronograma de cada escopo
+    function canAgenda(e) {
+      return (e == 'geral' && (isGeneralEB() || (hasProfile() && papel() != 'pendente' && me().get('agenda', false) == true)))
+        || (e == 'reg1' && pat() == 'TEN-GEN' && !isUnit(myEq()) && mySet() in ['SUL', 'TERRA', 'PAPA'])
+        || (e == 'reg2' && pat() == 'TEN-GEN' && !isUnit(myEq()) && mySet() in ['CENTRO', 'NORTE', 'LESTE'])
+        || (e == 'ops' && pat() == 'TEN-GEN' && isUnit(myEq()))
+        || (setorValido(e) && pat() == 'MAJ-GEN' && mySet() == e)
+        || (isUnit(e) && pat() == 'MAJ-GEN' && myEq() == e);
+    }
     function setorValido(s) { return s in ['SUL', 'TERRA', 'PAPA', 'CENTRO', 'NORTE', 'LESTE', 'S.I.E.P']; }
 
     // ---------- Contas de acesso ----------
@@ -35,8 +49,10 @@ service cloud.firestore {
       // cada pessoa cria o próprio cadastro, sempre como "pendente"
       allow create: if signed() && request.auth.uid == uid
         && (request.resource.data.papel == 'pendente' || isOwnerEmail());
-      // só o Alto Comando muda nível e vínculo
-      allow update, delete: if isAlto();
+      // só o Alto Comando muda nível e vínculo; a designação para a agenda geral é da Federal ou do General Adjunto
+      allow update: if isAlto()
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['agenda']) || isGeneralEB());
+      allow delete: if isAlto();
     }
 
     // ---------- Efetivo ----------
@@ -139,6 +155,27 @@ service cloud.firestore {
         && ((request.resource.data.confirmado == false && !('uid' in request.resource.data) && !('denMid' in request.resource.data))
             || (request.resource.data.confirmado == true && request.resource.data.tipo == 'interna' && signed()
                 && request.resource.data.uid == request.auth.uid && myMilitar() != '' && request.resource.data.denMid == myMilitar()));
+    }
+
+    // ---------- Cronograma semanal ----------
+    match /cronograma/{id} {
+      allow read: if isMilitar();
+      allow create: if isMilitar() && canAgenda(request.resource.data.escopo);
+      allow update: if isMilitar() && canAgenda(resource.data.escopo) && canAgenda(request.resource.data.escopo);
+      allow delete: if isMilitar() && canAgenda(resource.data.escopo);
+    }
+
+    // ---------- Reuniões ----------
+    match /reunioes/{id} {
+      allow read: if isAlto()
+        || (isMilitar() && resource.data.tipo == 'setor')
+        || (isComando() && resource.data.tipo == 'comandos')
+        || (signed() && resource.data.criadorUid == request.auth.uid)
+        || (isMilitar() && myMilitar() != '' && myMilitar() in resource.data.participantes);
+      allow create: if isComando() && request.resource.data.criadorUid == request.auth.uid
+        && request.resource.data.tipo in ['individual', 'setor', 'comandos', 'alto']
+        && (request.resource.data.tipo != 'alto' || isAlto());
+      allow update, delete: if isAlto() || (signed() && resource.data.criadorUid == request.auth.uid);
     }
   }
 }
