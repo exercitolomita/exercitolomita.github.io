@@ -26,6 +26,7 @@ service cloud.firestore {
         : (myEf().funcao == '2º Comando' ? 'c2'
         : (myEf().funcao == '3º Comando' ? 'c3' : 'x'));
     }
+    function isCED() { return isAlto() || (hasProfile() && papel() != 'pendente' && ('ced' in me()) && me().ced == true); }
     function setorValido(s) { return s in ['SUL', 'TERRA', 'PAPA', 'CENTRO', 'NORTE', 'LESTE', 'S.I.E.P']; }
 
     // ---------- Contas de acesso ----------
@@ -64,7 +65,8 @@ service cloud.firestore {
 
     // ---------- Disciplina ----------
     match /ocorrencias/{id} {
-      allow read, write: if isComando();
+      allow read, create: if isComando() || isCED();
+      allow update, delete: if isComando();
     }
 
     // ---------- Recrutamento ----------
@@ -105,8 +107,8 @@ service cloud.firestore {
 
     // ---------- Processos de exoneração ----------
     match /exoneracoes/{id} {
-      allow read: if isComando();
-      allow create: if (isAlto() || leaderOf(request.resource.data.setor))
+      allow read: if isComando() || isCED();
+      allow create: if (isAlto() || leaderOf(request.resource.data.setor) || isCED())
         && request.resource.data.status == 'apreciacao';
       // parecer: cada comando do setor só preenche o próprio campo
       // chancela: Alto Comando
@@ -116,6 +118,27 @@ service cloud.firestore {
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pareceres'])
             && request.resource.data.pareceres.diff(resource.data.pareceres).affectedKeys().hasOnly([cmdSlot()]));
       allow delete: if isAlto();
+    }
+
+    // ---------- Canal de denúncias (Conselho de Ética e Disciplina) ----------
+    match /denuncias/{id} {
+      allow read, update: if isCED();
+      allow delete: if isAlto();
+      // qualquer pessoa registra; só os campos do formulário
+      allow create: if request.resource.data.keys().hasOnly(['tipo','status','nome','vinculo','discord','envolvidos','quando','local','relato','prova','confirmado','uid','denMid','data','criadoEm'])
+        && request.resource.data.tipo in ['externa', 'interna']
+        && request.resource.data.status == 'recebida'
+        && request.resource.data.nome is string && request.resource.data.nome.size() >= 2 && request.resource.data.nome.size() <= 60
+        && request.resource.data.vinculo is string && request.resource.data.vinculo.size() <= 60
+        && request.resource.data.discord is string && request.resource.data.discord.size() >= 2 && request.resource.data.discord.size() <= 40
+        && request.resource.data.envolvidos is string && request.resource.data.envolvidos.size() >= 2 && request.resource.data.envolvidos.size() <= 300
+        && request.resource.data.quando is string && request.resource.data.quando.size() <= 40
+        && request.resource.data.local is string && request.resource.data.local.size() <= 80
+        && request.resource.data.relato is string && request.resource.data.relato.size() >= 30 && request.resource.data.relato.size() <= 3000
+        && request.resource.data.prova is string && request.resource.data.prova.size() <= 300
+        && ((request.resource.data.confirmado == false && !('uid' in request.resource.data) && !('denMid' in request.resource.data))
+            || (request.resource.data.confirmado == true && request.resource.data.tipo == 'interna' && signed()
+                && request.resource.data.uid == request.auth.uid && myMilitar() != '' && request.resource.data.denMid == myMilitar()));
     }
   }
 }
