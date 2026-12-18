@@ -2,18 +2,19 @@
 
 Portal e painel administrativo do Exército de Lomita (OneState RP).
 
-## Como o site é publicado
-Este repositório está ligado ao GitHub Pages. Toda alteração salva (commit) no arquivo `index.html`
-da branch `main` é publicada automaticamente em cerca de 1 a 2 minutos.
+**Endereço do site:** https://exercitolomita.github.io/
+O endereço antigo (jaironovais15.github.io/qg-exercito-lomita) leva automaticamente para este.
 
-## Como atualizar
-1. Abra o arquivo `index.html` aqui no GitHub.
-2. Clique no lápis (Edit) ou, para trocar o arquivo inteiro, use **Add file › Upload files** e envie a versão nova com o mesmo nome `index.html`.
-3. Escreva em poucas palavras o que mudou e clique em **Commit changes**.
-4. Aguarde 1 a 2 minutos e atualize a página do site.
+## Como o site funciona
+- O site é um único arquivo, `index.html`, publicado pelo GitHub Pages a partir da branch `main`.
+  Cada alteração salva aparece no ar em cerca de 1 a 2 minutos.
+- Contas e dados ficam no Firebase (projeto `qg-exercito-lomita`): login com nome no jogo, e-mail e senha,
+  com confirmação do e-mail por link, e banco de dados Firestore.
+- As regras de acesso ao banco ficam em `firestore.rules`. Depois de alterar esse arquivo, é preciso
+  publicar as regras no console do Firebase (Firestore › Regras › Publicar).
 
-Se algo der errado, abra **History** do arquivo e restaure a versão anterior.
-
-## Situação atual
-- Versão em **modo demonstração**: os dados do painel, do ponto e do cadastro ficam salvos só no navegador de quem usa.
-- Próxima etapa: ligar ao Firebase para que os dados fiquem compartilhados entre todos os comandos.
+## Administração
+- `exercitobrasileirolomita@gmail.com` é a administradora principal. Só ela concede ou retira
+  a marca "Admin geral" de outras contas, na aba Acessos do painel do comando.
+- Os níveis de acesso (pendente, militar, comando, Alto Comando), o CED e a agenda geral
+  são definidos na mesma aba.
