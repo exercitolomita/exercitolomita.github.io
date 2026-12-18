@@ -244,7 +244,7 @@ body:not(.efv) .hero h1{max-width:760px}
 @media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.steps,.ing2{grid-template-columns:1fr}.ing{padding-block:28px 16px}.hrec{font-size:14px}}
 .fph{display:flex;gap:14px;align-items:flex-start}.fph .pv{width:96px;height:128px;border-radius:8px;background:var(--pan2);border:1px dashed var(--line);display:grid;place-items:center;overflow:hidden;font-size:12px;color:var(--mute);text-align:center;flex:none}.fph .pv img{width:100%;height:100%;object-fit:cover}.fph input[type=file]{max-width:100%}
-@media(min-width:601px){#dCrop{width:min(440px,94vw)}}.cpw{position:relative;width:min(100%,330px);aspect-ratio:3/4;margin:0 auto;background:#111;border-radius:10px;overflow:hidden;touch-action:none;cursor:grab;user-select:none}.cpw:active{cursor:grabbing}.cpw canvas{width:100%;height:100%;display:block}.cpg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(min-width:601px){#dCrop{width:min(440px,94vw)}}#cpSt.ok{color:var(--ok);font-weight:600}.cpw{position:relative;width:min(100%,330px);aspect-ratio:3/4;margin:0 auto;background:#111;border-radius:10px;overflow:hidden;touch-action:none;cursor:grab;user-select:none}.cpw:active{cursor:grabbing}.cpw canvas{width:100%;height:100%;display:block}.cpg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .idv{max-width:560px}.idv .ph2{width:120px;height:160px}.idv .b{grid-template-columns:120px minmax(0,1fr)}.idv .nm{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px;border-top:1px solid #5d6745;padding-top:10px}.idv .nm small{font-size:11px;color:#b6ad8a;text-transform:uppercase;letter-spacing:1px}.idv .nm b{font:600 20px "IBM Plex Mono",monospace;color:#d3ad56;letter-spacing:1px}
 @media(max-width:480px){.idv .b{grid-template-columns:96px minmax(0,1fr)}.idv .ph2{width:96px;height:128px}.idv dl{grid-template-columns:1fr}.idv dd{font-size:16px}}
 .idmini{display:flex;gap:14px;align-items:center}.idmini .tf{width:54px;height:72px;border-radius:6px;background:var(--pan2);overflow:hidden;flex:none;display:grid;place-items:center}.idmini .tf img{width:100%;height:100%;object-fit:cover}.idmini .tf svg{width:34px;height:40px}.idmini h3{margin:0}.idmini .mono{font-family:"IBM Plex Mono",monospace}
@@ -732,9 +732,9 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--pan);col
 
 <dialog id="dCrop" aria-labelledby="cpTi"><form method="dialog" id="cpF">
  <h3 id="cpTi" style="margin:0 0 6px">Ajustar foto 3x4</h3>
- <p class="small mute" style="margin:0 0 12px">Arraste para posicionar e aproxime até o rosto ficar dentro da marcação, do alto da cabeça até os ombros.</p>
- <div class="cpw" id="cpW"><canvas id="cpC" width="360" height="480" aria-label="Pré-visualização da foto 3x4"></canvas><svg class="cpg" viewBox="0 0 360 480" aria-hidden="true"><ellipse cx="180" cy="196" rx="88" ry="112" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-dasharray="8 6"/><path d="M30 480 C48 392 112 352 180 352 C248 352 312 392 330 480" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="8 6"/></svg></div>
- <div class="row" style="align-items:center;gap:10px;margin-top:12px"><label for="cpZ" style="margin:0">Zoom</label><input type="range" id="cpZ" min="0" max="100" value="0" style="flex:1;min-height:32px"><button type="button" id="cpR">Centralizar</button></div>
+ <p class="small mute" style="margin:0 0 6px">O rosto deve ficar dentro da marcação, com a cobertura inteira e os ombros aparecendo. Arraste e aproxime para ajustar.</p><p class="small mute" id="cpSt" role="status" style="margin:0 0 10px;min-height:1.3em"></p>
+ <div class="cpw" id="cpW"><canvas id="cpC" width="360" height="480" aria-label="Pré-visualização da foto 3x4"></canvas><svg class="cpg" viewBox="0 0 360 480" aria-hidden="true"><ellipse cx="180" cy="192" rx="66" ry="84" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-dasharray="8 6"/><path d="M24 480 C40 384 108 338 180 338 C252 338 320 384 336 480" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="8 6"/></svg></div>
+ <div class="row" style="align-items:center;gap:10px;margin-top:12px"><label for="cpZ" style="margin:0">Zoom</label><input type="range" id="cpZ" min="0" max="100" value="0" style="flex:1;min-height:32px"><button type="button" id="cpR">Enquadrar de novo</button></div>
  <div class="row" style="justify-content:flex-end;margin-top:14px"><button type="button" id="cpX">Cancelar</button><button type="button" class="pri" id="cpOk">Usar esta foto</button></div>
 </form></dialog>
 <dialog id="dAu" class="au" aria-labelledby="auTi"><form id="auF" method="dialog" novalidate>
@@ -1204,24 +1204,54 @@ async function idPNG(o){const W=1200,H=760,c=document.createElement('canvas');c.
  return new Promise(r=>c.toBlob(r,'image/png'))}
 async function idDown(o){try{const b=await idPNG(o);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='identidade-'+(o.num||'militar')+'.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('Imagem da identidade baixada')}catch(e){toast('Não foi possível gerar a imagem')}}
 
-/* recorte 3x4 */
-const CR={img:null,s:1,x:0,y:0,min:1,res:null,pt:new Map(),d0:0,s0:1};const OW=360,OH=480;
+/* recorte 3x4 com enquadramento automático pelo rosto */
+const CR={img:null,s:1,x:0,y:0,min:1,res:null,pt:new Map(),d0:0,s0:1,face:null,touched:false,tok:0};const OW=360,OH=480,ZM=10,XW=450,XH=600;
 function crClamp(){const w=CR.img.width*CR.s,h=CR.img.height*CR.s;CR.x=Math.min(0,Math.max(OW-w,CR.x));CR.y=Math.min(0,Math.max(OH-h,CR.y))}
 function crDraw(){const g=$('#cpC').getContext('2d');g.fillStyle='#222';g.fillRect(0,0,OW,OH);g.imageSmoothingQuality='high';g.drawImage(CR.img,CR.x,CR.y,CR.img.width*CR.s,CR.img.height*CR.s)}
-function crZoomTo(ns,cx,cy){ns=Math.max(CR.min,Math.min(CR.min*6,ns));cx=cx??OW/2;cy=cy??OH/2;const ix=(cx-CR.x)/CR.s,iy=(cy-CR.y)/CR.s;CR.s=ns;CR.x=cx-ix*ns;CR.y=cy-iy*ns;crClamp();$('#cpZ').value=Math.round(Math.log(CR.s/CR.min)/Math.log(6)*100);crDraw()}
-function crReset(){const I=CR.img;CR.min=Math.max(OW/I.width,OH/I.height);const land=I.width>I.height*1.15;CR.s=CR.min*(land?1.8:1.25);const fx=I.width/2,fy=I.height*(land?.4:.36);CR.x=OW/2-fx*CR.s;CR.y=OH*.42-fy*CR.s;crClamp();$('#cpZ').value=Math.round(Math.log(CR.s/CR.min)/Math.log(6)*100);crDraw()}
+const crSync=()=>{$('#cpZ').value=Math.round(Math.log(CR.s/CR.min)/Math.log(ZM)*100)};
+function crZoomTo(ns,cx,cy){ns=Math.max(CR.min,Math.min(CR.min*ZM,ns));cx=cx??OW/2;cy=cy??OH/2;const ix=(cx-CR.x)/CR.s,iy=(cy-CR.y)/CR.s;CR.s=ns;CR.x=cx-ix*ns;CR.y=cy-iy*ns;crClamp();crSync();crDraw()}
+/* padrão 3x4: rosto (testa ao queixo) com 32% da altura, centrado e a 40% do topo; sobra espaço para a cobertura e os ombros */
+function crFrame(f){CR.s=Math.max(CR.min,Math.min(CR.min*ZM,.32*OH/f.h));CR.x=OW/2-f.cx*CR.s;CR.y=.40*OH-f.cy*CR.s;crClamp();crSync();crDraw()}
+function crGuess(){const I=CR.img,land=I.width>I.height*1.15;return land?{cx:I.width/2,cy:I.height*.32,h:I.height*.13}:{cx:I.width/2,cy:I.height*.3,h:I.height*.1}}
+function crReset(){CR.min=Math.max(OW/CR.img.width,OH/CR.img.height);crFrame(CR.face||crGuess())}
+let FA=null;
+function loadFA(){if(FA)return FA;FA=new Promise((ok,no)=>{if(window.faceapi){ok(window.faceapi);return}const sc=document.createElement('script');sc.src='vendor/faceapi/face-api.js';sc.onload=()=>ok(window.faceapi);sc.onerror=no;document.head.appendChild(sc)}).then(async fa=>{await fa.nets.tinyFaceDetector.loadFromUri('vendor/faceapi/model');return fa}).catch(e=>{FA=null;throw e});return FA}
+async function findFace(img){const fa=await loadFA();let best=null;
+ for(const [rx,ry,rw,rh] of [[.3,0,.4,.62],[.2,0,.6,.78],[0,0,1,1],[.1,0,.8,.92]]){const sx=rx*img.width,sy=ry*img.height,sw=rw*img.width,sh=rh*img.height,k=608/Math.max(sw,sh);
+  const c=document.createElement('canvas');c.width=Math.round(sw*k);c.height=Math.round(sh*k);c.getContext('2d').drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height);
+  const r=await fa.detectAllFaces(c,new fa.TinyFaceDetectorOptions({inputSize:608,scoreThreshold:.4}));
+  r.forEach(d=>{const b=d.box,f={cx:sx+(b.x+b.width/2)/k,cy:sy+(b.y+b.height/2)/k,h:b.height/k,sc:d.score};if(f.h>img.height*.03&&(!best||f.sc>best.sc))best=f});if(best&&best.sc>.8)break}
+ return best}
+const crSt=(t,ok)=>{const e=$('#cpSt');e.textContent=t;e.className='small '+(ok===true?'ok':ok===false?'mute':'mute')};
 function openCrop(file){return new Promise(res=>{if(!file||!/^image\//.test(file.type)){toast('Escolha uma imagem (print da tela)');res(null);return}if(file.size>20*1024*1024){toast('Imagem grande demais (máximo 20 MB)');res(null);return}
- const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{URL.revokeObjectURL(u);const k=Math.min(1,2400/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);CR.img=c;CR.res=res;crReset();$('#dCrop').showModal()};im.onerror=()=>{URL.revokeObjectURL(u);toast('Não foi possível abrir esta imagem');res(null)};im.src=u})}
+ const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{URL.revokeObjectURL(u);const k=Math.min(1,2400/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  CR.img=c;CR.res=res;CR.face=null;CR.touched=false;const tk=++CR.tok;crReset();crSt('Procurando o rosto para enquadrar…');$('#dCrop').showModal();
+  findFace(c).then(f=>{if(tk!==CR.tok)return;if(f){CR.face=f;if(!CR.touched)crReset();crSt('Rosto encontrado e enquadrado no padrão 3x4. Ajuste se precisar.',true)}else crSt('Não encontramos o rosto automaticamente. Arraste e aproxime para enquadrar.',false)}).catch(()=>{if(tk===CR.tok)crSt('Enquadramento automático indisponível agora. Arraste e aproxime para enquadrar.',false)})};
+ im.onerror=()=>{URL.revokeObjectURL(u);toast('Não foi possível abrir esta imagem');res(null)};im.src=u})}
 const crPos=e=>{const r=$('#cpC').getBoundingClientRect();return [(e.clientX-r.left)*OW/r.width,(e.clientY-r.top)*OH/r.height]};
-$('#cpW').addEventListener('pointerdown',e=>{$('#cpW').setPointerCapture(e.pointerId);CR.pt.set(e.pointerId,crPos(e));if(CR.pt.size===2){const [a,b]=[...CR.pt.values()];CR.d0=Math.hypot(a[0]-b[0],a[1]-b[1]);CR.s0=CR.s}});
+$('#cpW').addEventListener('pointerdown',e=>{CR.touched=true;$('#cpW').setPointerCapture(e.pointerId);CR.pt.set(e.pointerId,crPos(e));if(CR.pt.size===2){const [a,b]=[...CR.pt.values()];CR.d0=Math.hypot(a[0]-b[0],a[1]-b[1]);CR.s0=CR.s}});
 $('#cpW').addEventListener('pointermove',e=>{if(!CR.pt.has(e.pointerId)||!CR.img)return;const p=crPos(e),o=CR.pt.get(e.pointerId);CR.pt.set(e.pointerId,p);if(CR.pt.size===1){CR.x+=p[0]-o[0];CR.y+=p[1]-o[1];crClamp();crDraw()}else if(CR.pt.size===2){const [a,b]=[...CR.pt.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(CR.d0)crZoomTo(CR.s0*d/CR.d0,(a[0]+b[0])/2,(a[1]+b[1])/2)}});
 ['pointerup','pointercancel'].forEach(t=>$('#cpW').addEventListener(t,e=>{CR.pt.delete(e.pointerId);CR.d0=0}));
-$('#cpW').addEventListener('wheel',e=>{e.preventDefault();const p=crPos(e);crZoomTo(CR.s*(e.deltaY<0?1.08:1/1.08),p[0],p[1])},{passive:false});
-$('#cpZ').addEventListener('input',()=>crZoomTo(CR.min*Math.pow(6,$('#cpZ').value/100)));
-$('#cpR').addEventListener('click',crReset);
-const crEnd=v=>{const r=CR.res;CR.res=null;CR.pt.clear();if($('#dCrop').open)$('#dCrop').close();if(r)r(v)};
+$('#cpW').addEventListener('wheel',e=>{e.preventDefault();CR.touched=true;const p=crPos(e);crZoomTo(CR.s*(e.deltaY<0?1.08:1/1.08),p[0],p[1])},{passive:false});
+$('#cpZ').addEventListener('input',()=>{CR.touched=true;crZoomTo(CR.min*Math.pow(ZM,$('#cpZ').value/100))});
+$('#cpR').addEventListener('click',()=>{CR.touched=false;crReset()});
+const crEnd=v=>{const r=CR.res;CR.res=null;CR.tok++;CR.pt.clear();if($('#dCrop').open)$('#dCrop').close();if(r)r(v)};
 $('#cpX').addEventListener('click',()=>crEnd(null));$('#dCrop').addEventListener('close',()=>{if(CR.res)crEnd(null)});
-$('#cpOk').addEventListener('click',()=>{const c=document.createElement('canvas');c.width=OW;c.height=OH;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(CR.img,CR.x,CR.y,CR.img.width*CR.s,CR.img.height*CR.s);let u=c.toDataURL('image/jpeg',.86);if(u.length>170000)u=c.toDataURL('image/jpeg',.72);crEnd(u)});
+/* tratamento: níveis automáticos suaves, nitidez e vinheta leve de retrato */
+function crEnhance(c){const g=c.getContext('2d'),W=c.width,H=c.height,im=g.getImageData(0,0,W,H),d=im.data,n=W*H;
+ const hist=new Uint32Array(256);for(let i=0;i<d.length;i+=4)hist[(d[i]*77+d[i+1]*150+d[i+2]*29)>>8]++;let lo=0,hi=255,acc=0;for(;lo<255;lo++){acc+=hist[lo];if(acc>n*.01)break}acc=0;for(;hi>0;hi--){acc+=hist[hi];if(acc>n*.01)break}
+ const span=Math.max(64,hi-lo),lut=new Uint8ClampedArray(256);for(let v=0;v<256;v++){const st=(v-lo)*255/span;lut[v]=Math.round(v*.45+st*.55)}
+ const src=new Float32Array(n*3);for(let i=0,j=0;i<d.length;i+=4,j+=3){src[j]=lut[d[i]];src[j+1]=lut[d[i+1]];src[j+2]=lut[d[i+2]]}
+ const bl=new Float32Array(n*3),tmp=new Float32Array(n*3);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)for(let ch=0;ch<3;ch++){let s=0,k=0;for(let dx=-1;dx<=1;dx++){const xx=x+dx;if(xx>=0&&xx<W){s+=src[(y*W+xx)*3+ch];k++}}tmp[(y*W+x)*3+ch]=s/k}
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)for(let ch=0;ch<3;ch++){let s=0,k=0;for(let dy=-1;dy<=1;dy++){const yy=y+dy;if(yy>=0&&yy<H){s+=tmp[(yy*W+x)*3+ch];k++}}bl[(y*W+x)*3+ch]=s/k}
+ const cx=W/2,cy=H*.42,rmax=Math.hypot(W/2,H*.58);
+ for(let y=0,j=0,i=0;y<H;y++)for(let x=0;x<W;x++,j+=3,i+=4){const r=Math.hypot(x-cx,y-cy)/rmax,vg=1-.16*Math.max(0,r-.55)/.45;for(let ch=0;ch<3;ch++){const v=src[j+ch]+.45*(src[j+ch]-bl[j+ch]);d[i+ch]=v*vg}}
+ g.putImageData(im,0,0)}
+$('#cpOk').addEventListener('click',()=>{const c=document.createElement('canvas');c.width=XW;c.height=XH;const g=c.getContext('2d');g.imageSmoothingQuality='high';const k=XW/OW;g.drawImage(CR.img,CR.x*k,CR.y*k,CR.img.width*CR.s*k,CR.img.height*CR.s*k);try{crEnhance(c)}catch(e){}
+ let u='';for(const q of [.86,.78,.7,.6]){u=c.toDataURL('image/jpeg',q);if(u.length<185000)break}crEnd(u)});
+/* carrega o detector assim que a pessoa vai escolher a foto */
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#rcF,#pfFi'))loadFA().catch(()=>{})},true);
 async function pickFoto(inp,pv){const f=inp.files&&inp.files[0];inp.value='';if(!f)return '';const u=await openCrop(f);if(u&&pv)pv.innerHTML='<img alt="Foto 3x4" src="'+u+'">';return u||''}
 let rcFoto='';$('#rcF').addEventListener('change',async e=>{const u=await pickFoto(e.target,$('#rcPv'));if(u)rcFoto=u});
 
