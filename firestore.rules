@@ -76,7 +76,44 @@ service cloud.firestore {
       allow create, delete: if isComando();
       allow update: if isComando()
         || (isMilitar() && myMilitar() != '' && myMilitar() == id
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['emServico', 'servicoPor']));
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['emServico', 'servicoPor', 'discord', 'discordId', 'idMil', 'idEm', 'idVia'])
+            && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['discord', 'discordId'])
+                || (request.resource.data.get('discord', '') is string && request.resource.data.get('discord', '').size() <= 40
+                    && request.resource.data.get('discordId', '') is string && request.resource.data.get('discordId', '').matches('^$|^[0-9]{17,20}$')))
+            // o número da identidade só é gravado uma vez, e precisa ter sido criado na mesma operação
+            && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['idMil'])
+                || (resource.data.get('idMil', '') == ''
+                    && existsAfter(/databases/$(database)/documents/idmil/$(request.resource.data.idMil)))));
+    }
+
+    // ---------- Identidade militar ----------
+    // números emitidos (EB + data + ordem do dia); só a data, sem dados pessoais
+    match /idmil/{num} {
+      allow read: if true;
+      allow create: if num.matches('^EB[0-9]{8}-[0-9]{2,3}$')
+        && request.resource.data.keys().hasOnly(['dia', 'criadoEm'])
+        && request.resource.data.dia is string && request.resource.data.dia.matches('^[0-9]{8}$')
+        && num.matches('^EB' + request.resource.data.dia + '-.*');
+      allow delete: if isAlto();
+    }
+    // fotos 3x4 (JPEG pequeno); todo militar aprovado vê
+    match /fotos/{num} {
+      allow read: if isMilitar();
+      // criada junto com o número, inclusive pelo recruta no cadastro público
+      allow create: if num.matches('^EB[0-9]{8}-[0-9]{2,3}$')
+        && !exists(/databases/$(database)/documents/idmil/$(num))
+        && existsAfter(/databases/$(database)/documents/idmil/$(num))
+        && fotoValida();
+      // troca da foto: o próprio militar ou o comando
+      allow update: if (isComando() || (linked() && myEf().get('idMil', '') == num)) && fotoValida();
+      allow delete: if isAlto();
+    }
+    function fotoValida() {
+      return request.resource.data.keys().hasOnly(['img', 'em'])
+        && request.resource.data.img is string
+        && request.resource.data.img.size() > 1000 && request.resource.data.img.size() < 200000
+        && request.resource.data.img.split(',').size() == 2
+        && request.resource.data.img.split(',')[0] == 'data:image/jpeg;base64';
     }
 
     // ---------- Ponto eletrônico ----------
@@ -119,7 +156,10 @@ service cloud.firestore {
       allow read: if isComando();
       // cadastro público feito pelo próprio recruta
       allow create: if isComando() || (
-        request.resource.data.keys().hasOnly(['qra','genero','discordId','discord','recrutador','setor','status','origem','data','criadoEm'])
+        request.resource.data.keys().hasOnly(['qra','genero','discordId','discord','recrutador','setor','status','origem','data','criadoEm','idMil'])
+        && request.resource.data.idMil is string
+        && existsAfter(/databases/$(database)/documents/idmil/$(request.resource.data.idMil))
+        && existsAfter(/databases/$(database)/documents/fotos/$(request.resource.data.idMil))
         && request.resource.data.status == 'observacao'
         && request.resource.data.origem == 'site'
         && request.resource.data.qra is string && request.resource.data.qra.size() >= 2 && request.resource.data.qra.size() <= 40
