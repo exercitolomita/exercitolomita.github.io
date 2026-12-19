@@ -1464,7 +1464,7 @@ function chSync(){if(!RTD)return;
   us.forEach(u=>{const adm=!!u.admin||u.email===ADMIN_EMAIL,P={militar:1,comando:2,alto:3}[u.papel]||0,ef=u.militarId?efById(u.militarId):null;
    if(u.militarId&&!ef&&chMem[u.id]){keep.add(u.id);return}
    if(ef&&ef.status!=='Exonerado'&&(P||adm)){const o={n:nomeM(ef).slice(0,80),s:sk(ef.setor),p:adm?3:P,m:ef.id};if(adm)o.adm=true;want[u.id]=o}
-   else if(adm)want[u.id]={n:'Administração',s:'',p:3,adm:true}});
+   else if(adm)want[u.id]={n:'Administração',s:'',p:3,adm:true};else if(P===3)want[u.id]={n:(String(u.nome||'Militar').slice(0,60)+' (Alto Comando)'),s:'',p:3}});
   const up={};Object.keys(want).forEach(k=>{if(JSON.stringify(chCanon(chMem[k]||{}))!==JSON.stringify(want[k]))up['membros/'+k]=want[k]});Object.keys(chMem).forEach(k=>{if(!want[k]&&!keep.has(k))up['membros/'+k]=null});
   if(Object.keys(up).length)RTD.upd(up).catch(()=>{})},1200)}
 /* chamado do setor */
