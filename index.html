@@ -1070,6 +1070,9 @@ const PAT=[
 ];
 const SET=['SUL','TERRA','PAPA','CENTRO','NORTE','LESTE','COE','GOIE','EAGLE','S.I.E.P'];
 const REG=[{n:'1º Regimento',s:['SUL','TERRA','PAPA']},{n:'2º Regimento',s:['CENTRO','NORTE','LESTE']},{n:'Forças Especiais',s:['COE','GOIE','EAGLE']}];
+/* lotação do Alto Comando: o regimento inteiro (ou o Comando-Geral), não um setor */
+const AREG=['1º Regimento','2º Regimento','Forças Especiais','Comando-Geral'],SETA=[...SET,...AREG];
+const setGrp=sel=>'<optgroup label="Setores">'+opt(SET,sel)+'</optgroup><optgroup label="Alto Comando (regimento)">'+opt(AREG,sel)+'</optgroup>';
 const ESP=[{n:'COE',g:'Forças Especiais',d:'Operações especiais de alta complexidade e risco. Tem 1º, 2º e 3º Comando, como um setor.'},{n:'GOIE',g:'Forças Especiais',d:'G.O.I.E: ações de elite e intervenção em ocorrências críticas. Tem 1º, 2º e 3º Comando, como um setor.'},{n:'EAGLE',g:'Forças Especiais',d:'Inteligência, reconhecimento e apoio em missões especiais. Tem 1º, 2º e 3º Comando, como um setor.'},{n:'ETROM',g:'Grupo especial',d:'Força Tática Estratégica: operações estratégicas e eventos especiais, apoio aos eventos diários de roubo de material, rondas setoriais, resposta rápida a ocorrências com DP e HP, sequestros, resgates de QSV e distúrbios.'},{n:'GATS',g:'Grupo especial',d:'Grupo de Agilidade Tática e Segurança, o grupo operacional feminino. Atividades às terças, 19h30, e quintas, 21h00, no QTH Casa Branca. O Alto Comando autoriza continências e macros na cor rosa durante as ações do grupo.'},{n:'Esquadrão de Elite',g:'Grupo especial',d:'Representantes escolhidos de cada unidade para torneios e competições. A composição fica na página Torneios.'}];
 const EQ=['—','ETROM','GATS'];
 const EV=[{k:'e1100',h:'11:00',m:660},{k:'e1300',h:'13:00',m:780},{k:'e1500',h:'15:00',m:900},{k:'e1700',h:'17:00',m:1020},{k:'e1900',h:'19:00',m:1140},{k:'e2115',h:'21:15',m:1275}];
@@ -1399,7 +1402,9 @@ function rCompose(){const gr=msgGroups(),max=mgMax();
 /* salas: geral (todo o EB), s_<setor>, cmd (comandos + Alto), dm_<a>_<b> (privadas). Presença em online/<uid>. Membros espelhados em membros/<uid> pelo Alto Comando. */
 const TS={'.sv':'timestamp'};
 const sk=s=>String(s||'').replace(/[^A-Za-z0-9]/g,'');
-const skS=k=>SET.find(x=>sk(x)===k)||k;
+const skS=k=>SETA.find(x=>sk(x)===k)||k;
+const chIsSec=k=>SET.some(x=>sk(x)===k);
+const chSL=m=>m.s?(chIsSec(m.s)?'Setor '+skS(m.s):skS(m.s)):m.adm?'Administração':'Alto Comando';
 const dmId=(a,b)=>'dm_'+[a,b].sort().join('_');
 let RTD=null,rtP=null,chKey=null,chUns=[],chUns2=[],chMem={},chMemOk=false,chOn={},chMe=null,chUid='',chErr=false,chRoom=LS.get('chroom','geral'),chMsgs=[],chRoomUn=null,chRoomId='',chLast={},chLastUn={},chLastFirst={},chDms={},chPend=null,chPick=false,chOl=false,chCallFirst=true,chSyncT=0,chCallOpen=false,cmMode=LS.get('cmm','chat'),chDemoSeed=false,chLoaded=false,chDenied=false,chDen=false;
 const chSeen=LS.get('chseen',{});
@@ -1427,11 +1432,11 @@ function chSubs(){chUns2.forEach(u=>{try{u()}catch(e){}});chUns2=[];chOn={};chDm
  chUns2.push(RTD.presence(chUid));
  chUns2.push(RTD.on('online',v=>{chOn=v||{};rChat()}));
  chUns2.push(RTD.on('dmidx/'+chUid,v=>{chDms=v||{};chWatch();rChat()}));
- if(chMe.s)chUns2.push(RTD.on('chamado/'+chMe.s,v=>chCall(v)));
+ if(chIsSec(chMe.s))chUns2.push(RTD.on('chamado/'+chMe.s,v=>chCall(v)));
  chWatch();chOpenRoom()}
 /* quem pode abrir conversa privada com quem: comandos com todos; militar com o próprio setor, fora o Alto Comando */
 const chCanStart=o=>!!chMe&&!!o&&(chMe.p>=2||(!!chMe.s&&o.s===chMe.s&&o.p<3));
-function chRooms(){if(!chMe)return[];const r=[{id:'geral',n:'Sala geral do EB',d:'Todos os setores'}];if(chMe.s)r.push({id:'s_'+chMe.s,n:'Setor '+skS(chMe.s),d:'Só o seu setor'});if(chMe.p>=2)r.push({id:'cmd',n:'Sala dos comandos',d:'Comandos e Alto Comando'});
+function chRooms(){if(!chMe)return[];const r=[{id:'geral',n:'Sala geral do EB',d:'Todos os setores'}];if(chIsSec(chMe.s))r.push({id:'s_'+chMe.s,n:'Setor '+skS(chMe.s),d:'Só o seu setor'});if(chMe.p>=2)r.push({id:'cmd',n:'Sala dos comandos',d:'Comandos e Alto Comando'});
  if(chMe.p===3&&/^s_/.test(chRoom)&&chRoom!=='s_'+chMe.s)r.push({id:chRoom,n:'Setor '+skS(chRoom.slice(2)),d:'Visita do Alto Comando'});
  Object.entries(chDms).sort((a,b)=>(b[1].at||0)-(a[1].at||0)).slice(0,30).forEach(([o,x])=>r.push({id:dmId(chUid,o),n:(chMem[o]||{}).n||x.n,d:'Conversa privada',dm:o}));
  if(chPend&&!r.some(x=>x.id===chPend.id))r.push({id:chPend.id,n:chPend.n,d:'Conversa nova',dm:chPend.o});
@@ -1498,7 +1503,7 @@ function rChat(){chBadge();const box=$('#chB');if(!box||location.hash!=='#comuni
  $('#chF').hidden=chPick;
  if(chPick){const q=($('#chPq')&&$('#chPq').value)||'';const L=Object.entries(chMem).filter(([u,m])=>u!==chUid&&chCanStart(m)&&(!q||m.n.toLowerCase().includes(q.toLowerCase()))).sort((a,b)=>(chOnline(b[0])-chOnline(a[0]))||a[1].n.localeCompare(b[1].n)).slice(0,60);
   if(!$('#chPq')){$('#chL').innerHTML='<div class="chpk"><input id="chPq" placeholder="Buscar pelo nome" autocomplete="off" aria-label="Buscar militar"><div id="chPl"></div></div>';$('#chPq').addEventListener('input',()=>rChat());$('#chPq').focus()}
-  $('#chPl').innerHTML=L.length?L.map(([u,m])=>'<button type="button" class="chp" data-dm="'+esc(u)+'"><i class="dot'+(chOnline(u)?' on':'')+'"></i><span><b>'+esc(m.n)+'</b><small>'+esc(m.s?'Setor '+skS(m.s):m.adm?'Administração':'Alto Comando')+(chOnline(u)?' · online':'')+'</small></span></button>').join(''):'<p class="mute small">Ninguém encontrado.</p>'}
+  $('#chPl').innerHTML=L.length?L.map(([u,m])=>'<button type="button" class="chp" data-dm="'+esc(u)+'"><i class="dot'+(chOnline(u)?' on':'')+'"></i><span><b>'+esc(m.n)+'</b><small>'+esc(chSL(m))+(chOnline(u)?' · online':'')+'</small></span></button>').join(''):'<p class="mute small">Ninguém encontrado.</p>'}
  else{const el=$('#chL'),near=el.scrollHeight-el.scrollTop-el.clientHeight<80||el.dataset.rid!==chRoomId;let h='',lastU='',lastT=0,lastD='';
   if(chDenied)h='<p class="mute small chempty">Você não tem acesso a esta sala.</p>';
   else if(!chLoaded)h='<p class="mute small chempty">Carregando…</p>';
@@ -1507,7 +1512,7 @@ function rChat(){chBadge();const box=$('#chB');if(!box||location.hash!=='#comuni
    h+='<div class="chmsg'+(me?' me':'')+(m.c?' cc':'')+(grp?' gr':'')+'">'+(grp?'':'<div class="chmh"><b>'+esc(me?'Você':m.n)+'</b><time>'+hhmm(m.at||Date.now())+'</time>'+(chMe.p===3&&!/^dm_/.test(chRoomId)?'<button type="button" class="chdel" data-del="'+esc(m.id)+'" aria-label="Apagar mensagem">Apagar</button>':'')+'</div>')+'<div class="chmt">'+(m.c?'<b>Chamado do setor.</b> ':'')+esc(m.t).replace(/\n/g,'<br>')+'</div></div>';lastU=m.u;lastT=m.at})
   el.innerHTML=h;if(near){el.scrollTop=el.scrollHeight}el.dataset.rid=chRoomId;chMarkSeen()}
  const ord=Object.keys(chOn).filter(u=>chMem[u]).sort((a,b)=>{const A=chMem[a],B=chMem[b];return ((B.s===chMe.s)-(A.s===chMe.s))||(B.p-A.p)||A.n.localeCompare(B.n)});
- $('#chO').innerHTML='<b class="chg">Online agora · '+ord.length+'</b>'+(ord.length?ord.map(u=>{const m=chMem[u],me=u===chUid,ok=!me&&(chCanStart(m)||chDms[u]);return '<button type="button" class="chp" '+(ok?'data-dm="'+esc(u)+'" title="Conversar com '+esc(m.n)+'"':'disabled')+'><i class="dot on"></i><span><b>'+esc(m.n)+(me?' (você)':'')+'</b><small>'+esc(m.s?'Setor '+skS(m.s):m.adm?'Administração':'Alto Comando')+'</small></span></button>'}).join(''):'<p class="mute small">Ninguém online.</p>')+'<p class="small mute" style="margin:12px 4px 0">Toque em um nome para conversar em particular.</p>';
+ $('#chO').innerHTML='<b class="chg">Online agora · '+ord.length+'</b>'+(ord.length?ord.map(u=>{const m=chMem[u],me=u===chUid,ok=!me&&(chCanStart(m)||chDms[u]);return '<button type="button" class="chp" '+(ok?'data-dm="'+esc(u)+'" title="Conversar com '+esc(m.n)+'"':'disabled')+'><i class="dot on"></i><span><b>'+esc(m.n)+(me?' (você)':'')+'</b><small>'+esc(chSL(m))+'</small></span></button>'}).join(''):'<p class="mute small">Ninguém online.</p>')+'<p class="small mute" style="margin:12px 4px 0">Toque em um nome para conversar em particular.</p>';
  $('#chW').classList.toggle('ol',chOl)}
 $('#chB')&&$('#chB').addEventListener('click',async e=>{const t=e.target;
  const r=t.closest('[data-r]');if(r){chPick=false;chRoom=r.dataset.r;if(!(chPend&&chPend.id===chRoom))chPend=null;chOl=false;rChat();$('#chT')&&$('#chT').focus();return}
@@ -1545,7 +1550,7 @@ $('#fTr').addEventListener('submit',async ev=>{ev.preventDefault();const t=trCur
 
 /* ---------- CONTAS: COLOCAR NUM SETOR ---------- */
 let psU=null;
-function psFill(){if($('#psS').options.length)return;$('#psS').innerHTML=SET.map(x=>'<option value="'+x+'">'+setN(x)+'</option>').join('');$('#psP').innerHTML=PT.map(x=>'<option value="'+x+'">['+x+'] '+patN(x)+'</option>').join('');$('#psF').innerHTML=FUNC.map(x=>'<option>'+x+'</option>').join('')}
+function psFill(){if($('#psS').options.length)return;$('#psS').innerHTML=setGrp();$('#psP').innerHTML=PT.map(x=>'<option value="'+x+'">['+x+'] '+patN(x)+'</option>').join('');$('#psF').innerHTML=FUNC.map(x=>'<option>'+x+'</option>').join('')}
 $('#psF').addEventListener('change',()=>{const f=$('#psF').value;$('#psN').value=f==='Alto Comando'?'alto':CMDF.includes(f)||f==='Tenente-General do regimento'?'comando':'militar'});
 $('#usL').addEventListener('click',e=>{const b=e.target.closest('[data-ps]');if(!b)return;const u=S.users.find(x=>x.id===b.closest('[data-u]').dataset.u);if(!u)return;psFill();psU=u;const ef=u.militarId?efById(u.militarId):null;
  $('#psM').textContent=(u.email||'')+(ef?' · hoje vinculada a '+nomeM(ef)+' ('+setN(ef.setor)+')':' · ainda sem militar no efetivo: um militar novo será criado para ela.');
@@ -1590,7 +1595,7 @@ const setN=s=>s==='GOIE'?'G.O.I.E':s;
 const ALTO=['TEN-GEN','CEL-GEN','GEN-ADJ','FEDERAL'],STARS={'TEN-GEN':2,'CEL-GEN':3,'GEN-ADJ':4,'FEDERAL':5};
 const isAC=o=>ALTO.includes(o.patente);
 /* Alto Comando: função = posto (ex.: Tenente-General); setor = regimento do militar */
-const acFun=o=>patN(o.patente),acSet=o=>(REG.find(r=>r.s.includes(o.setor))||{}).n||'Comando-Geral';
+const acFun=o=>patN(o.patente),acSet=o=>AREG.includes(o.setor)?o.setor:(REG.find(r=>r.s.includes(o.setor))||{}).n||'Comando-Geral';
 const addD=(d,n)=>{const x=new Date((d||today())+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 /* situação: recruta fica 3 dias em observação; militar mostra desde quando está ativo */
 const sitEf=e=>e.status==='Exonerado'?'Cancelada · exonerado':e.status==='Férias'?'Em férias':'Ativo desde '+fmtD(e.ingresso||e.idEm);
@@ -1775,8 +1780,8 @@ $('#cT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 
 const opt=(a,sel)=>a.map(x=>'<option'+(x===sel?' selected':'')+'>'+esc(x)+'</option>').join('');
 const PT=PAT.map(p=>p.t);
-$('#fP').innerHTML=opt(PT);$('#fF').innerHTML=opt(FUNC);$('#fS').innerHTML=opt(SET);$('#fE').innerHTML=opt(EQ);$('#rS').innerHTML=opt([...SET.slice(0,6),'Sem preferência']);
-$('#eFs').innerHTML='<option value="">Todos os setores</option>'+opt(SET);$('#eFp').innerHTML='<option value="">Todas as patentes</option>'+opt(PT);$('#eFf').innerHTML='<option value="">Todas as funções</option>'+opt(FUNC);$('#eFg').innerHTML='<option value="">Todos os grupos</option><option>ETROM</option><option>GATS</option>';
+$('#fP').innerHTML=opt(PT);$('#fF').innerHTML=opt(FUNC);$('#fS').innerHTML=setGrp();$('#fE').innerHTML=opt(EQ);$('#rS').innerHTML=opt([...SET.slice(0,6),'Sem preferência']);
+$('#eFs').innerHTML='<option value="">Todos os setores</option>'+setGrp();$('#eFp').innerHTML='<option value="">Todas as patentes</option>'+opt(PT);$('#eFf').innerHTML='<option value="">Todas as funções</option>'+opt(FUNC);$('#eFg').innerHTML='<option value="">Todos os grupos</option><option>ETROM</option><option>GATS</option>';
 $('#pF').innerHTML='<option value="">Todos os setores</option>'+opt(SET);$('#pS').innerHTML=PSLOT.map(s=>'<option value="'+s.k+'">'+s.n+'</option>').join('');$('#pD').value=today();
 $('#oR').innerHTML=opt(['—',...DOUT['Conduta militar'].map(i=>i[0]),...DOUT['Regras do Exército (Discord)'].map(i=>i[0]),'Falta em formação / QTX sem justificativa','Inatividade (3 dias)','AFK','Uso indevido de VTR','Interação com faccionado']);
 
@@ -1803,7 +1808,7 @@ function rEf(){const q=$('#eB').value.trim().toLowerCase(),fs=$('#eFs').value,fp
  $('#eN').textContent=S.loaded?(rows.length+' de '+pl(S.ef.length,'militar','militares')+(S.ef.length?'':' · Adicione o primeiro militar para começar.')):'Carregando…'}
 ['#eB','#eFs','#eFp','#eFt','#eFf','#eFg'].forEach(s=>$(s).addEventListener('input',rEf));
 function rESum(fs,fp){const b=S.ef.filter(e=>e.status!=='Exonerado'),cp={},cs={};b.forEach(e=>{cp[e.patente]=(cp[e.patente]||0)+1;cs[e.setor]=(cs[e.setor]||0)+1});
- $('#eSum').innerHTML='<div class="esg"><small>'+pl(b.length,'militar ativo','militares ativos')+' · por patente</small><div>'+[...PT].reverse().filter(p=>cp[p]).map(p=>'<button type="button" data-fp="'+p+'"'+(fp===p?' aria-pressed="true"':'')+'>['+p+'] <b>'+cp[p]+'</b></button>').join('')+'</div></div><div class="esg"><small>Por setor</small><div>'+SET.filter(x=>cs[x]).map(x=>'<button type="button" data-fs="'+x+'"'+(fs===x?' aria-pressed="true"':'')+'>'+setN(x)+' <b>'+cs[x]+'</b></button>').join('')+'</div></div>'}
+ $('#eSum').innerHTML='<div class="esg"><small>'+pl(b.length,'militar ativo','militares ativos')+' · por patente</small><div>'+[...PT].reverse().filter(p=>cp[p]).map(p=>'<button type="button" data-fp="'+p+'"'+(fp===p?' aria-pressed="true"':'')+'>['+p+'] <b>'+cp[p]+'</b></button>').join('')+'</div></div><div class="esg"><small>Por setor</small><div>'+SETA.filter(x=>cs[x]).map(x=>'<button type="button" data-fs="'+x+'"'+(fs===x?' aria-pressed="true"':'')+'>'+setN(x)+' <b>'+cs[x]+'</b></button>').join('')+'</div></div>'}
 $('#eSum').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.fp!==undefined)$('#eFp').value=$('#eFp').value===b.dataset.fp?'':b.dataset.fp;if(b.dataset.fs!==undefined)$('#eFs').value=$('#eFs').value===b.dataset.fs?'':b.dataset.fs;rEf()});
 
 /* diálogo efetivo */
@@ -1879,7 +1884,7 @@ function hrsOf(mid,from,to){let t=0;for(const d of Object.values(S.ponto)){if(d.
 const sessN=(mid,from,to)=>allSess().filter(x=>x.mid===mid&&x.o>from&&x.i<to).length;
 function period(){const k=$('#hP').value,n=new Date();const d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();const m0=new Date(n.getFullYear(),n.getMonth(),1).getTime();const p0=new Date(n.getFullYear(),n.getMonth()-1,1).getTime();return k==='hoje'?[d0,Date.now(),'hoje']:k==='mes'?[m0,Date.now(),'no mês atual']:k==='ant'?[p0,m0,'no mês anterior']:[Date.now()-7*864e5,Date.now(),'nos últimos 7 dias']}
 $('#hS').innerHTML='<option value="">Todos os setores</option>'+opt(SET);
-function milOpts(sel){const by={};S.ef.filter(e=>e.status!=='Exonerado'&&!(S.fb&&lvl()===1&&e.id!==S.profile.militarId)).forEach(e=>(by[e.setor]=by[e.setor]||[]).push(e));const g=SET.filter(s=>by[s]).map(s=>'<optgroup label="'+esc(s)+'">'+by[s].sort((a,b)=>PT.indexOf(b.patente)-PT.indexOf(a.patente)||a.qra.localeCompare(b.qra)).map(e=>'<option value="'+esc(e.id)+'"'+(e.id===sel?' selected':'')+'>'+esc(nomeM(e))+'</option>').join('')+'</optgroup>').join('');return '<option value="">Selecione o militar</option>'+g}
+function milOpts(sel){const by={};S.ef.filter(e=>e.status!=='Exonerado'&&!(S.fb&&lvl()===1&&e.id!==S.profile.militarId)).forEach(e=>(by[e.setor]=by[e.setor]||[]).push(e));const g=SETA.filter(s=>by[s]).map(s=>'<optgroup label="'+esc(s)+'">'+by[s].sort((a,b)=>PT.indexOf(b.patente)-PT.indexOf(a.patente)||a.qra.localeCompare(b.qra)).map(e=>'<option value="'+esc(e.id)+'"'+(e.id===sel?' selected':'')+'>'+esc(nomeM(e))+'</option>').join('')+'</optgroup>').join('');return '<option value="">Selecione o militar</option>'+g}
 function rPonto(){const st=S.db?(S.loaded?(S.ro?['am','Somente leitura: seu acesso não permite registrar ponto.']:['on',S.demo?'Modo demonstração: os registros ficam só neste navegador':'Ponto conectado ao banco do comando']):['am','Conectando…']):['off','Banco do comando indisponível nesta visualização. O ponto precisa de acesso de editor no link compartilhado.'];$('#ptS').innerHTML='<span class="dot '+st[0]+'"></span><span></span>';$('#ptS span:last-child').textContent=st[1];
  const tm=$('#tM');if(document.activeElement!==tm){const cur=tm.value||LS.get('tmil','')||(S.fb&&S.profile&&S.profile.militarId)||'';tm.innerHTML=milOpts(cur)}const mm=$('#mM');if(document.activeElement!==mm){const c2=mm.value;mm.innerHTML=milOpts(c2)}
  rTerm();
