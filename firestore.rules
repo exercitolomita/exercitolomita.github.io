@@ -37,14 +37,9 @@ service cloud.firestore {
     function isUnit(e) { return e in ['ETROM', 'GATS']; }
     // comandos de setor (1º, 2º e 3º)
     function isCmdFun() { return linked() && myEf().get('funcao', '') in ['1º Comando', '2º Comando', '3º Comando']; }
-    // líder de operacional: comandos de COE, G.O.I.E e EAGLE e líderes (MAJ-GEN) de ETROM e GATS
-    function liderOperacional() {
-      return isComando() && linked()
-        && ((mySet() in ['COE', 'GOIE', 'EAGLE'] && isCmdFun()) || (pat() == 'MAJ-GEN' && isUnit(myEq())));
-    }
-    // aprovar ou exonerar recruta: Alto Comando, comandos do setor do recruta ou líder de operacional
+    // aprovar ou exonerar recruta: Alto Comando ou os três comandos do setor do próprio recruta
     function aprovaRecruta(setor) {
-      return isAlto() || (isComando() && linked() && mySet() == setor && isCmdFun()) || liderOperacional();
+      return isAlto() || (isComando() && linked() && mySet() == setor && isCmdFun());
     }
     function agendaGeral() { return isGeneralEB() || (hasProfile() && papel() != 'pendente' && me().get('agenda', false) == true); }
     // quem pode registrar no cronograma de cada escopo
@@ -180,7 +175,7 @@ service cloud.firestore {
         && request.resource.data.genero in ['M', 'F']
         && setorValido(request.resource.data.setor)
       );
-      // aprovar ou abrir exoneração: comandos do setor, líderes das operacionais ou Alto Comando
+      // aprovar ou abrir exoneração: comandos do setor do recruta ou Alto Comando
       // anotações: qualquer comando
       allow update: if aprovaRecruta(resource.data.setor)
         || (isComando() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notas', 'check']));

@@ -261,6 +261,14 @@ body.cmdv .nc{display:none!important}
 .cdx{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
 .cdh{display:flex;gap:16px;align-items:center;margin-bottom:16px;border-left:4px solid var(--br);flex-wrap:wrap}.cdh h3{margin:0}.cdi{width:52px;height:52px;border-radius:50%;background:#b3261e;color:#fff;display:grid;place-items:center;font:800 24px var(--dsp);flex:none}.cdi.ok{background:var(--ol)}
 @media(max-width:700px){.cds{grid-template-columns:1fr 1fr}.cds b{font-size:28px}.cdh .btn{width:100%;justify-content:center}}
+.idc .void{position:absolute;top:46%;left:58%;transform:translate(-50%,-50%) rotate(-14deg);border:4px solid #d0342c;color:#d0342c;font:800 34px var(--dsp);letter-spacing:2px;text-transform:uppercase;padding:2px 16px;background:#0006;pointer-events:none}
+.idc.ac{background:repeating-radial-gradient(circle at 82% 42%,rgba(222,186,98,.09) 0 1px,transparent 1px 9px),radial-gradient(circle at 86% 14%,#4a3d18,transparent 55%),linear-gradient(135deg,#17160f,#050605);border:2px solid #e2c46f;box-shadow:inset 0 0 0 7px #0a0b08,inset 0 0 0 8px #b8953f,0 30px 60px -30px #000;padding:22px 22px 20px 30px;color:#f6efd8}
+.idc.ac .hol{position:absolute;left:0;top:0;bottom:0;width:9px;background:linear-gradient(180deg,#ff9ad5,#9ad1ff,#b6ffb0,#ffe59a,#ff9ad5);opacity:.55}
+.idc.ac .cn{position:absolute;width:22px;height:22px;border:0 solid #e2c46f}.idc.ac .cn.a{top:14px;left:20px;border-width:2px 0 0 2px}.idc.ac .cn.b2{top:14px;right:14px;border-width:2px 2px 0 0}.idc.ac .cn.c{bottom:14px;left:20px;border-width:0 0 2px 2px}.idc.ac .cn.d{bottom:14px;right:14px;border-width:0 2px 2px 0}
+.idc.ac .h{border-bottom-color:#6e5a26}.idc.ac .h b{background:linear-gradient(90deg,#f7e7a8,#c89b3c 45%,#f1d27e 70%,#b8862e);-webkit-background-clip:text;background-clip:text;color:transparent}.idc.ac .h small{color:#c9b27a;letter-spacing:.6px;text-transform:uppercase;font-size:10px}
+.idc.ac .seal{margin-left:auto;flex:none;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fbe7a6,#d2a346 60%,#8f6a22);box-shadow:inset 0 0 0 4px #d2a346,inset 0 0 0 6px #0a0b08;color:#2a1f05;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.idc.ac .seal span{font-size:10px;letter-spacing:-1.5px;margin-bottom:2px}.idc.ac .seal small{font:700 6px/1.15 "IBM Plex Sans",sans-serif;color:#2a1f05;text-transform:uppercase}
+.idc.ac .ph2{border:2px solid #d9b65c;background:#1d1a10;box-shadow:0 0 0 3px #0a0b08,0 0 0 4px #8f6a22}.idc.ac dt{color:#b49a5a}.idc.ac dd{color:#f6efd8}.idc.ac .nm{border-top-color:#6e5a26}.idc.ac .nm b{background:linear-gradient(90deg,#f7e7a8,#c89b3c,#f1d27e);-webkit-background-clip:text;background-clip:text;color:transparent}.idc.ac .bc i{background:#f0d27a}
+.idc.ac .mt{font:600 8px "IBM Plex Mono",monospace;color:#8a7337;letter-spacing:1.5px;white-space:nowrap;overflow:hidden;margin-top:8px}
 #homeMore>h2:first-child,#vals{display:none}#homeMore>h2{margin-top:0!important}
 </style>
 <div class="wrap ing v-only" id="ingresso">
@@ -315,7 +323,7 @@ body.cmdv .nc{display:none!important}
 </section>
 
 <section data-view="candidaturas" hidden>
- <div class="wrap ph"><h2>Candidaturas</h2><p>Recrutas que fizeram o cadastro e aguardam a decisão. Aprovam a entrada no efetivo ou abrem a exoneração: os três comandos do setor do recruta, os líderes das operacionais (comandos de COE, G.O.I.E e EAGLE e líderes de ETROM e GATS), que ajudam em qualquer setor, e o Alto Comando.</p></div>
+ <div class="wrap ph"><h2>Candidaturas</h2><p>Recrutas que fizeram o cadastro e aguardam a decisão. Cada setor decide os seus recrutas: o 1º, o 2º e o 3º Comando do setor (inclusive COE, G.O.I.E e EAGLE) aprovam a entrada no efetivo ou abrem a exoneração. O Alto Comando decide em qualquer setor.</p></div>
  <div class="wrap" style="padding-bottom:40px">
   <div class="cds" id="cdSum"></div>
   <div class="cdc" id="cdChips" role="group" aria-label="Filtrar por setor"></div>
@@ -392,7 +400,7 @@ body.cmdv .nc{display:none!important}
   <ol class="trs">
    <li><b>1. Cadastro</b><span>Você informa seus dados e quem conduziu o seu recrutamento.</span></li>
    <li><b>2. Observação</b><span>Os comandos acompanham a sua conduta durante a triagem.</span></li>
-   <li><b>3. Validação</b><span>O comando do seu setor, um líder das operacionais ou o Alto Comando aprova a sua entrada ou abre a exoneração.</span></li>
+   <li><b>3. Validação</b><span>O comando do seu setor ou o Alto Comando aprova a sua entrada ou abre a exoneração.</span></li>
    <li><b>4. Efetivo</b><span>Aprovado, você entra no efetivo do setor como Recruta.</span></li>
   </ol>
   <div class="two">
@@ -1185,7 +1193,7 @@ $('#aSend').addEventListener('click',async()=>{if(!alTxt){toast('Gere a ficha pr
 
 /* ---------- CANDIDATURAS ---------- */
 let cdTouched=false;
-const cdScope=()=>{const e=myEf();return lvl()>=3||!S.fb||!e||!SET.includes(e.setor)||isLidOp()?'':e.setor};
+const cdScope=()=>{const e=myEf();return lvl()>=3||!S.fb||!e||!SET.includes(e.setor)?'':e.setor};
 function cdDefault(){if(cdTouched)return;$('#tgS').value=cdScope()}
 function rCand(){const obs=S.tri.filter(t=>t.status==='observacao'),sc=cdScope();
  const mine=obs.filter(t=>!sc||t.setor===sc),dec=obs.filter(t=>canDecide(t.setor)),old=mine.filter(t=>diffDays(t.data||today(),today())>=3).length;
@@ -1211,29 +1219,53 @@ async function withNum(dia,fn){let last=null;for(let t=0;t<5;t++){const num='EB'
 const barc=num=>{let h=0;for(const c of String(num))h=(h*131+c.charCodeAt(0))>>>0;const w=[];for(let k=0;k<52;k++){h=(h*1103515245+12345)>>>0;w.push(1+(h>>>28)%4)}return w};
 const patN=t=>(PAT.find(p=>p.t===t)||{}).n||t;
 const setN=s=>s==='GOIE'?'G.O.I.E':s;
-function idCard(o){return '<div class="idc idv"><div class="h"><svg aria-hidden="true"><use href="#embs"/></svg><div><b>EXÉRCITO DE LOMITA</b><small>Identidade militar'+(o.prov?' · recruta em observação':'')+'</small></div></div><div class="b"><div class="ph2">'+(isJpg(o.img)?'<img src="'+o.img+'" alt="Foto 3x4 de '+esc(o.qra)+'">':'Sem foto')+'</div><dl><div><dt>Nome (QRA)</dt><dd>'+esc(o.qra)+'</dd></div><div><dt>Patente</dt><dd>['+esc(o.patente)+'] '+esc(patN(o.patente))+'</dd></div><div><dt>Setor</dt><dd>'+esc(setN(o.setor||'—'))+'</dd></div><div><dt>Discord</dt><dd>'+esc(o.discord?'@'+o.discord:'—')+'</dd></div><div><dt>Emissão</dt><dd>'+fmtD(o.em)+'</dd></div><div><dt>Situação</dt><dd>'+esc(o.sit||'Ativo')+'</dd></div></dl></div><div class="nm"><small>Nº de identificação</small><b>'+esc(o.num||'—')+'</b></div><div class="bc" aria-hidden="true">'+barc(o.num||'').map(w=>'<i style="width:'+w+'px"></i>').join('')+'</div><svg class="wm" aria-hidden="true"><use href="#emb"/></svg></div>'}
-const efCard=(e,img)=>({qra:e.qra,patente:e.patente,setor:e.setor,discord:e.discord||'',num:e.idMil||'',em:e.idEm||e.ingresso||'',sit:e.status||'Ativo',img});
+const ALTO=['TEN-GEN','CEL-GEN','GEN-ADJ','FEDERAL'],STARS={'TEN-GEN':2,'CEL-GEN':3,'GEN-ADJ':4,'FEDERAL':5};
+const isAC=o=>ALTO.includes(o.patente);
+const addD=(d,n)=>{const x=new Date((d||today())+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+/* situação: recruta fica 3 dias em observação; militar mostra desde quando está ativo */
+const sitEf=e=>e.status==='Exonerado'?'Cancelada · exonerado':e.status==='Férias'?'Em férias':'Ativo desde '+fmtD(e.ingresso||e.idEm);
+const sitRec=d=>'Em observação até '+fmtD(addD(d,3));
+function idCard(o){const ac=isAC(o),bc=barc(o.num||'').map(w=>'<i style="width:'+w+'px"></i>').join(''),ph='<div class="ph2">'+(isJpg(o.img)?'<img src="'+o.img+'" alt="Foto 3x4 de '+esc(o.qra)+'">':'Sem foto')+'</div>';
+ const F=[['Nome (QRA)',o.qra],['Patente','['+o.patente+'] '+patN(o.patente)]].concat(ac?[['Função',o.funcao&&o.funcao!=='Efetivo'?o.funcao:'Alto Comando'],['Setor',setN(o.setor||'—')]]:[['Setor',setN(o.setor||'—')],['Discord',o.discord?'@'+o.discord:'—']]).concat([['Emissão',fmtD(o.em)],['Situação',o.sit||'Ativo']]);
+ const dl='<dl>'+F.map(f=>'<div><dt>'+f[0]+'</dt><dd>'+esc(f[1])+'</dd></div>').join('')+'</dl>',vd=/^Cancelada/.test(o.sit||'')?'<div class="void" aria-label="Identidade cancelada">Cancelada</div>':'';
+ if(!ac)return '<div class="idc idv"><div class="h"><svg aria-hidden="true"><use href="#embs"/></svg><div><b>EXÉRCITO DE LOMITA</b><small>Identidade militar'+(o.prov?' · recruta em observação':'')+'</small></div></div><div class="b">'+ph+dl+'</div><div class="nm"><small>Nº de identificação</small><b>'+esc(o.num||'—')+'</b></div><div class="bc" aria-hidden="true">'+bc+'</div><svg class="wm" aria-hidden="true"><use href="#emb"/></svg>'+vd+'</div>';
+ const n=STARS[o.patente]||3;
+ return '<div class="idc idv ac"><i class="hol" aria-hidden="true"></i><i class="cn a" aria-hidden="true"></i><i class="cn b2" aria-hidden="true"></i><i class="cn c" aria-hidden="true"></i><i class="cn d" aria-hidden="true"></i><div class="h"><svg aria-hidden="true"><use href="#embs"/></svg><div><b>EXÉRCITO DE LOMITA</b><small>Alto Comando · identidade de oficial-general</small></div><div class="seal" role="img" aria-label="'+n+' estrelas"><span>'+'★'.repeat(n)+'</span><small>Alto</small><small>Comando</small></div></div><div class="b">'+ph+dl+'</div><div class="nm"><small>Nº de identificação</small><b>'+esc(o.num||'—')+'</b></div><div class="bc" aria-hidden="true">'+bc+'</div><div class="mt" aria-hidden="true">'+'ALTO COMANDO · EXÉRCITO DE LOMITA · HONRA · DISCIPLINA · LEALDADE · '.repeat(3)+'</div><svg class="wm" aria-hidden="true"><use href="#emb"/></svg>'+vd+'</div>'}
+const efCard=(e,img)=>({qra:e.qra,patente:e.patente,setor:e.setor,funcao:e.funcao||'',discord:e.discord||'',num:e.idMil||'',em:e.idEm||e.ingresso||'',sit:sitEf(e),img});
 function svgImg(id){return new Promise(r=>{const sy=document.getElementById(id);if(!sy){r(null);return}const vb=sy.getAttribute('viewBox').split(/\s+/).map(Number);const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb.join(' ')+'" width="'+vb[2]*4+'" height="'+vb[3]*4+'">'+sy.innerHTML+'</svg>')})}
 const ldImg=src=>new Promise(r=>{if(!src){r(null);return}const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
-async function idPNG(o){const W=1200,H=760,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');try{await document.fonts.ready}catch(e){}
+async function idPNG(o){const ac=isAC(o),W=1200,H=760,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');try{await document.fonts.ready}catch(e){}
  const DSP=getComputedStyle(document.documentElement).getPropertyValue('--dsp').trim()||'sans-serif',SANS='"IBM Plex Sans",sans-serif',MONO='"IBM Plex Mono",monospace';
  const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
  const fit=(t,font,size,max)=>{let z=size;do{g.font=font.replace('#',z);z-=1}while(g.measureText(t).width>max&&z>14);return t};
+ const star=(cx,cy,R,col)=>{g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?R*.42:R;g.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}g.closePath();g.fillStyle=col;g.fill()};
+ const gold=(x0,x1)=>{const q=g.createLinearGradient(x0,0,x1,0);q.addColorStop(0,'#f7e7a8');q.addColorStop(.45,'#c89b3c');q.addColorStop(.7,'#f1d27e');q.addColorStop(1,'#b8862e');return q};
  const [emb,embs,img]=await Promise.all([svgImg('emb'),svgImg('embs'),ldImg(isJpg(o.img)?o.img:'')]);
- g.save();rr(0,0,W,H,36);g.clip();const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#2e3822');bg.addColorStop(1,'#141a0e');g.fillStyle=bg;g.fillRect(0,0,W,H);
- const rg=g.createRadialGradient(W*.85,H*.2,10,W*.85,H*.2,W*.6);rg.addColorStop(0,'rgba(61,74,42,.9)');rg.addColorStop(1,'rgba(61,74,42,0)');g.fillStyle=rg;g.fillRect(0,0,W,H);
- g.strokeStyle='rgba(211,173,86,.07)';g.lineWidth=2;for(let y=-20;y<H+30;y+=24){g.beginPath();for(let x=0;x<=W;x+=12){const yy=y+Math.sin((x+y*2.3)/55)*7;x?g.lineTo(x,yy):g.moveTo(x,yy)}g.stroke()}
- if(emb){g.globalAlpha=.08;g.drawImage(emb,W-360,H-380,340,374);g.globalAlpha=1}g.restore();
- g.strokeStyle='#d3ad56';g.lineWidth=5;rr(5,5,W-10,H-10,32);g.stroke();
- if(embs)g.drawImage(embs,52,40,72,84);
- g.fillStyle='#f3ecd3';g.font='800 50px '+DSP;g.fillText('EXÉRCITO DE LOMITA',144,90);g.fillStyle='#c9bf9c';g.font='500 24px '+SANS;g.fillText('Identidade militar · OneState RP'+(o.prov?' · recruta em observação':''),146,122);
- g.fillStyle='#5d6745';g.fillRect(52,150,W-104,2);
- const px=52,py=180,pw=330,ph=440;g.fillStyle='#3d4a2a';rr(px,py,pw,ph,16);g.fill();if(img){g.save();rr(px,py,pw,ph,16);g.clip();g.drawImage(img,px,py,pw,ph);g.restore()}else{g.fillStyle='#c9bf9c';g.font='500 24px '+SANS;g.textAlign='center';g.fillText('Sem foto',px+pw/2,py+ph/2);g.textAlign='left'}g.strokeStyle='#d3ad56';g.lineWidth=3;rr(px,py,pw,ph,16);g.stroke();
- const F=[['NOME (QRA)',o.qra],['PATENTE','['+o.patente+'] '+patN(o.patente)],['SETOR',setN(o.setor||'—')],['DISCORD',o.discord?'@'+o.discord:'—'],['EMISSÃO',fmtD(o.em)],['SITUAÇÃO',o.sit||'Ativo']];
- F.forEach((f,i)=>{const x=420+(i%2)*380,y=200+Math.floor(i/2)*104;g.fillStyle='#b6ad8a';g.font='600 19px '+SANS;g.fillText(f[0],x,y+20);g.fillStyle='#f3ecd3';fit(f[1],'800 #px '+DSP,38,350);g.fillText(f[1],x,y+62)});
- g.fillStyle='#5d6745';g.fillRect(420,520,W-472,2);g.fillStyle='#b6ad8a';g.font='600 19px '+SANS;g.fillText('Nº DE IDENTIFICAÇÃO MILITAR',420,556);g.fillStyle='#d3ad56';g.font='600 46px '+MONO;g.fillText(o.num||'—',420,608);
- let bx=420;g.fillStyle='rgba(233,224,191,.85)';barc(o.num||'').forEach((w,i)=>{if(i%2===0)g.fillRect(bx,632,w*3,46);bx+=w*3+3});
- g.fillStyle='#d3ad56';g.font='600 22px '+SANS;g.fillText('HONRA · DISCIPLINA · LEALDADE',52,H-44);g.textAlign='right';g.fillStyle='#c9bf9c';g.font='500 20px '+SANS;g.fillText('exercitolomita.github.io',W-52,H-44);g.textAlign='left';
+ const P=ac?{bg0:'#17160f',bg1:'#050605',glow:'rgba(120,96,36,.55)',line:'rgba(214,178,92,.09)',lab:'#b49a5a',val:'#f6efd8',sub:'#c9b27a',num:'#f0d27a',div:'#6e5a26',bar:'rgba(240,210,122,.85)'}:{bg0:'#2e3822',bg1:'#141a0e',glow:'rgba(61,74,42,.9)',line:'rgba(211,173,86,.07)',lab:'#b6ad8a',val:'#f3ecd3',sub:'#c9bf9c',num:'#d3ad56',div:'#5d6745',bar:'rgba(233,224,191,.85)'};
+ g.save();rr(0,0,W,H,36);g.clip();const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,P.bg0);bg.addColorStop(1,P.bg1);g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const rg=g.createRadialGradient(W*.85,H*.2,10,W*.85,H*.2,W*.6);rg.addColorStop(0,P.glow);rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(0,0,W,H);
+ g.strokeStyle=P.line;g.lineWidth=2;for(let y=-20;y<H+30;y+=24){g.beginPath();for(let x=0;x<=W;x+=12){const yy=y+Math.sin((x+y*2.3)/55)*7;x?g.lineTo(x,yy):g.moveTo(x,yy)}g.stroke()}
+ if(ac){/* guilhoché: rosetas finas em dourado */const cx=W*.79,cy=H*.47;g.lineWidth=1;for(let k=0;k<26;k++){g.strokeStyle='rgba(222,186,98,'+(k%2?.07:.11)+')';g.beginPath();const R0=60+k*11;for(let t=0;t<=360;t+=2){const a=t*Math.PI/180,r=R0+9*Math.sin(12*a+k*.5);const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;t?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+  const hol=g.createLinearGradient(0,0,0,H);['#ff9ad5','#9ad1ff','#b6ffb0','#ffe59a','#ff9ad5'].forEach((c2,i)=>hol.addColorStop(i/4,c2));g.globalAlpha=.5;g.fillStyle=hol;g.fillRect(0,0,22,H);g.globalAlpha=1}
+ if(emb){g.globalAlpha=ac?.1:.08;g.drawImage(emb,W-360,H-380,340,374);g.globalAlpha=1}g.restore();
+ if(ac){g.strokeStyle=gold(0,W);g.lineWidth=6;rr(5,5,W-10,H-10,32);g.stroke();g.strokeStyle='rgba(214,178,92,.8)';g.lineWidth=1.5;rr(20,20,W-40,H-40,22);g.stroke();
+  [[34,34,1,1],[W-34,34,-1,1],[34,H-34,1,-1],[W-34,H-34,-1,-1]].forEach(([x,y,sx,sy])=>{g.strokeStyle='#e2c46f';g.lineWidth=3;g.beginPath();g.moveTo(x,y+sy*46);g.lineTo(x,y);g.lineTo(x+sx*46,y);g.stroke();g.save();g.translate(x+sx*12,y+sy*12);g.rotate(Math.PI/4);g.fillStyle='#e2c46f';g.fillRect(-5,-5,10,10);g.restore()})}
+ else{g.strokeStyle='#d3ad56';g.lineWidth=5;rr(5,5,W-10,H-10,32);g.stroke()}
+ const L=ac?64:52;if(embs)g.drawImage(embs,L,40,72,84);
+ g.font='800 50px '+DSP;g.fillStyle=ac?gold(L+90,L+600):'#f3ecd3';g.fillText('EXÉRCITO DE LOMITA',L+92,90);g.fillStyle=P.sub;g.font=(ac?'600 21px ':'500 24px ')+SANS;
+ if(ac){const t='ALTO COMANDO · IDENTIDADE DE OFICIAL-GENERAL';let x=L+94;for(const ch of t){g.fillText(ch,x,122);x+=g.measureText(ch).width+2.2}}else g.fillText('Identidade militar · OneState RP'+(o.prov?' · recruta em observação':''),L+94,122);
+ if(ac){/* selo com as estrelas da patente */const sx=W-130,sy=96,n=STARS[o.patente]||3;const sg=g.createRadialGradient(sx-14,sy-16,6,sx,sy,64);sg.addColorStop(0,'#fbe7a6');sg.addColorStop(.6,'#d2a346');sg.addColorStop(1,'#8f6a22');g.fillStyle=sg;g.beginPath();g.arc(sx,sy,62,0,7);g.fill();g.strokeStyle='#050605';g.lineWidth=4;g.beginPath();g.arc(sx,sy,52,0,7);g.stroke();g.strokeStyle='rgba(5,6,5,.5)';g.lineWidth=1;g.beginPath();g.arc(sx,sy,46,0,7);g.stroke();
+  const sp=n>4?15:17;for(let i=0;i<n;i++)star(sx+(i-(n-1)/2)*sp,sy-6,n>4?7:8,'#2a1f05');g.fillStyle='#2a1f05';g.font='700 9px '+SANS;g.textAlign='center';g.fillText('ALTO',sx,sy+14);g.fillText('COMANDO',sx,sy+25);g.textAlign='left'}
+ g.fillStyle=P.div;g.fillRect(L,150,W-L*2,2);
+ const px=L,py=180,pw=330,ph=440;g.fillStyle=ac?'#1d1a10':'#3d4a2a';rr(px,py,pw,ph,16);g.fill();if(img){g.save();rr(px,py,pw,ph,16);g.clip();g.drawImage(img,px,py,pw,ph);g.restore()}else{g.fillStyle=P.sub;g.font='500 24px '+SANS;g.textAlign='center';g.fillText('Sem foto',px+pw/2,py+ph/2);g.textAlign='left'}
+ if(ac){g.strokeStyle=gold(px,px+pw);g.lineWidth=5;rr(px-3,py-3,pw+6,ph+6,18);g.stroke();g.strokeStyle='rgba(5,6,5,.8)';g.lineWidth=1.5;rr(px+5,py+5,pw-10,ph-10,12);g.stroke()}else{g.strokeStyle='#d3ad56';g.lineWidth=3;rr(px,py,pw,ph,16);g.stroke()}
+ const F=ac?[['NOME (QRA)',o.qra],['PATENTE','['+o.patente+'] '+patN(o.patente)],['FUNÇÃO',o.funcao&&o.funcao!=='Efetivo'?o.funcao:'Alto Comando'],['SETOR',setN(o.setor||'—')],['EMISSÃO',fmtD(o.em)],['SITUAÇÃO',o.sit||'Ativo']]:[['NOME (QRA)',o.qra],['PATENTE','['+o.patente+'] '+patN(o.patente)],['SETOR',setN(o.setor||'—')],['DISCORD',o.discord?'@'+o.discord:'—'],['EMISSÃO',fmtD(o.em)],['SITUAÇÃO',o.sit||'Ativo']];
+ const fx=px+pw+38;F.forEach((f,i)=>{const x=fx+(i%2)*380,y=200+Math.floor(i/2)*104;g.fillStyle=P.lab;g.font='600 19px '+SANS;g.fillText(f[0],x,y+20);g.fillStyle=P.val;fit(f[1],'800 #px '+DSP,38,350);g.fillText(f[1],x,y+62)});
+ g.fillStyle=P.div;g.fillRect(fx,520,W-fx-L,2);g.fillStyle=P.lab;g.font='600 19px '+SANS;g.fillText('Nº DE IDENTIFICAÇÃO MILITAR',fx,556);g.fillStyle=ac?gold(fx,fx+420):P.num;g.font='600 46px '+MONO;g.fillText(o.num||'—',fx,608);
+ let bx=fx;g.fillStyle=P.bar;barc(o.num||'').forEach((w,i)=>{if(i%2===0)g.fillRect(bx,632,w*3,46);bx+=w*3+3});
+ if(ac){g.save();g.beginPath();g.rect(L,H-82,W-2*L,22);g.clip();g.fillStyle='rgba(214,178,92,.45)';g.font='600 11px '+MONO;g.fillText('ALTO COMANDO · EXÉRCITO DE LOMITA · HONRA · DISCIPLINA · LEALDADE · '.repeat(3),L,H-66);g.restore()}
+ g.fillStyle=ac?'#e2c46f':'#d3ad56';g.font='600 22px '+SANS;g.fillText(ac?'COMANDO-GERAL DO EXÉRCITO DE LOMITA':'HONRA · DISCIPLINA · LEALDADE',L,H-44);g.textAlign='right';g.fillStyle=P.sub;g.font='500 20px '+SANS;g.fillText('exercitolomita.github.io',W-L,H-44);g.textAlign='left';
+ if(/^Cancelada/.test(o.sit||'')){g.save();g.translate(W/2+120,H/2);g.rotate(-.24);g.strokeStyle='#d0342c';g.lineWidth=8;g.strokeRect(-230,-58,460,116);g.fillStyle='rgba(208,52,44,.9)';g.font='800 86px '+DSP;g.textAlign='center';g.fillText('CANCELADA',0,30);g.restore()}
  return new Promise(r=>c.toBlob(r,'image/png'))}
 async function idDown(o){try{const b=await idPNG(o);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='identidade-'+(o.num||'militar')+'.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('Imagem da identidade baixada')}catch(e){toast('Não foi possível gerar a imagem')}}
 
@@ -1534,10 +1566,8 @@ const chkN=t=>CHK.reduce((a,g)=>a+g[1].filter(([k])=>t.check&&t.check[k]).length
 const myEf=()=>S.profile&&S.profile.militarId?efById(S.profile.militarId):null;
 const cmdsOf=st=>CMDF.map((f,i)=>({k:'c'+(i+1),f,h:S.ef.filter(e=>e.setor===st&&e.funcao===f&&e.status!=='Exonerado')}));
 const isLeader=st=>{const e=myEf();return lvl()>=2&&!!e&&e.setor===st&&e.funcao==='1º Comando'};
-/* líder de operacional: comandos de COE, G.O.I.E e EAGLE e líderes (MAJ-GEN) de ETROM e GATS; aprovam recrutas de qualquer setor */
-const isLidOp=()=>{const e=myEf();return lvl()>=2&&!!e&&((['COE','GOIE','EAGLE'].includes(e.setor)&&CMDF.includes(e.funcao))||(e.patente==='MAJ-GEN'&&['ETROM','GATS'].includes(e.equipe)))};
-/* aprovar ou exonerar recruta: Alto Comando, os três comandos do setor do recruta ou líder de operacional */
-const canDecide=st=>{if(lvl()>=3)return true;const e=myEf();return lvl()>=2&&!!e&&((e.setor===st&&CMDF.includes(e.funcao))||isLidOp())};
+/* aprovar ou exonerar recruta: os três comandos do setor do próprio recruta (setores e operacionais) ou o Alto Comando */
+const canDecide=st=>{if(lvl()>=3)return true;const e=myEf();return lvl()>=2&&!!e&&e.setor===st&&CMDF.includes(e.funcao)};
 const mySlot=st=>{const e=myEf();if(lvl()<2||!e||e.setor!==st)return null;const i=CMDF.indexOf(e.funcao);return i<0?null:'c'+(i+1)};
 const prot=id=>'TRG-'+String(id||'').replace(/^trg_?/,'').slice(-6).toUpperCase();
 const busy=sel=>{const a=document.activeElement;return !!(a&&a.closest&&a.closest(sel)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))};
@@ -1557,7 +1587,7 @@ $('#fRc').addEventListener('submit',async e=>{e.preventDefault();
  const id='trg_'+uid();const d={qra:q.slice(0,40),genero:$('#rcG').value,discordId:di,discord:$('#rcU').value.trim().replace(/^@/,'').slice(0,40),recrutador:r.slice(0,40),setor:$('#rcS').value,status:'observacao',origem:'site',data:today(),criadoEm:Date.now()};
  const b=$('#rcB');b.disabled=true;b.textContent='Enviando…';
  try{const dia=ymd(d.data);const num=await withNum(dia,async n=>{const bt=S.db.batch();bt.set('idmil/'+n,{dia,criadoEm:Date.now()});bt.set('fotos/'+n,{img:rcFoto,em:Date.now()});bt.set('triagem/'+id,{...d,idMil:n});await Promise.race([bt.commit(),new Promise((_,rj)=>setTimeout(()=>rj({code:'timeout'}),20000))])});d.idMil=num;rcSent=id;b.textContent='Cadastro enviado';
-  const card={qra:d.qra,patente:'REC',setor:d.setor,discord:d.discord,num,em:d.data,sit:'Em observação',img:rcFoto,prov:1};
+  const card={qra:d.qra,patente:'REC',setor:d.setor,discord:d.discord,num,em:d.data,sit:sitRec(d.data),img:rcFoto,prov:1};
   const txt='**CADASTRO DE RECRUTA · EXÉRCITO DE LOMITA**\n\nProtocolo: '+prot(id)+'\nIdentidade militar: '+num+'\nQRA: '+d.qra+'\nID do Discord: '+d.discordId+(d.discord?'\nDiscord: @'+d.discord:'')+'\nRecrutad'+(d.genero==='F'?'a':'o')+' por: '+d.recrutador+'\nSetor: '+d.setor+'\nSituação: em observação (triagem)\nData: '+fmtD(d.data);
   $('#rcOk').innerHTML='<span class="badge w">Em observação</span><h3 style="margin:10px 0 4px">Cadastro enviado</h3><p class="mute" style="margin:0">Protocolo</p><div class="big mono">'+prot(id)+'</div><p style="margin:10px 0">'+'Você ficará em observação no setor <b>'+esc(d.setor)+'</b> até a validação do comando. Mande o texto abaixo no canal de recrutamento do Discord.</p><div style="margin:14px 0">'+idCard(card)+'</div><div class="row" style="margin-bottom:12px"><button type="button" class="pri" id="rcPng">Baixar identidade (imagem)</button></div><div class="out">'+esc(txt)+'</div><div class="row" style="margin-top:10px"><button type="button" id="rcCp">Copiar texto</button></div>';
   $('#rcCp').addEventListener('click',()=>copy(txt));$('#rcPng').addEventListener('click',()=>idDown(card));toast('Cadastro enviado. Identidade '+num+' emitida.')}
@@ -1570,7 +1600,7 @@ function rTri(){setTimeout(()=>fillFotos($('#tgL')),0);rCand();const st=$('#tgS'
  const l=obs.filter(t=>!st||t.setor===st).sort((a,b)=>(a.criadoEm||0)-(b.criadoEm||0));
  $('#tgL').innerHTML=l.length?l.map(t=>{const dd=diffDays(t.data||today(),today());const ld=cmdsOf(t.setor)[0].h;const can=canDecide(t.setor);
   const nts=(t.notas||[]).map(n=>'<p>'+esc(n.txt)+' <small>· '+esc(n.por)+', '+fmtD(n.em)+'</small></p>').join('');
-  return '<div class="pc ab" data-t="'+esc(t.id)+'"><div class="pch"><div style="display:flex;gap:12px;align-items:center">'+(t.idMil?'<div class="tfoto" data-foto="'+esc(t.idMil)+'">foto</div>':'')+'<div><b>'+esc(t.qra)+'</b><span class="small mute">Setor '+esc(t.setor)+' · desde '+fmtD(t.data)+' · '+(dd<1?'entrou hoje':pl(dd,'dia','dias')+' em observação')+'</span>'+(t.idMil?'<span class="small mono" style="display:block">'+esc(t.idMil)+'</span>':'')+'</div></div><span class="badge w">Em observação</span></div>'+
+  return '<div class="pc ab" data-t="'+esc(t.id)+'"><div class="pch"><div style="display:flex;gap:12px;align-items:center">'+(t.idMil?'<div class="tfoto" data-foto="'+esc(t.idMil)+'">foto</div>':'')+'<div><b>'+esc(t.qra)+'</b><span class="small mute">Setor '+esc(t.setor)+' · desde '+fmtD(t.data)+' · '+(dd<1?'entrou hoje':pl(dd,'dia','dias')+' em observação')+' · observação até '+fmtD(addD(t.data,3))+'</span>'+(t.idMil?'<span class="small mono" style="display:block">'+esc(t.idMil)+'</span>':'')+'</div></div><span class="badge w">Em observação</span></div>'+
   '<dl class="pcd"><div><dt>ID do Discord</dt><dd class="mono">'+esc(t.discordId)+'</dd></div><div><dt>Discord</dt><dd>'+(t.discord?'@'+esc(t.discord):'—')+'</dd></div><div><dt>Recrutad'+(t.genero==='F'?'a':'o')+' por</dt><dd>'+esc(t.recrutador)+'</dd></div><div><dt>Protocolo</dt><dd class="mono">'+prot(t.id)+'</dd></div></dl>'+
   '<details class="ckl"><summary>Checklist do recrutador · <b>'+chkN(t)+'/'+CHN+'</b></summary>'+CHK.map(([g,it])=>'<div class="ckg"><small>'+g+'</small>'+it.map(([k,l])=>'<label><input type="checkbox" data-ck="'+k+'"'+(t.check&&t.check[k]?' checked':'')+'> '+l+'</label>').join('')+'</div>').join('')+'</details>'+(nts?'<div class="nts">'+nts+'</div>':'<p class="small mute" style="margin:0">Nenhuma anotação de triagem ainda.</p>')+
   '<div class="ntr"><input data-nt maxlength="300" placeholder="Anotar conduta, presença, comportamento…" aria-label="Anotação da triagem"><button type="button" data-ns>Anotar</button></div>'+
