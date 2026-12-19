@@ -1352,7 +1352,7 @@ const TS={'.sv':'timestamp'};
 const sk=s=>String(s||'').replace(/[^A-Za-z0-9]/g,'');
 const skS=k=>SET.find(x=>sk(x)===k)||k;
 const dmId=(a,b)=>'dm_'+[a,b].sort().join('_');
-let RTD=null,rtP=null,chKey=null,chUns=[],chUns2=[],chMem={},chMemOk=false,chOn={},chMe=null,chUid='',chErr=false,chRoom=LS.get('chroom','geral'),chMsgs=[],chRoomUn=null,chRoomId='',chLast={},chLastUn={},chLastFirst={},chDms={},chPend=null,chPick=false,chOl=false,chCallFirst=true,chSyncT=0,chCallOpen=false,cmMode=LS.get('cmm','chat'),chDemoSeed=false,chLoaded=false,chDenied=false;
+let RTD=null,rtP=null,chKey=null,chUns=[],chUns2=[],chMem={},chMemOk=false,chOn={},chMe=null,chUid='',chErr=false,chRoom=LS.get('chroom','geral'),chMsgs=[],chRoomUn=null,chRoomId='',chLast={},chLastUn={},chLastFirst={},chDms={},chPend=null,chPick=false,chOl=false,chCallFirst=true,chSyncT=0,chCallOpen=false,cmMode=LS.get('cmm','chat'),chDemoSeed=false,chLoaded=false,chDenied=false,chDen=false;
 const chSeen=LS.get('chseen',{});
 function loadRT(){if(!S.fb)return Promise.resolve(demoRT());return new Promise((ok,no)=>{if(firebase.database){ok();return}const sc=document.createElement('script');sc.src='vendor/firebase-10.14.1/firebase-database-compat.js';sc.onload=()=>ok();sc.onerror=no;document.head.appendChild(sc)}).then(()=>{const db=firebase.database();return{
  on:(p,cb,n)=>{let r=db.ref(p);if(n)r=r.orderByKey().limitToLast(n);const f=s=>cb(s.val());r.on('value',f,()=>cb(null,true));return()=>r.off('value',f)},
@@ -1372,7 +1372,7 @@ function chStop(){[...chUns,...chUns2].forEach(u=>{try{u()}catch(e){}});chUns=[]
 function chEnsure(){const k=S.fb?(S.user&&(lvl()>=1||isAdm())?S.user.uid:''):(S.demo&&S.db?'demo:'+((S.profile&&S.profile.militarId)||'adm')+':'+S.papel:'');
  if(k===chKey)return;chKey=k;chStop();chErr=false;if(!k){chBadge();rChat();return}
  (rtP=rtP||loadRT()).then(rt=>{if(chKey!==k)return;RTD=rt;if(rt.demo){window.__rt=rt;window.__chs=()=>({chRoom,chRoomId,chPend,chPick,rooms:chRooms().map(r=>r.id),me:chMe,uid:chUid})}chUid=S.fb?S.user.uid:(S.profile&&S.profile.militarId?'u_'+S.profile.militarId:'adm');
-  chUns.push(RTD.on('membros',(v,err)=>{chMem=v||{};chMemOk=!err;const me=chMem[chUid]||null,was=JSON.stringify(chMe),now=JSON.stringify(me);chMe=me;if(now!==was)chSubs();chSync();rChat()}));
+  chUns.push(RTD.on('membros',(v,err)=>{chMem=v||{};chMemOk=!err;chDen=!!err;const me=chMem[chUid]||null,was=JSON.stringify(chMe),now=JSON.stringify(me);chMe=me;if(now!==was)chSubs();chSync();rChat()}));
   if(!S.fb)chSync()}).catch(()=>{rtP=null;chErr=true;rChat()})}
 function chSubs(){chUns2.forEach(u=>{try{u()}catch(e){}});chUns2=[];chOn={};chDms={};chCallFirst=true;if(!chMe){chWatch();chOpenRoom();return}
  chUns2.push(RTD.presence(chUid));
@@ -1436,6 +1436,7 @@ function rChat(){chBadge();const box=$('#chB');if(!box||location.hash!=='#comuni
  if(!chKey)return note('Entre com a sua conta de militar para usar o chat.');
  if(chErr)return note('O chat não conectou agora. Confira a internet e recarregue a página.');
  if(!RTD)return note('Conectando ao chat…');
+ if(!chMe&&chDen)return note('Seu acesso ao chat ainda não foi liberado. Ele é liberado sozinho para as contas vinculadas a um militar do efetivo assim que alguém do Alto Comando com acesso ao chat abre o site.'+(isAdm()?' <b>Primeira ativação:</b> entre uma vez no site com a conta principal do Exército e abra esta página; ela libera o chat para todas as contas, inclusive a sua.':''));
  if(!chMe)return note(chMemOk||!S.fb?'Sua conta ainda não entrou no chat. O acesso é liberado quando a conta está vinculada a um militar do efetivo (o Alto Comando faz isso em Efetivo → Contas). Se acabou de ser vinculada, aguarde alguns instantes.':'Conectando ao chat…');
  if(box.dataset.k!=='on'){box.dataset.k='on';box.innerHTML='<div class="chw" id="chW"><nav class="chr" id="chR" aria-label="Salas do chat"></nav><section class="chm"><div class="chh" id="chH"></div><div class="chcb" id="chCb" hidden><input id="chCm" maxlength="140" placeholder="Motivo do chamado (ex.: reunião agora no QG)" aria-label="Motivo do chamado"><button type="button" class="pri" id="chCgo">Chamar agora</button><button type="button" id="chCx">Cancelar</button></div><div class="chl" id="chL" role="log" aria-live="polite" aria-label="Mensagens da sala"></div><form class="chf" id="chF"><textarea id="chT" rows="1" maxlength="1000" placeholder="Escreva uma mensagem" aria-label="Escreva uma mensagem"></textarea><button class="pri" type="submit" id="chGo">Enviar</button></form><p class="small" id="chE" style="color:var(--red);margin:0 12px 8px;min-height:0"></p></section><aside class="cho" id="chO" aria-label="Quem está online"></aside></div>';chOl=false}
  chOpenRoom();const rooms=chRooms(),cur=rooms.find(r=>r.id===chRoomId)||rooms[0],un=new Set(chUnread().map(r=>r.id));
