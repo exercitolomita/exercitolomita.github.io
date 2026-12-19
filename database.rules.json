@@ -1,8 +1,8 @@
 {
   "rules": {
     "membros": {
-      ".read": "auth != null && (root.child('membros').child(auth.uid).exists() || (auth.token.email == 'exercitobrasileirolomita@gmail.com' && auth.token.email_verified == true))",
-      ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'exercitobrasileirolomita@gmail.com' || root.child('membros').child(auth.uid).child('p').val() == 3)",
+      ".read": "auth != null && (root.child('membros').child(auth.uid).exists() || (auth.token.email == 'exercitobrasileirolomita@gmail.com' && auth.token.email_verified == true) || (auth.token.email_verified == true && root.child('adm').child(auth.token.email.replace('.', ',')).val() == true))",
+      ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'exercitobrasileirolomita@gmail.com' || root.child('membros').child(auth.uid).child('p').val() == 3 || (auth.token.email_verified == true && root.child('adm').child(auth.token.email.replace('.', ',')).val() == true))",
       "$uid": {
         ".validate": "newData.hasChildren(['n', 's', 'p'])",
         "n": {
