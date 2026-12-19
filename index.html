@@ -618,7 +618,7 @@ body.cmdv .nc{display:none!important}
  </div>
 </section>
 <section data-view="doutrina" hidden>
- <div class="wrap ph"><h2>Doutrina do Exército</h2><p>Baseada no material de estudo oficial do mandato Semideus Master e nas regras do Exército publicadas no Discord do OneState. As regras do Exército complementam as regras do jogo e não as substituem.</p></div>
+ <div class="wrap ph"><h2>Doutrina do Exército</h2><p>Baseada no material de estudo oficial do mandato Semideus Master e nas regras publicadas no Discord oficial do OneState BR (regras do jogo de 06/10/2026, do Exército e das áreas safe), resumidas aqui. As regras do Exército complementam as regras do jogo e não as substituem; em caso de dúvida, vale o texto do Discord oficial.</p></div>
  <div class="wrap" style="padding-bottom:40px">
   <div class="card row" style="margin-top:16px;justify-content:space-between;align-items:center;gap:12px"><div><b style="font:800 20px var(--dsp)">Material de estudo oficial em PDF</b><div class="small mute">Apostila completa (20 páginas) do mandato Semideus Master: regras, códigos, macros, hierarquia e mapa.</div></div><a class="btn pri" href="material-de-estudo.pdf" download>Baixar o PDF</a></div>
   <div class="row" style="margin-top:16px"><input id="dB" type="search" placeholder="Buscar na doutrina: AFK, VTR, férias, formação…" style="max-width:520px"><span class="small mute" id="dN"></span></div>
@@ -1132,20 +1132,69 @@ const DOUT={
   ['4. Veículos para benefício pessoal','Usar veículos da corporação para benefício pessoal é proibido.','Repreensão; casos graves: remoção'],
   ['5. Turnos','Não cumprir os turnos impostos pela liderança.','Repreensão; casos graves: remoção'],
   ['6. Sair armado e uniformizado','Deixar a base uniformizado e com armamento da força sem autorização prévia.','Remoção da corporação']],
- 'Regras do jogo (RP)':[
-  ['RP1 · DeathMatch (DM)','Causar dano ou matar um personagem sem motivo de RP.','20 min de prisão'],
-  ['RP2 · DeathMatch Auto','Causar dano ou destruir um veículo sem motivo de RP.','20 min de prisão'],
-  ['RP3 · Poder não RP','Usar capacidades físicas além das do personagem.','15 min de prisão'],
-  ['RP4 · Non RolePlay (NRP)','Romper a lógica do RP com situações irreais.','15 min de prisão'],
-  ['RP5 · Meta Gaming','Usar informações do mundo real dentro do RP.','30 min de mute a 60 min de cadeia'],
-  ['RP6 · Abandono de RP','Tentar fugir do processo de RP, como entrar em zona verde para escapar.','30 a 60 min de cadeia'],
-  ['RP7 · RP em benefício próprio','Uso desigual de /do, /me e /try a seu favor.','20 min de prisão'],
-  ['RP8 · AFK','Deixar o jogo parado para farmar salário.','No Exército: reprimida. Pela ADM: até 3 dias de banimento'],
-  ['RP9 · DriveBy','Ferir ou matar usando um veículo.','60 min de prisão; em massa: 12h de banimento'],
-  ['RP10 · Repeat Kill','Voltar ao local da morte em menos de 15 min ou antes do fim da situação.','90 min de cadeia'],
-  ['RP11 · Áreas protegidas','Crimes em zonas verdes, de trabalho ou contra veículos de trabalho; ficar à espreita na saída.','30 a 60 min de cadeia'],
-  ['RP13 · Faction NRP','Comportamento fora do RP dentro das facções, como liberar presos ou executar civis.','Exoneração da facção e 30 min de cadeia'],
-  ['RP15 · Interrupção de operações','Atrapalhar operações da Polícia e do Exército.','Conforme regras vigentes do servidor']],
+ 'Jogo · Regras de RP':[
+  ['RP1 · DeathMatch (DM)','Ferir ou matar um personagem sem motivo dentro do RP.','20 min de prisão'],
+  ['RP2 · DeathMatch Auto','Danificar ou destruir um veículo sem motivo dentro do RP.','20 min de prisão'],
+  ['RP3 · Poder não RP','Fazer o personagem agir além das capacidades físicas que ele teria.','15 min de prisão'],
+  ['RP4 · Non RolePlay (NRP)','Quebrar a lógica do RP criando situações irreais.','15 min de prisão'],
+  ['RP5 · Metagaming','Usar no jogo uma informação que o personagem não teria como saber (Discord, live, conversa fora do jogo).','30 min de silêncio no voz e no chat local, ou até 60 min de prisão'],
+  ['RP6 · Abandono de RP','Fugir da cena para levar vantagem. Entrar em zona verde para escapar de perseguição armada conta como abandono.','30 a 60 min de cadeia, conforme a reincidência'],
+  ['RP7 · RP em benefício próprio','Usar /do, /me e /try de forma desequilibrada, só a seu favor.','20 min de prisão'],
+  ['RP8 · AFK','Ficar mais de 5 minutos sem nenhuma atividade. No Exército, AFK em serviço também gera reprimida.','Desconexão do servidor (abuso de AFK é o ABUSE2)'],
+  ['RP9 · DriveBy','Ferir ou matar alguém usando um veículo. Contra vários jogadores é o RP9.1 (Mass DriveBy).','60 min de prisão; RP9.1: 12 h de banimento'],
+  ['RP10 · Repeat Kill','Matar ou perseguir de novo quem já morreu, ou voltar ao local da morte antes de 15 minutos ou do fim da situação.','90 min de cadeia'],
+  ['RP11 · Violações em zonas verdes','Crimes dentro ou perto das zonas verdes (hospital, mercado de veículos), esperar alguém sair delas para matar, ou crimes e tiroteios em áreas de trabalho.','30 a 60 min de prisão ou 60 min de bloqueio de ataque'],
+  ['RP12 · Sequestro NRP','Sequestro irreal: mais reféns do que a metade do número de sequestradores, ou mais de 5 reféns de uma vez.','30 min de prisão'],
+  ['RP13 · Faction NRP','Agir fora do RP dentro de uma facção ou corporação, como soltar presos sem motivo ou executar civis.','Exoneração da facção e/ou de 30 min de cadeia até 3 dias de banimento'],
+  ['RP14 · Assédio sexual','Qualquer ação ou fala sexual sem consentimento, insultos étnicos ou contra LGBT+ e atenção excessiva. Ações consentidas exigem acordo fora do RP e nunca em local público.','60 min de silêncio no voz e chat local, ou banimento de 24 h a 30 dias'],
+  ['RP15 · Atrapalhar Polícia e Exército','Provocar militares ou policiais por diversão ou atrapalhar as operações deles.','30 min de cadeia'],
+  ['RP16 · Crime contra equipes de emergência','Qualquer crime contra a equipe médica de emergência.','De 90 min de prisão a 12 h de banimento']],
+ 'Jogo · Chat e comunicação':[
+  ['CHAT1 · Insultar jogadores','Ofender alguém sem motivo dentro do RP.','1 dia de banimento'],
+  ['CHAT2 · Insultar familiares','Falar mal de familiares de outro jogador, mesmo de forma indireta.','240 min de silêncio em voz e todos os chats, ou até 3 dias de banimento'],
+  ['CHAT3 · Preconceito e política','Ofensas por religião, raça, nacionalidade, gênero ou sexo, e falas políticas ou sociais que gerem conflito.','240 min de silêncio, ou 3 dias de banimento'],
+  ['CHAT4 · Insultar a administração','Ofender qualquer representante da administração, direta ou indiretamente.','240 min de silêncio, ou 7 dias de banimento'],
+  ['CHAT5 · Spam e flood','Repetir mensagens no chat, inclusive com macros.','10 min de silêncio em todos os chats'],
+  ['CHAT6 · Abuso de denúncias e ajuda','Mandar várias denúncias ou pedidos de ajuda sobre o mesmo assunto ou repetir depois de atendido.','10 a 30 min de silêncio'],
+  ['CHAT7 · Publicidade sem autorização','Divulgar serviços ou recursos de terceiros.','10 dias de bloqueio da conta'],
+  ['CHAT8 · Música no voz','Atrapalhar o chat de voz com música ou ruído.','60 min de silêncio no voz'],
+  ['CHAT9 · Fingir ser da administração','Se passar por administrador ou funcionário da empresa.','Bloqueio permanente de todas as contas'],
+  ['CHAT10 e CHAT11 · Enganar','Enganar jogadores (CHAT10) ou a administração (CHAT11) de qualquer forma.','Bloqueio permanente de todas as contas'],
+  ['CHAT12 · Difamação','Atacar ou desacreditar o projeto ou seus membros em público.','Até 30 dias de bloqueio de todas as contas'],
+  ['CHAT13 · Ameaça fora do jogo','Ameaçar a integridade física de alguém na vida real.','10 dias de bloqueio'],
+  ['CHAT14 · Influência NRP','Provocar alguém a quebrar regras para ele ser punido.','12 h de bloqueio'],
+  ['CHAT15 · Comportamento tóxico','Atitudes hostis ou prejudiciais contra jogadores ou administradores.','1 a 3 dias de banimento'],
+  ['CHAT16 · Idioma não oficial','Falar outro idioma fora de grupos de até 5 pessoas, atrapalhando o RP.','10 a 60 min de silêncio, ou até 12 h de banimento'],
+  ['CHAT17 · Dados pessoais','Expor dados ou material privado de outros jogadores (doxxing).','Banimento permanente de todas as contas'],
+  ['TCHAT1 e TCHAT2 · Chats de comércio e recrutamento','Usar esses canais para outro assunto, repetir anúncios ou anunciar algo enganoso.','10 a 60 min de silêncio nesses canais']],
+ 'Jogo · Infrações graves e contas':[
+  ['ABUSE1 · Bugs e falhas','Usar falhas do jogo para levar vantagem: atirar através de paredes, comer durante tiroteio, sair do jogo no meio da cena, usar cartão de prisão para fugir de punição.','1 a 30 dias de banimento'],
+  ['ABUSE2 · Abuso de AFK','Usar macros, clickers ou falhas para não ser desconectado (AFK farm).','3 dias de banimento'],
+  ['ABUSE3 · Reincidência','Quebrar regras de forma repetida (referência: 5 ocorrências). Três ABUSE3 viram ABUSE3.1.','3 a 30 dias de bloqueio; ABUSE3.1: banimento permanente'],
+  ['ABUSE4 · Atrapalhar eventos','Prejudicar atividades em grupo, impedir participação em eventos ou abater jogadores em pontos de controle.','24 h de banimento'],
+  ['ABUSE5 · Bloquear pontos','Impedir o acesso a marcadores de trabalho ou entradas de prédios.','10 a 60 min de cadeia'],
+  ['ALERT1 · Fugir de punição','Tentar escapar de um banimento ou punição.','14 dias a banimento permanente de todas as contas'],
+  ['ALERT2 e ALERT3 · Danos e cheats','Prejudicar os servidores ou a economia, ou usar programas e arquivos modificados.','Bloqueio permanente de todas as contas'],
+  ['ALERT4 · Economia do servidor','Passar dinheiro ou itens acima dos limites do servidor.','Remoção do valor; de 30 dias a banimento permanente'],
+  ['ALERT5 e ALERT6 · Fora do jogo','Difamar o projeto em outros canais (ALERT5) ou divulgar outros jogos e serviços sem autorização (ALERT6).','ALERT5: permanente; ALERT6: de 1 dia a permanente'],
+  ['ALERT7 · Decisão da administração sênior','A administração sênior pode punir casos que não estão na lista e ajustar o tempo das punições.','A critério da administração'],
+  ['AC1 a AC5 · Contas','Vender, transferir ou invadir contas, criar mais de 3 contas no mesmo aparelho ou negociar itens do jogo por dinheiro real (RMT). Ninguém da administração pede senha.','Bloqueio permanente (no AC3, das contas após a terceira)'],
+  ['NAME1 e NAME2 · Nome no jogo','Nome fora do padrão de RP ou ofensivo.','Troca obrigatória do nome'],
+  ['MEDIA1 · Atrapalhar lives','Perturbar criadores de conteúdo durante transmissão ou gravação.','1 a 24 h de banimento']],
+ 'Jogo · Gangues (o que vale contra nós)':[
+  ['CLAN2 · Marcador do QG','Bloquear a entrada do QG; com veículos é o CLAN2.1 e o CLAN7.','30 min de prisão; com veículo: 60 min'],
+  ['CLAN2.2 e CLAN6 · Matar no marcador','Matar na entrada ou saída do QG ou atirar de dentro para fora.','40 min de prisão ou de bloqueio de ataque'],
+  ['CLAN4 · Aliança em evento','Duas ou mais gangues juntas em evento de PvP.','30 min de prisão'],
+  ['CLAN5 · Taser da gangue','Usar o taser mais de duas vezes no mesmo jogador na mesma cena sem motivo.','30 min de prisão ou de bloqueio de ataque'],
+  ['CLAN5.1 · Taser em militar ou policial','Usar o taser da gangue em membro de corporação, inclusive para tirá-lo da viatura, sem uma cena de RP completa e consentida.','90 min de prisão ou de bloqueio de ataque'],
+  ['CLAN5.2 · Taser em veículo de serviço','Usar o taser em qualquer jogador dentro de veículo de serviço para tirá-lo dali.','90 min de prisão ou 30 min de bloqueio de ataque'],
+  ['CLAN8 e CLAN9 · Zona verde e trabalho','Crimes, tiroteios, assaltos ou sequestros em zona verde (CLAN8) e taser em veículos de trabalho (CLAN9).','60 min (CLAN8) e 90 min (CLAN9) de prisão'],
+  ['CLAN10 · Moedas de gangue','Conseguir moedas de gangue com bugs ou outro meio desonesto.','Perda dos bens e expulsão da gangue']],
+ 'Zonas verdes e Centro da Cidade':[
+  ['Quais são as zonas verdes','Hospital, Mercado de Veículos, Igreja, Universidade do RP e todas as áreas de trabalho.'],
+  ['Proibido nas zonas verdes','Qualquer crime ou disparo, armas em mãos, VDM, ficar à toa no hospital depois de mandado sair, spam de microfone e buzina, bater carro de propósito e correr perto do hospital.','RP1, RP2, RP4, RP6, RP11 e CHAT8: de 15 a 95 min de prisão ou 60 min de silêncio'],
+  ['Prisão em zona verde','Se a polícia começa uma prisão no Hospital ou no Mercado de Veículos, o jogador deve se render.','RP4 e RP6: 45 min de prisão'],
+  ['Centro da Cidade','Área central de RP mais tranquilo. Fuzis só para Polícia e Exército em serviço; faccionados usam apenas pistola. Sequestros e assaltos limitados a 4 jogadores por lado.','Acima disso pode ser tratado como anti-RP']],
  'Regras de evento (checkpoint)':[
   ['01 · Proibido atirar no checkpoint','Não atire em direção ao checkpoint em hipótese alguma. É uma zona pacífica, onde fica o ponto de início do evento. Não inicie confrontos ali.'],
   ['02 · Alvos só fora do checkpoint','Combates e abates valem só contra veículos e faccionados fora dos limites do checkpoint. Confira a posição do alvo antes de agir.'],
@@ -1832,7 +1881,7 @@ function period(){const k=$('#hP').value,n=new Date();const d0=new Date(n.getFul
 $('#hS').innerHTML='<option value="">Todos os setores</option>'+opt(SET);
 function milOpts(sel){const by={};S.ef.filter(e=>e.status!=='Exonerado'&&!(S.fb&&lvl()===1&&e.id!==S.profile.militarId)).forEach(e=>(by[e.setor]=by[e.setor]||[]).push(e));const g=SET.filter(s=>by[s]).map(s=>'<optgroup label="'+esc(s)+'">'+by[s].sort((a,b)=>PT.indexOf(b.patente)-PT.indexOf(a.patente)||a.qra.localeCompare(b.qra)).map(e=>'<option value="'+esc(e.id)+'"'+(e.id===sel?' selected':'')+'>'+esc(nomeM(e))+'</option>').join('')+'</optgroup>').join('');return '<option value="">Selecione o militar</option>'+g}
 function rPonto(){const st=S.db?(S.loaded?(S.ro?['am','Somente leitura: seu acesso não permite registrar ponto.']:['on',S.demo?'Modo demonstração: os registros ficam só neste navegador':'Ponto conectado ao banco do comando']):['am','Conectando…']):['off','Banco do comando indisponível nesta visualização. O ponto precisa de acesso de editor no link compartilhado.'];$('#ptS').innerHTML='<span class="dot '+st[0]+'"></span><span></span>';$('#ptS span:last-child').textContent=st[1];
- const tm=$('#tM');if(document.activeElement!==tm){const cur=tm.value||LS.get('tmil','');tm.innerHTML=milOpts(cur)}const mm=$('#mM');if(document.activeElement!==mm){const c2=mm.value;mm.innerHTML=milOpts(c2)}
+ const tm=$('#tM');if(document.activeElement!==tm){const cur=tm.value||LS.get('tmil','')||(S.fb&&S.profile&&S.profile.militarId)||'';tm.innerHTML=milOpts(cur)}const mm=$('#mM');if(document.activeElement!==mm){const c2=mm.value;mm.innerHTML=milOpts(c2)}
  rTerm();
  const on=S.ef.filter(e=>e.emServico>0).sort((a,b)=>a.emServico-b.emServico);$('#onH').textContent='Em serviço agora ('+on.length+')';
  $('#onL').innerHTML=on.length?on.map(e=>{const lg=Date.now()-e.emServico>12*36e5;return '<div class="onr"><div><b>'+esc(nomeM(e))+'</b><div class="small mute">'+esc(e.setor)+' · desde '+hhmm(e.emServico)+(dOf(e.emServico)!==today()?' de '+fmtD(dOf(e.emServico)):'')+'</div></div><span class="tmr" data-since="'+e.emServico+'">'+fmtC(Date.now()-e.emServico)+'</span>'+((S.fb&&lvl()<2&&e.id!==S.profile.militarId)?'<span></span>':'<button type="button" data-out="'+esc(e.id)+'">'+(lg?'Encerrar (limite 12h)':'Encerrar')+'</button>')+'</div>'}).join(''):'<p class="mute">Ninguém em serviço no momento.</p>';
