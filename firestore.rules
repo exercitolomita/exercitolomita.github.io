@@ -92,6 +92,50 @@ service cloud.firestore {
                     && existsAfter(/databases/$(database)/documents/idmil/$(request.resource.data.idMil)))));
     }
 
+    // ---------- Mensagens internas ----------
+    // quem envia: o militar vinculado; conta sem vínculo (administração) usa 'adm:' + uid
+    function deMe() { return linked() ? myMilitar() : 'adm:' + request.auth.uid; }
+    // militar escreve só para militares do próprio setor, fora o Alto Comando
+    function destOk(e) { return e.get('setor', '') == mySet() && !(e.get('patente', '') in ['TEN-GEN', 'CEL-GEN', 'GEN-ADJ', 'FEDERAL']) && e.get('funcao', '') != 'Alto Comando'; }
+    function paraOk(i) {
+      return request.resource.data.para.size() <= i
+        || destOk(get(/databases/$(database)/documents/efetivo/$(request.resource.data.para[i])).data);
+    }
+    // ou responde a quem escreveu para ele
+    function respostaOk() {
+      return request.resource.data.para.size() == 1
+        && get(/databases/$(database)/documents/mensagens/$(request.resource.data.resp)).data.de == request.resource.data.para[0]
+        && myMilitar() in get(/databases/$(database)/documents/mensagens/$(request.resource.data.resp)).data.para;
+    }
+    function msgValida() {
+      return request.resource.data.keys().hasOnly(['de', 'deNome', 'para', 'paraNomes', 'grupo', 'assunto', 'corpo', 'em', 'lidos', 'ocultos', 'resp'])
+        && request.resource.data.para is list && request.resource.data.para.size() >= 1 && request.resource.data.para.size() <= 400
+        && request.resource.data.assunto is string && request.resource.data.assunto.size() >= 1 && request.resource.data.assunto.size() <= 120
+        && request.resource.data.corpo is string && request.resource.data.corpo.size() >= 1 && request.resource.data.corpo.size() <= 4000
+        && request.resource.data.deNome is string && request.resource.data.deNome.size() <= 80
+        && request.resource.data.paraNomes is string && request.resource.data.paraNomes.size() <= 300
+        && request.resource.data.grupo is string && request.resource.data.grupo.size() <= 60
+        && request.resource.data.resp is string && request.resource.data.em is int
+        && request.resource.data.lidos == [] && request.resource.data.ocultos == [];
+    }
+    match /mensagens/{id} {
+      allow read: if isMilitar()
+        && (resource.data.de == deMe() || (linked() && myMilitar() in resource.data.para));
+      allow create: if isMilitar() && msgValida() && request.resource.data.de == deMe()
+        && (isComando()
+            || (linked() && request.resource.data.grupo == ''
+                && ((request.resource.data.para.size() <= 5 && paraOk(0) && paraOk(1) && paraOk(2) && paraOk(3) && paraOk(4))
+                    || (request.resource.data.resp != '' && respostaOk()))));
+      // destinatário só marca como lida ou tira da própria caixa
+      allow update: if isMilitar() && linked() && myMilitar() in resource.data.para
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lidos', 'ocultos'])
+        && request.resource.data.lidos.toSet().difference(resource.data.lidos.toSet()).hasOnly([myMilitar()])
+        && resource.data.lidos.toSet().difference(request.resource.data.lidos.toSet()).size() == 0
+        && request.resource.data.ocultos.toSet().difference(resource.data.ocultos.toSet()).hasOnly([myMilitar()])
+        && resource.data.ocultos.toSet().difference(request.resource.data.ocultos.toSet()).size() == 0;
+      allow delete: if isAlto();
+    }
+
     // ---------- Identidade militar ----------
     // números emitidos (EB + data + ordem do dia); só a data, sem dados pessoais
     match /idmil/{num} {
