@@ -1,0 +1,4 @@
+Nitidez com IA da foto 3x4 (roda no navegador, sem servidor).
+- onnxruntime-web 1.20.1 (MIT, Microsoft): ort.wasm.min.js, ort-wasm-simd-threaded.mjs/.wasm
+- sr-x4.onnx: Real-ESRGAN realesr-general-x4v3 + wdn (força de ruído 0,5), BSD-3-Clause,
+  Xintao Wang et al. https://github.com/xinntao/Real-ESRGAN — convertido para ONNX (pesos em fp16).

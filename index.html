@@ -828,7 +828,7 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--pan);col
  <h3 id="cpTi" style="margin:0 0 6px">Ajustar foto 3x4</h3>
  <p class="small mute" style="margin:0 0 6px">O rosto deve ficar dentro da marcação, com a cobertura inteira e os ombros aparecendo. Arraste e aproxime para ajustar.</p><p class="small mute" id="cpSt" role="status" style="margin:0 0 10px;min-height:1.3em"></p>
  <div class="cpw" id="cpW"><canvas id="cpC" width="360" height="480" aria-label="Pré-visualização da foto 3x4"></canvas><svg class="cpg" viewBox="0 0 360 480" aria-hidden="true"><ellipse cx="180" cy="192" rx="66" ry="84" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-dasharray="8 6"/><path d="M24 480 C40 384 108 338 180 338 C252 338 320 384 336 480" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="8 6"/></svg></div>
- <div class="row" style="align-items:center;gap:10px;margin-top:12px"><label for="cpZ" style="margin:0">Zoom</label><input type="range" id="cpZ" min="0" max="100" value="0" style="flex:1;min-height:32px"><button type="button" id="cpR">Enquadrar de novo</button></div>
+ <p class="small" id="cpQ" hidden style="margin:10px 0 0;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--warn) 14%,transparent)"></p><div class="row" style="align-items:center;gap:10px;margin-top:12px"><label for="cpZ" style="margin:0">Zoom</label><input type="range" id="cpZ" min="0" max="100" value="0" style="flex:1;min-height:32px"><button type="button" id="cpR">Enquadrar de novo</button></div>
  <div class="row" style="justify-content:flex-end;margin-top:14px"><button type="button" id="cpX">Cancelar</button><button type="button" class="pri" id="cpOk">Usar esta foto</button></div>
 </form></dialog>
 <dialog id="dAu" class="au" aria-labelledby="auTi"><form id="auF" method="dialog" novalidate>
@@ -1419,13 +1419,13 @@ async function idPNG(o){const ac=isAC(o),W=1200,H=760,c=document.createElement('
 async function idDown(o){try{const b=await idPNG(o);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='identidade-'+(o.num||'militar')+'.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('Imagem da identidade baixada')}catch(e){toast('Não foi possível gerar a imagem')}}
 
 /* recorte 3x4 com enquadramento automático pelo rosto */
-const CR={img:null,s:1,x:0,y:0,min:1,res:null,pt:new Map(),d0:0,s0:1,face:null,touched:false,tok:0};const OW=360,OH=480,ZM=10,XW=450,XH=600;
+const CR={img:null,s:1,x:0,y:0,min:1,res:null,pt:new Map(),d0:0,s0:1,face:null,touched:false,tok:0};const OW=360,OH=480,ZM=10,XW=600,XH=800;
 function crClamp(){const w=CR.img.width*CR.s,h=CR.img.height*CR.s;CR.x=Math.min(0,Math.max(OW-w,CR.x));CR.y=Math.min(0,Math.max(OH-h,CR.y))}
-function crDraw(){const g=$('#cpC').getContext('2d');g.fillStyle='#222';g.fillRect(0,0,OW,OH);g.imageSmoothingQuality='high';g.drawImage(CR.img,CR.x,CR.y,CR.img.width*CR.s,CR.img.height*CR.s)}
+function crDraw(){const g=$('#cpC').getContext('2d');g.fillStyle='#222';g.fillRect(0,0,OW,OH);g.imageSmoothingQuality='high';g.drawImage(CR.img,CR.x,CR.y,CR.img.width*CR.s,CR.img.height*CR.s);crQual();if(crLow())setTimeout(()=>loadSR().catch(()=>{}),400)}
 const crSync=()=>{$('#cpZ').value=Math.round(Math.log(CR.s/CR.min)/Math.log(ZM)*100)};
 function crZoomTo(ns,cx,cy){ns=Math.max(CR.min,Math.min(CR.min*ZM,ns));cx=cx??OW/2;cy=cy??OH/2;const ix=(cx-CR.x)/CR.s,iy=(cy-CR.y)/CR.s;CR.s=ns;CR.x=cx-ix*ns;CR.y=cy-iy*ns;crClamp();crSync();crDraw()}
-/* padrão 3x4: rosto (testa ao queixo) com 32% da altura, centrado e a 40% do topo; sobra espaço para a cobertura e os ombros */
-function crFrame(f){CR.s=Math.max(CR.min,Math.min(CR.min*ZM,.32*OH/f.h));CR.x=OW/2-f.cx*CR.s;CR.y=.40*OH-f.cy*CR.s;crClamp();crSync();crDraw()}
+/* padrão 3x4: rosto (testa ao queixo) com 29% da altura, centrado e a 43% do topo; sobra espaço para a cobertura e os ombros */
+function crFrame(f){CR.s=Math.max(CR.min,Math.min(CR.min*ZM,.29*OH/f.h));CR.x=OW/2-f.cx*CR.s;CR.y=.43*OH-f.cy*CR.s;crClamp();crSync();crDraw()}
 function crGuess(){const I=CR.img,land=I.width>I.height*1.15;return land?{cx:I.width/2,cy:I.height*.32,h:I.height*.13}:{cx:I.width/2,cy:I.height*.3,h:I.height*.1}}
 function crReset(){CR.min=Math.max(OW/CR.img.width,OH/CR.img.height);crFrame(CR.face||crGuess())}
 let FA=null;
@@ -1437,8 +1437,15 @@ async function findFace(img){const fa=await loadFA();let best=null;
   r.forEach(d=>{const b=d.box,f={cx:sx+(b.x+b.width/2)/k,cy:sy+(b.y+b.height/2)/k,h:b.height/k,sc:d.score};if(f.h>img.height*.03&&(!best||f.sc>best.sc))best=f});if(best&&best.sc>.8)break}
  return best}
 const crSt=(t,ok)=>{const e=$('#cpSt');e.textContent=t;e.className='small '+(ok===true?'ok':ok===false?'mute':'mute')};
+/* print de print (tela do Discord, galeria): corta as faixas pretas e a interface em volta da imagem do jogo */
+function trimBars(c){try{const W=c.width,H=c.height,k=Math.min(1,240/Math.max(W,H)),w=Math.max(1,Math.round(W*k)),h=Math.max(1,Math.round(H*k)),t=document.createElement('canvas');t.width=w;t.height=h;const g=t.getContext('2d');g.drawImage(c,0,0,w,h);const d=g.getImageData(0,0,w,h).data,lit=(x,y)=>{const i=(y*w+x)*4;return d[i]*.3+d[i+1]*.59+d[i+2]*.11>22};
+ const run=(n,f)=>{let bs=0,bl=0,st=-1;for(let i=0;i<=n;i++){if(i<n&&f(i)){if(st<0)st=i}else if(st>=0){if(i-st>bl){bl=i-st;bs=st}st=-1}}return [bs,bl]};
+ const [y0,yl]=run(h,y=>{let m=0;for(let x=0;x<w;x++)m+=lit(x,y);return m>w*.4});if(yl<8)return c;
+ const [x0,xl]=run(w,x=>{let m=0;for(let y=y0;y<y0+yl;y++)m+=lit(x,y);return m>yl*.4});if(xl<8||(yl>h*.94&&xl>w*.94))return c;
+ const sx=Math.floor(x0/k),sy=Math.floor(y0/k),sw=Math.min(W-sx,Math.ceil(xl/k)),sh=Math.min(H-sy,Math.ceil(yl/k));if(sw*sh<W*H*.12)return c;
+ const o=document.createElement('canvas');o.width=sw;o.height=sh;o.getContext('2d').drawImage(c,sx,sy,sw,sh,0,0,sw,sh);return o}catch(e){return c}}
 function openCrop(file){return new Promise(res=>{if(!file||!/^image\//.test(file.type)){toast('Escolha uma imagem (print da tela)');res(null);return}if(file.size>20*1024*1024){toast('Imagem grande demais (máximo 20 MB)');res(null);return}
- const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{URL.revokeObjectURL(u);const k=Math.min(1,2400/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{URL.revokeObjectURL(u);const k=Math.min(1,2400/Math.max(im.width,im.height));let c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c=trimBars(c);
   CR.img=c;CR.res=res;CR.face=null;CR.touched=false;const tk=++CR.tok;crReset();crSt('Procurando o rosto para enquadrar…');$('#dCrop').showModal();
   findFace(c).then(f=>{if(tk!==CR.tok)return;if(f){CR.face=f;if(!CR.touched)crReset();crSt('Rosto encontrado e enquadrado no padrão 3x4. Ajuste se precisar.',true)}else crSt('Não encontramos o rosto automaticamente. Arraste e aproxime para enquadrar.',false)}).catch(()=>{if(tk===CR.tok)crSt('Enquadramento automático indisponível agora. Arraste e aproxime para enquadrar.',false)})};
  im.onerror=()=>{URL.revokeObjectURL(u);toast('Não foi possível abrir esta imagem');res(null)};im.src=u})}
@@ -1452,7 +1459,7 @@ $('#cpR').addEventListener('click',()=>{CR.touched=false;crReset()});
 const crEnd=v=>{const r=CR.res;CR.res=null;CR.tok++;CR.pt.clear();if($('#dCrop').open)$('#dCrop').close();if(r)r(v)};
 $('#cpX').addEventListener('click',()=>crEnd(null));$('#dCrop').addEventListener('close',()=>{if(CR.res)crEnd(null)});
 /* tratamento: níveis automáticos suaves, nitidez e vinheta leve de retrato */
-function crEnhance(c){const g=c.getContext('2d'),W=c.width,H=c.height,im=g.getImageData(0,0,W,H),d=im.data,n=W*H;
+function crEnhance(c,amt=.45){const g=c.getContext('2d'),W=c.width,H=c.height,im=g.getImageData(0,0,W,H),d=im.data,n=W*H;
  const hist=new Uint32Array(256);for(let i=0;i<d.length;i+=4)hist[(d[i]*77+d[i+1]*150+d[i+2]*29)>>8]++;let lo=0,hi=255,acc=0;for(;lo<255;lo++){acc+=hist[lo];if(acc>n*.01)break}acc=0;for(;hi>0;hi--){acc+=hist[hi];if(acc>n*.01)break}
  const span=Math.max(64,hi-lo),lut=new Uint8ClampedArray(256);for(let v=0;v<256;v++){const st=(v-lo)*255/span;lut[v]=Math.round(v*.45+st*.55)}
  const src=new Float32Array(n*3);for(let i=0,j=0;i<d.length;i+=4,j+=3){src[j]=lut[d[i]];src[j+1]=lut[d[i+1]];src[j+2]=lut[d[i+2]]}
@@ -1460,10 +1467,26 @@ function crEnhance(c){const g=c.getContext('2d'),W=c.width,H=c.height,im=g.getIm
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)for(let ch=0;ch<3;ch++){let s=0,k=0;for(let dx=-1;dx<=1;dx++){const xx=x+dx;if(xx>=0&&xx<W){s+=src[(y*W+xx)*3+ch];k++}}tmp[(y*W+x)*3+ch]=s/k}
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)for(let ch=0;ch<3;ch++){let s=0,k=0;for(let dy=-1;dy<=1;dy++){const yy=y+dy;if(yy>=0&&yy<H){s+=tmp[(yy*W+x)*3+ch];k++}}bl[(y*W+x)*3+ch]=s/k}
  const cx=W/2,cy=H*.42,rmax=Math.hypot(W/2,H*.58);
- for(let y=0,j=0,i=0;y<H;y++)for(let x=0;x<W;x++,j+=3,i+=4){const r=Math.hypot(x-cx,y-cy)/rmax,vg=1-.16*Math.max(0,r-.55)/.45;for(let ch=0;ch<3;ch++){const v=src[j+ch]+.45*(src[j+ch]-bl[j+ch]);d[i+ch]=v*vg}}
+ for(let y=0,j=0,i=0;y<H;y++)for(let x=0;x<W;x++,j+=3,i+=4){const r=Math.hypot(x-cx,y-cy)/rmax,vg=1-.16*Math.max(0,r-.55)/.45;for(let ch=0;ch<3;ch++){const v=src[j+ch]+amt*(src[j+ch]-bl[j+ch]);d[i+ch]=v*vg}}
  g.putImageData(im,0,0)}
-$('#cpOk').addEventListener('click',()=>{const c=document.createElement('canvas');c.width=XW;c.height=XH;const g=c.getContext('2d');g.imageSmoothingQuality='high';const k=XW/OW;g.drawImage(CR.img,CR.x*k,CR.y*k,CR.img.width*CR.s*k,CR.img.height*CR.s*k);try{crEnhance(c)}catch(e){}
- let u='';for(const q of [.86,.78,.7,.6]){u=c.toDataURL('image/jpeg',q);if(u.length<185000)break}crEnd(u)});
+/* nitidez com IA: Real-ESRGAN (realesr-general-x4v3, ruído 0,5) rodando no próprio navegador, só quando o recorte tem pouca resolução */
+let SR=null;
+function loadSR(){if(SR)return SR;SR=new Promise((ok,no)=>{if(window.ort){ok(window.ort);return}const sc=document.createElement('script');sc.src='vendor/sr/ort.wasm.min.js';sc.onload=()=>ok(window.ort);sc.onerror=no;document.head.appendChild(sc)}).then(async ort=>{ort.env.wasm.wasmPaths=new URL('vendor/sr/',location.href).href;ort.env.wasm.numThreads=1;const s=await ort.InferenceSession.create('vendor/sr/sr-x4.onnx',{executionProviders:['wasm']});return {ort,s}}).catch(e=>{SR=null;throw e});return SR}
+const crSrc=()=>({x:-CR.x/CR.s,y:-CR.y/CR.s,w:OW/CR.s,h:OH/CR.s});
+const crLow=()=>!!CR.img&&crSrc().w<XW*.85;
+async function srRun(r){const {ort,s}=await loadSR();const iw=Math.max(40,Math.round(Math.min(r.w,170))),ih=Math.round(iw*XH/XW);
+ const c=document.createElement('canvas');c.width=iw;c.height=ih;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(CR.img,r.x,r.y,r.w,r.h,0,0,iw,ih);
+ const d=g.getImageData(0,0,iw,ih).data,n=iw*ih,f=new Float32Array(n*3);for(let i=0;i<n;i++){f[i]=d[i*4]/255;f[n+i]=d[i*4+1]/255;f[2*n+i]=d[i*4+2]/255}
+ const out=await s.run({input:new ort.Tensor('float32',f,[1,3,ih,iw])});const o=out.output.data,W=iw*4,H=ih*4,N=W*H,oc=document.createElement('canvas');oc.width=W;oc.height=H;const og=oc.getContext('2d'),im=og.createImageData(W,H),q=im.data;
+ for(let i=0,k=0;i<N;i++,k+=4){q[k]=o[i]*255+.5;q[k+1]=o[N+i]*255+.5;q[k+2]=o[2*N+i]*255+.5;q[k+3]=255}og.putImageData(im,0,0);return oc}
+/* aviso de resolução, atualizado a cada ajuste do recorte */
+function crQual(){const e=$('#cpQ');if(!e||!CR.img)return;const w=crSrc().w;e.hidden=w>=XW*.85;e.textContent=w<130?'Foto com pouca resolução. A nitidez com IA ajuda, mas para um resultado profissional tire o print direto no jogo, com a câmera perto do personagem (sem foto da tela nem print do Discord).':'O recorte será ampliado e ganhará nitidez com IA ao usar a foto.'}
+$('#cpOk').addEventListener('click',async()=>{const b=$('#cpOk');if(b.disabled)return;const c=document.createElement('canvas');c.width=XW;c.height=XH;const g=c.getContext('2d');g.imageSmoothingQuality='high';const r=crSrc(),tk=CR.tok;let ai=false;
+ if(crLow()){b.disabled=true;$('#cpX').disabled=true;const t0=b.textContent;b.textContent='Melhorando a foto…';crSt('Melhorando a nitidez com IA. Leva alguns segundos.');
+  try{const up=await Promise.race([srRun(r),new Promise((_,rj)=>setTimeout(()=>rj(new Error('tempo')),60000))]);g.drawImage(up,0,0,XW,XH);ai=true}catch(e){crSt('Não deu para usar a IA agora; a foto foi ampliada do jeito normal.',false)}
+  b.disabled=false;$('#cpX').disabled=false;b.textContent=t0;if(tk!==CR.tok)return}
+ if(!ai)g.drawImage(CR.img,r.x,r.y,r.w,r.h,0,0,XW,XH);try{crEnhance(c,ai?.12:.45)}catch(e){}
+ let u='';for(const q of [.88,.82,.75,.68,.6]){u=c.toDataURL('image/jpeg',q);if(u.length<290000)break}crEnd(u)});
 /* carrega o detector assim que a pessoa vai escolher a foto */
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#rcF,#pfFi'))loadFA().catch(()=>{})},true);
 async function pickFoto(inp,pv){const f=inp.files&&inp.files[0];inp.value='';if(!f)return '';const u=await openCrop(f);if(u&&pv)pv.innerHTML='<img alt="Foto 3x4" src="'+u+'">';return u||''}
