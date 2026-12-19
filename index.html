@@ -268,7 +268,7 @@ body.cmdv .nc{display:none!important}
  <ol class="steps">
   <li><span class="sn">1</span><b>Preencha a ficha</b><p>Informe seu nome no RP, Discord e level. A ficha gera sua identidade provisória e o texto para o recrutador.</p><a href="#alistamento">Abrir a ficha</a></li>
   <li><span class="sn">2</span><b>Vá ao recrutamento</b><p>Compareça à Portaria Sul em um dos horários abaixo, com o Discord aberto para a call.</p><button type="button" class="lnk" id="ingVh">Ver horários</button></li>
-  <li><span class="sn">3</span><b>Faça o cadastro de recruta</b><p>Depois de recrutado, registre-se com o nome de quem conduziu o seu recrutamento. Você fica em observação até a aprovação do líder do setor.</p><a href="#recruta">Cadastro do recruta</a></li>
+  <li><span class="sn">3</span><b>Faça o cadastro de recruta</b><p>Depois de recrutado, registre-se com o nome de quem conduziu o seu recrutamento. Você fica em observação até a aprovação do comando.</p><a href="#recruta">Cadastro do recruta</a></li>
   <li><span class="sn">4</span><b>Crie sua conta no site</b><p>Use o nome no jogo, e-mail e senha. Com o cadastro aprovado, você passa a ver o painel do militar, a doutrina, os códigos e o ponto.</p><button type="button" class="lnk" id="ingUp">Criar conta</button></li>
  </ol>
  <div class="ing2">
@@ -315,7 +315,7 @@ body.cmdv .nc{display:none!important}
 </section>
 
 <section data-view="candidaturas" hidden>
- <div class="wrap ph"><h2>Candidaturas</h2><p>Recrutas que fizeram o cadastro e aguardam a decisão do comando. O 1º Comando do setor ou o Alto Comando aprova a entrada no efetivo ou abre a exoneração; os demais comandos podem anotar a conduta e marcar o checklist.</p></div>
+ <div class="wrap ph"><h2>Candidaturas</h2><p>Recrutas que fizeram o cadastro e aguardam a decisão. Aprovam a entrada no efetivo ou abrem a exoneração: os três comandos do setor do recruta, os líderes das operacionais (comandos de COE, G.O.I.E e EAGLE e líderes de ETROM e GATS), que ajudam em qualquer setor, e o Alto Comando.</p></div>
  <div class="wrap" style="padding-bottom:40px">
   <div class="cds" id="cdSum"></div>
   <div class="cdc" id="cdChips" role="group" aria-label="Filtrar por setor"></div>
@@ -387,12 +387,12 @@ body.cmdv .nc{display:none!important}
 .mono{font-family:"IBM Plex Mono",monospace}
 </style>
 <section data-view="recruta" hidden>
- <div class="wrap ph"><h2>Cadastro do recruta</h2><p>Para quem acabou de passar pelo recrutamento. Preencha junto com o recrutador: o cadastro fica em observação até o líder do setor validar a sua entrada.</p></div>
+ <div class="wrap ph"><h2>Cadastro do recruta</h2><p>Para quem acabou de passar pelo recrutamento. Preencha junto com o recrutador: o cadastro fica em observação até o comando validar a sua entrada.</p></div>
  <div class="wrap" style="padding-bottom:40px">
   <ol class="trs">
    <li><b>1. Cadastro</b><span>Você informa seus dados e quem conduziu o seu recrutamento.</span></li>
    <li><b>2. Observação</b><span>Os comandos acompanham a sua conduta durante a triagem.</span></li>
-   <li><b>3. Validação</b><span>O líder do setor aprova a sua entrada ou abre a exoneração.</span></li>
+   <li><b>3. Validação</b><span>O comando do seu setor, um líder das operacionais ou o Alto Comando aprova a sua entrada ou abre a exoneração.</span></li>
    <li><b>4. Efetivo</b><span>Aprovado, você entra no efetivo do setor como Recruta.</span></li>
   </ol>
   <div class="two">
@@ -1185,7 +1185,7 @@ $('#aSend').addEventListener('click',async()=>{if(!alTxt){toast('Gere a ficha pr
 
 /* ---------- CANDIDATURAS ---------- */
 let cdTouched=false;
-const cdScope=()=>{const e=myEf();return lvl()>=3||!S.fb||!e||!SET.includes(e.setor)?'':e.setor};
+const cdScope=()=>{const e=myEf();return lvl()>=3||!S.fb||!e||!SET.includes(e.setor)||isLidOp()?'':e.setor};
 function cdDefault(){if(cdTouched)return;$('#tgS').value=cdScope()}
 function rCand(){const obs=S.tri.filter(t=>t.status==='observacao'),sc=cdScope();
  const mine=obs.filter(t=>!sc||t.setor===sc),dec=obs.filter(t=>canDecide(t.setor)),old=mine.filter(t=>diffDays(t.data||today(),today())>=3).length;
@@ -1534,7 +1534,10 @@ const chkN=t=>CHK.reduce((a,g)=>a+g[1].filter(([k])=>t.check&&t.check[k]).length
 const myEf=()=>S.profile&&S.profile.militarId?efById(S.profile.militarId):null;
 const cmdsOf=st=>CMDF.map((f,i)=>({k:'c'+(i+1),f,h:S.ef.filter(e=>e.setor===st&&e.funcao===f&&e.status!=='Exonerado')}));
 const isLeader=st=>{const e=myEf();return lvl()>=2&&!!e&&e.setor===st&&e.funcao==='1º Comando'};
-const canDecide=st=>lvl()>=3||isLeader(st);
+/* líder de operacional: comandos de COE, G.O.I.E e EAGLE e líderes (MAJ-GEN) de ETROM e GATS; aprovam recrutas de qualquer setor */
+const isLidOp=()=>{const e=myEf();return lvl()>=2&&!!e&&((['COE','GOIE','EAGLE'].includes(e.setor)&&CMDF.includes(e.funcao))||(e.patente==='MAJ-GEN'&&['ETROM','GATS'].includes(e.equipe)))};
+/* aprovar ou exonerar recruta: Alto Comando, os três comandos do setor do recruta ou líder de operacional */
+const canDecide=st=>{if(lvl()>=3)return true;const e=myEf();return lvl()>=2&&!!e&&((e.setor===st&&CMDF.includes(e.funcao))||isLidOp())};
 const mySlot=st=>{const e=myEf();if(lvl()<2||!e||e.setor!==st)return null;const i=CMDF.indexOf(e.funcao);return i<0?null:'c'+(i+1)};
 const prot=id=>'TRG-'+String(id||'').replace(/^trg_?/,'').slice(-6).toUpperCase();
 const busy=sel=>{const a=document.activeElement;return !!(a&&a.closest&&a.closest(sel)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))};
@@ -1556,7 +1559,7 @@ $('#fRc').addEventListener('submit',async e=>{e.preventDefault();
  try{const dia=ymd(d.data);const num=await withNum(dia,async n=>{const bt=S.db.batch();bt.set('idmil/'+n,{dia,criadoEm:Date.now()});bt.set('fotos/'+n,{img:rcFoto,em:Date.now()});bt.set('triagem/'+id,{...d,idMil:n});await Promise.race([bt.commit(),new Promise((_,rj)=>setTimeout(()=>rj({code:'timeout'}),20000))])});d.idMil=num;rcSent=id;b.textContent='Cadastro enviado';
   const card={qra:d.qra,patente:'REC',setor:d.setor,discord:d.discord,num,em:d.data,sit:'Em observação',img:rcFoto,prov:1};
   const txt='**CADASTRO DE RECRUTA · EXÉRCITO DE LOMITA**\n\nProtocolo: '+prot(id)+'\nIdentidade militar: '+num+'\nQRA: '+d.qra+'\nID do Discord: '+d.discordId+(d.discord?'\nDiscord: @'+d.discord:'')+'\nRecrutad'+(d.genero==='F'?'a':'o')+' por: '+d.recrutador+'\nSetor: '+d.setor+'\nSituação: em observação (triagem)\nData: '+fmtD(d.data);
-  $('#rcOk').innerHTML='<span class="badge w">Em observação</span><h3 style="margin:10px 0 4px">Cadastro enviado</h3><p class="mute" style="margin:0">Protocolo</p><div class="big mono">'+prot(id)+'</div><p style="margin:10px 0">'+'Você ficará em observação no setor <b>'+esc(d.setor)+'</b> até a validação do líder do setor. Mande o texto abaixo no canal de recrutamento do Discord.</p><div style="margin:14px 0">'+idCard(card)+'</div><div class="row" style="margin-bottom:12px"><button type="button" class="pri" id="rcPng">Baixar identidade (imagem)</button></div><div class="out">'+esc(txt)+'</div><div class="row" style="margin-top:10px"><button type="button" id="rcCp">Copiar texto</button></div>';
+  $('#rcOk').innerHTML='<span class="badge w">Em observação</span><h3 style="margin:10px 0 4px">Cadastro enviado</h3><p class="mute" style="margin:0">Protocolo</p><div class="big mono">'+prot(id)+'</div><p style="margin:10px 0">'+'Você ficará em observação no setor <b>'+esc(d.setor)+'</b> até a validação do comando. Mande o texto abaixo no canal de recrutamento do Discord.</p><div style="margin:14px 0">'+idCard(card)+'</div><div class="row" style="margin-bottom:12px"><button type="button" class="pri" id="rcPng">Baixar identidade (imagem)</button></div><div class="out">'+esc(txt)+'</div><div class="row" style="margin-top:10px"><button type="button" id="rcCp">Copiar texto</button></div>';
   $('#rcCp').addEventListener('click',()=>copy(txt));$('#rcPng').addEventListener('click',()=>idDown(card));toast('Cadastro enviado. Identidade '+num+' emitida.')}
  catch(x){b.disabled=false;b.textContent='Enviar para a triagem';$('#rcErr').textContent=x&&x.code==='timeout'?'A conexão está lenta e o envio não foi confirmado. Tente de novo.':'Não foi possível enviar. Confira os dados e tente de novo.'}});
 

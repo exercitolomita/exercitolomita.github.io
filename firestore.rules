@@ -35,6 +35,17 @@ service cloud.firestore {
     function mySet() { return linked() ? myEf().get('setor', '') : ''; }
     function myEq() { return linked() ? myEf().get('equipe', '—') : '—'; }
     function isUnit(e) { return e in ['ETROM', 'GATS']; }
+    // comandos de setor (1º, 2º e 3º)
+    function isCmdFun() { return linked() && myEf().get('funcao', '') in ['1º Comando', '2º Comando', '3º Comando']; }
+    // líder de operacional: comandos de COE, G.O.I.E e EAGLE e líderes (MAJ-GEN) de ETROM e GATS
+    function liderOperacional() {
+      return isComando() && linked()
+        && ((mySet() in ['COE', 'GOIE', 'EAGLE'] && isCmdFun()) || (pat() == 'MAJ-GEN' && isUnit(myEq())));
+    }
+    // aprovar ou exonerar recruta: Alto Comando, comandos do setor do recruta ou líder de operacional
+    function aprovaRecruta(setor) {
+      return isAlto() || (isComando() && linked() && mySet() == setor && isCmdFun()) || liderOperacional();
+    }
     function agendaGeral() { return isGeneralEB() || (hasProfile() && papel() != 'pendente' && me().get('agenda', false) == true); }
     // quem pode registrar no cronograma de cada escopo
     function canAgenda(e) {
@@ -169,9 +180,9 @@ service cloud.firestore {
         && request.resource.data.genero in ['M', 'F']
         && setorValido(request.resource.data.setor)
       );
-      // aprovar ou abrir exoneração: líder do setor (1º Comando) ou Alto Comando
+      // aprovar ou abrir exoneração: comandos do setor, líderes das operacionais ou Alto Comando
       // anotações: qualquer comando
-      allow update: if isAlto() || leaderOf(resource.data.setor)
+      allow update: if aprovaRecruta(resource.data.setor)
         || (isComando() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notas', 'check']));
       allow delete: if isAlto();
     }
@@ -179,8 +190,10 @@ service cloud.firestore {
     // ---------- Processos de exoneração ----------
     match /exoneracoes/{id} {
       allow read: if isComando() || isCED();
-      allow create: if (isAlto() || leaderOf(request.resource.data.setor) || isCED())
-        && request.resource.data.status == 'apreciacao';
+      // exoneração de recruta: quem pode aprovar recruta; de militar (CED): Alto Comando, 1º Comando do setor ou CED
+      allow create: if request.resource.data.status == 'apreciacao'
+        && ((request.resource.data.get('tipo', '') == 'triagem' && aprovaRecruta(request.resource.data.setor))
+            || isAlto() || leaderOf(request.resource.data.setor) || isCED());
       // parecer: cada comando do setor só preenche o próprio campo
       // chancela: Alto Comando
       allow update: if isAlto()
