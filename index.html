@@ -1221,12 +1221,14 @@ const patN=t=>(PAT.find(p=>p.t===t)||{}).n||t;
 const setN=s=>s==='GOIE'?'G.O.I.E':s;
 const ALTO=['TEN-GEN','CEL-GEN','GEN-ADJ','FEDERAL'],STARS={'TEN-GEN':2,'CEL-GEN':3,'GEN-ADJ':4,'FEDERAL':5};
 const isAC=o=>ALTO.includes(o.patente);
+/* Alto Comando: função = posto (ex.: Tenente-General); setor = regimento do militar */
+const acFun=o=>patN(o.patente),acSet=o=>(REG.find(r=>r.s.includes(o.setor))||{}).n||'Comando-Geral';
 const addD=(d,n)=>{const x=new Date((d||today())+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 /* situação: recruta fica 3 dias em observação; militar mostra desde quando está ativo */
 const sitEf=e=>e.status==='Exonerado'?'Cancelada · exonerado':e.status==='Férias'?'Em férias':'Ativo desde '+fmtD(e.ingresso||e.idEm);
 const sitRec=d=>'Em observação até '+fmtD(addD(d,3));
 function idCard(o){const ac=isAC(o),bc=barc(o.num||'').map(w=>'<i style="width:'+w+'px"></i>').join(''),ph='<div class="ph2">'+(isJpg(o.img)?'<img src="'+o.img+'" alt="Foto 3x4 de '+esc(o.qra)+'">':'Sem foto')+'</div>';
- const F=[['Nome (QRA)',o.qra],['Patente','['+o.patente+'] '+patN(o.patente)]].concat(ac?[['Função',o.funcao&&o.funcao!=='Efetivo'?o.funcao:'Alto Comando'],['Setor',setN(o.setor||'—')]]:[['Setor',setN(o.setor||'—')],['Discord',o.discord?'@'+o.discord:'—']]).concat([['Emissão',fmtD(o.em)],['Situação',o.sit||'Ativo']]);
+ const F=[['Nome (QRA)',o.qra],['Patente','['+o.patente+'] '+patN(o.patente)]].concat(ac?[['Função',acFun(o)],['Setor',acSet(o)]]:[['Setor',setN(o.setor||'—')],['Discord',o.discord?'@'+o.discord:'—']]).concat([['Emissão',fmtD(o.em)],['Situação',o.sit||'Ativo']]);
  const dl='<dl>'+F.map(f=>'<div><dt>'+f[0]+'</dt><dd>'+esc(f[1])+'</dd></div>').join('')+'</dl>',vd=/^Cancelada/.test(o.sit||'')?'<div class="void" aria-label="Identidade cancelada">Cancelada</div>':'';
  if(!ac)return '<div class="idc idv"><div class="h"><svg aria-hidden="true"><use href="#embs"/></svg><div><b>EXÉRCITO DE LOMITA</b><small>Identidade militar'+(o.prov?' · recruta em observação':'')+'</small></div></div><div class="b">'+ph+dl+'</div><div class="nm"><small>Nº de identificação</small><b>'+esc(o.num||'—')+'</b></div><div class="bc" aria-hidden="true">'+bc+'</div><svg class="wm" aria-hidden="true"><use href="#emb"/></svg>'+vd+'</div>';
  const n=STARS[o.patente]||3;
@@ -1259,7 +1261,7 @@ async function idPNG(o){const ac=isAC(o),W=1200,H=760,c=document.createElement('
  g.fillStyle=P.div;g.fillRect(L,150,W-L*2,2);
  const px=L,py=180,pw=330,ph=440;g.fillStyle=ac?'#1d1a10':'#3d4a2a';rr(px,py,pw,ph,16);g.fill();if(img){g.save();rr(px,py,pw,ph,16);g.clip();g.drawImage(img,px,py,pw,ph);g.restore()}else{g.fillStyle=P.sub;g.font='500 24px '+SANS;g.textAlign='center';g.fillText('Sem foto',px+pw/2,py+ph/2);g.textAlign='left'}
  if(ac){g.strokeStyle=gold(px,px+pw);g.lineWidth=5;rr(px-3,py-3,pw+6,ph+6,18);g.stroke();g.strokeStyle='rgba(5,6,5,.8)';g.lineWidth=1.5;rr(px+5,py+5,pw-10,ph-10,12);g.stroke()}else{g.strokeStyle='#d3ad56';g.lineWidth=3;rr(px,py,pw,ph,16);g.stroke()}
- const F=ac?[['NOME (QRA)',o.qra],['PATENTE','['+o.patente+'] '+patN(o.patente)],['FUNÇÃO',o.funcao&&o.funcao!=='Efetivo'?o.funcao:'Alto Comando'],['SETOR',setN(o.setor||'—')],['EMISSÃO',fmtD(o.em)],['SITUAÇÃO',o.sit||'Ativo']]:[['NOME (QRA)',o.qra],['PATENTE','['+o.patente+'] '+patN(o.patente)],['SETOR',setN(o.setor||'—')],['DISCORD',o.discord?'@'+o.discord:'—'],['EMISSÃO',fmtD(o.em)],['SITUAÇÃO',o.sit||'Ativo']];
+ const F=ac?[['NOME (QRA)',o.qra],['PATENTE','['+o.patente+'] '+patN(o.patente)],['FUNÇÃO',acFun(o)],['SETOR',acSet(o)],['EMISSÃO',fmtD(o.em)],['SITUAÇÃO',o.sit||'Ativo']]:[['NOME (QRA)',o.qra],['PATENTE','['+o.patente+'] '+patN(o.patente)],['SETOR',setN(o.setor||'—')],['DISCORD',o.discord?'@'+o.discord:'—'],['EMISSÃO',fmtD(o.em)],['SITUAÇÃO',o.sit||'Ativo']];
  const fx=px+pw+38;F.forEach((f,i)=>{const x=fx+(i%2)*380,y=200+Math.floor(i/2)*104;g.fillStyle=P.lab;g.font='600 19px '+SANS;g.fillText(f[0],x,y+20);g.fillStyle=P.val;fit(f[1],'800 #px '+DSP,38,350);g.fillText(f[1],x,y+62)});
  g.fillStyle=P.div;g.fillRect(fx,520,W-fx-L,2);g.fillStyle=P.lab;g.font='600 19px '+SANS;g.fillText('Nº DE IDENTIFICAÇÃO MILITAR',fx,556);g.fillStyle=ac?gold(fx,fx+420):P.num;g.font='600 46px '+MONO;g.fillText(o.num||'—',fx,608);
  let bx=fx;g.fillStyle=P.bar;barc(o.num||'').forEach((w,i)=>{if(i%2===0)g.fillRect(bx,632,w*3,46);bx+=w*3+3});
