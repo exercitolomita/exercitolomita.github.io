@@ -1,0 +1,118 @@
+{
+  "rules": {
+    "membros": {
+      ".read": "auth != null && (root.child('membros').child(auth.uid).exists() || (auth.token.email == 'exercitobrasileirolomita@gmail.com' && auth.token.email_verified == true))",
+      ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'exercitobrasileirolomita@gmail.com' || root.child('membros').child(auth.uid).child('p').val() == 3)",
+      "$uid": {
+        ".validate": "newData.hasChildren(['n', 's', 'p'])",
+        "n": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+        },
+        "s": {
+          ".validate": "newData.isString() && newData.val().length <= 12"
+        },
+        "p": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+        },
+        "m": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "adm": {
+          ".validate": "newData.isBoolean()"
+        },
+        "$o": {
+          ".validate": false
+        }
+      }
+    },
+    "online": {
+      ".read": "auth != null && root.child('membros').child(auth.uid).exists()",
+      "$uid": {
+        ".write": "auth != null && auth.uid == $uid && (!newData.exists() || root.child('membros').child(auth.uid).exists())",
+        ".validate": "newData.hasChildren(['at'])",
+        "at": {
+          ".validate": "newData.val() == now"
+        },
+        "$o": {
+          ".validate": false
+        }
+      }
+    },
+    "salas": {
+      "$sala": {
+        ".read": "auth != null && root.child('membros').child(auth.uid).exists() && ($sala == 'geral' || ($sala == 'cmd' && root.child('membros').child(auth.uid).child('p').val() >= 2) || ($sala.beginsWith('s_') && ($sala == 's_' + root.child('membros').child(auth.uid).child('s').val() || root.child('membros').child(auth.uid).child('p').val() == 3)) || ($sala.beginsWith('dm_') && $sala.contains(auth.uid) && root.child('membros').child($sala.replace('dm_', '').replace(auth.uid, '').replace('_', '')).exists()))",
+        "ab": {
+          ".write": "auth != null && root.child('membros').child(auth.uid).exists() && ($sala == 'geral' || ($sala == 'cmd' && root.child('membros').child(auth.uid).child('p').val() >= 2) || ($sala.beginsWith('s_') && ($sala == 's_' + root.child('membros').child(auth.uid).child('s').val() || root.child('membros').child(auth.uid).child('p').val() == 3)) || ($sala.beginsWith('dm_') && $sala.contains(auth.uid) && root.child('membros').child($sala.replace('dm_', '').replace(auth.uid, '').replace('_', '')).exists())) && $sala.beginsWith('dm_') && (data.val() == true || (root.child('membros').child(auth.uid).child('p').val() >= 2 || (root.child('membros').child(auth.uid).child('s').val() != '' && root.child('membros').child($sala.replace('dm_', '').replace(auth.uid, '').replace('_', '')).child('s').val() == root.child('membros').child(auth.uid).child('s').val() && root.child('membros').child($sala.replace('dm_', '').replace(auth.uid, '').replace('_', '')).child('p').val() < 3)))",
+          ".validate": "newData.val() == true"
+        },
+        "m": {
+          "$id": {
+            ".write": "auth != null && root.child('membros').child(auth.uid).exists() && ($sala == 'geral' || ($sala == 'cmd' && root.child('membros').child(auth.uid).child('p').val() >= 2) || ($sala.beginsWith('s_') && ($sala == 's_' + root.child('membros').child(auth.uid).child('s').val() || root.child('membros').child(auth.uid).child('p').val() == 3)) || ($sala.beginsWith('dm_') && $sala.contains(auth.uid) && root.child('membros').child($sala.replace('dm_', '').replace(auth.uid, '').replace('_', '')).exists())) && ((!data.exists() && newData.exists() && (!$sala.beginsWith('dm_') || newData.parent().parent().child('ab').val() == true)) || (!newData.exists() && data.exists() && root.child('membros').child(auth.uid).child('p').val() == 3 && !$sala.beginsWith('dm_')))",
+            ".validate": "newData.hasChildren(['u', 'n', 't', 'at']) && newData.child('u').val() == auth.uid && newData.child('n').val() == root.child('membros').child(auth.uid).child('n').val() && newData.child('t').isString() && newData.child('t').val().length > 0 && newData.child('t').val().length <= 1000 && newData.child('at').val() == now",
+            "u": {
+              ".validate": true
+            },
+            "n": {
+              ".validate": true
+            },
+            "t": {
+              ".validate": true
+            },
+            "at": {
+              ".validate": true
+            },
+            "c": {
+              ".validate": "newData.isBoolean() && $sala.beginsWith('s_')"
+            },
+            "$o": {
+              ".validate": false
+            }
+          }
+        },
+        "$o": {
+          ".validate": false
+        }
+      }
+    },
+    "dmidx": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        "$other": {
+          ".write": "auth != null && root.child('membros').child(auth.uid).exists() && (auth.uid == $uid || auth.uid == $other) && (newData.parent().parent().parent().child('salas').child('dm_' + $uid + '_' + $other).child('ab').val() == true || newData.parent().parent().parent().child('salas').child('dm_' + $other + '_' + $uid).child('ab').val() == true)",
+          ".validate": "newData.hasChildren(['n', 'at'])",
+          "n": {
+            ".validate": "newData.isString() && newData.val().length <= 80"
+          },
+          "at": {
+            ".validate": "newData.val() == now"
+          },
+          "$o": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "chamado": {
+      "$s": {
+        ".read": "auth != null && root.child('membros').child(auth.uid).exists() && (root.child('membros').child(auth.uid).child('s').val() == $s || root.child('membros').child(auth.uid).child('p').val() == 3)",
+        ".write": "auth != null && root.child('membros').child(auth.uid).exists() && (root.child('membros').child(auth.uid).child('s').val() == $s || root.child('membros').child(auth.uid).child('p').val() == 3) && (!data.exists() || now - data.child('at').val() > 120000 || root.child('membros').child(auth.uid).child('p').val() >= 2)",
+        ".validate": "newData.hasChildren(['u', 'n', 't', 'at']) && newData.child('u').val() == auth.uid && newData.child('n').val() == root.child('membros').child(auth.uid).child('n').val() && newData.child('t').isString() && newData.child('t').val().length <= 140 && newData.child('at').val() == now",
+        "u": {
+          ".validate": true
+        },
+        "n": {
+          ".validate": true
+        },
+        "t": {
+          ".validate": true
+        },
+        "at": {
+          ".validate": true
+        },
+        "$o": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
