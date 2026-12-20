@@ -157,6 +157,8 @@ service cloud.firestore {
       // troca da foto: o próprio militar ou o comando
       allow update: if (isComando() || (linked() && myEf().get('idMil', '') == num)) && fotoValida();
       allow delete: if isAlto();
+      // restauração de backup pelo administrador
+      allow create: if isAdmin() && fotoValida();
     }
     function fotoValida() {
       return request.resource.data.keys().hasOnly(['img', 'em'])
@@ -201,6 +203,7 @@ service cloud.firestore {
         && codDe(request.resource.data.ch).codigo == request.resource.data.codigo
         && request.time.toMillis() < codDe(request.resource.data.ch).ate;
       allow delete: if isComando();
+      allow create, update: if isAdmin();
     }
     // justificativa de falta: o militar envia, o comando aceita ou recusa
     match /justificativas/{id} {
@@ -215,6 +218,7 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'decididoPor', 'decididoEm'])
         && request.resource.data.status in ['aceita', 'recusada'];
       allow delete: if isComando() || (isMilitar() && resource.data.mid == myMilitar() && resource.data.status == 'pendente');
+      allow create: if isAdmin();
     }
 
     // ---------- Disciplina ----------
@@ -347,6 +351,18 @@ service cloud.firestore {
     match /config/{id} {
       allow read: if true;
       allow write: if isGeneralEB();
+    }
+    // registro do último backup (aviso para o Alto Comando)
+    match /sistema/{id} {
+      allow read: if isComando();
+      allow write: if isAlto();
+    }
+    // lixeira: cópia de tudo o que é excluído no site, para poder restaurar
+    match /lixeira/{id} {
+      allow read, delete: if isAlto();
+      allow create: if isMilitar()
+        && request.resource.data.keys().hasOnly(['col', 'orig', 'dados', 'rotulo', 'por', 'em']);
+      allow update: if isAlto();
     }
   }
 }

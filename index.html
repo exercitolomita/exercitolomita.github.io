@@ -329,6 +329,8 @@ body.cmdv .nc{display:none!important}
 .tw{overflow-x:auto}.fqt{width:100%;border-collapse:collapse;font-size:14px}.fqt th,.fqt td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}.fqt tr.al td{background:color-mix(in srgb,var(--red) 9%,transparent)}.fqt button{min-height:34px;padding:0 10px}
 .jsc{margin-bottom:10px}
 @media(max-width:700px){.kp4{grid-template-columns:1fr 1fr 1fr}.kp4 b{font-size:20px}.evpct{align-items:flex-start;text-align:left}}
+.bkw{margin:0 0 14px;padding:10px 14px;border-radius:12px;border:1px solid var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bkw button{min-height:36px}
+.lxl{display:flex;flex-direction:column;gap:6px}.lxr{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
 #homeMore>h2:first-child,#vals{display:none}#homeMore>h2{margin-top:0!important}
 </style>
 <div class="wrap ing v-only" id="ingresso">
@@ -784,7 +786,7 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--pan);col
   <div class="stat" id="dbS"><span class="dot am"></span><span>Conectando ao banco do comando…</span></div>
   <div class="card gate" id="gateC" hidden><div class="gin"><svg aria-hidden="true"><use href="#embs"/></svg><div><h3 class="gt"></h3><p class="gm mute"></p><div class="row"><button type="button" class="pri glog" hidden>Entrar ou criar conta</button><button type="button" class="gout" hidden>Sair</button></div></div></div></div>
   <div class="row" id="sigRow" style="margin-top:12px"><div style="flex:1;min-width:220px;max-width:360px"><label for="me">Sua assinatura (patente e QRA)</label><input id="me" placeholder="Ex.: [MAJ-GEN] Fulano"></div><p class="small mute" style="margin:22px 0 0;flex:1;min-width:220px">Fica registrada em cada lançamento que você fizer.</p></div>
-  <div class="cmdl" id="cmdArea"><div class="tabs ctabs" id="cT" role="tablist"></div><div class="cbody">
+  <div class="bkw" id="bkWarn" hidden role="status"></div><div class="cmdl" id="cmdArea"><div class="tabs ctabs" id="cT" role="tablist"></div><div class="cbody">
 
   <div data-tab="visao">
    <div class="kp" id="kp"></div>
@@ -835,6 +837,7 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--pan);col
    <div id="xL" class="pcs" style="margin-top:16px"></div>
   </div>
 
+  <div data-tab="backup" hidden><div id="bkB"></div></div>
   <div data-tab="geradores" hidden>
    <div class="two">
     <div class="card"><label for="gS">Gerador</label><select id="gS"></select><form id="gF" class="fg" style="margin-top:12px"></form></div>
@@ -1791,13 +1794,13 @@ $('#pfB').addEventListener('click',async ev=>{const b=ev.target.closest('[data-c
 const S={db:null,ro:false,ef:[],rec:[],oc:[],cham:{},chk:[],jus:[],ccod:{},ponto:{},tri:[],exo:[],den:[],cro:[],reu:{},reuQ:{},mur:[],hon:[],sob:[],tor:{},cfg:{},loaded:false};
 $('#me').value=LS.get('me','');$('#me').addEventListener('input',()=>LS.set('me',$('#me').value));
 const me=()=>{const v=$('#me').value.trim();if(v)return v;if(S.user){const e=S.profile&&S.profile.militarId?efById(S.profile.militarId):null;return e?nomeM(e):(S.user.displayName||S.user.email||'Comando')}return 'Comando'};
-const TABS=[['visao','Visão geral'],['presenca','Presença'],['disciplina','Disciplina'],['recrutamento','Recrutamento'],['exoneracoes','Exonerações'],['geradores','Geradores de texto']];
+const TABS=[['visao','Visão geral'],['presenca','Presença'],['disciplina','Disciplina'],['recrutamento','Recrutamento'],['exoneracoes','Exonerações'],['geradores','Geradores de texto'],['backup','Backup']];
 let cTab=LS.get('ctab','visao');if(!TABS.some(t=>t[0]===cTab))cTab='visao';
 let efTab=LS.get('eftab','aprov');if(!['aprov','lista','setores','contas'].includes(efTab))efTab='aprov';
 function showEfTab(){if(efTab==='contas'&&lvl()<3)efTab='aprov';$$('[data-etab]').forEach(d=>d.hidden=d.dataset.etab!==efTab);$$('#efT button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===efTab));LS.set('eftab',efTab)}
 $('#efT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;efTab=b.dataset.k;showEfTab()});
 $('#cT').innerHTML=TABS.map(t=>'<button type="button" role="tab" data-k="'+t[0]+'">'+t[1]+'</button>').join('');
-function showTab(){$$('[data-tab]').forEach(d=>d.hidden=d.dataset.tab!==cTab);$$('#cT button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===cTab));LS.set('ctab',cTab)}
+function showTab(){let lv=3;try{lv=lvl()}catch(e){}const nb=lv<3&&!!(window.__qg&&__qg.fb);if(cTab==='backup'&&nb)cTab='visao';$$('#cT [data-k=backup]').forEach(b=>b.hidden=nb);$$('[data-tab]').forEach(d=>d.hidden=d.dataset.tab!==cTab);if(cTab==='backup')setTimeout(rBk,0);$$('#cT button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===cTab));LS.set('ctab',cTab)}
 $('#cT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cTab=b.dataset.k;showTab()});showTab();
 
 const opt=(a,sel)=>a.map(x=>'<option'+(x===sel?' selected':'')+'>'+esc(x)+'</option>').join('');
@@ -1816,7 +1819,7 @@ const efById=id=>S.ef.find(x=>x.id===id);
 const repN=(id,days=30)=>S.oc.filter(o=>o.mid===id&&o.tipo==='Reprimida'&&diffDays(o.data,today())<=days).length;
 const advN=(id)=>S.oc.filter(o=>o.mid===id&&o.tipo==='Advertência').length;
 
-function rAll(){msgEnsure();chEnsure();chSync();rMsg();rPerfil();rKP();rEf();rPv();rEvMe();rOc();rKb();fillMil();rGen();rPonto();rSet();rUsers();rTri();rExo();rDnForm();rCed();rMil();rPub()}
+function rAll(){msgEnsure();chEnsure();chSync();rMsg();rPerfil();rKP();rEf();rPv();rEvMe();rBk();rOc();rKb();fillMil();rGen();rPonto();rSet();rUsers();rTri();rExo();rDnForm();rCed();rMil();rPub()}
 function rKP(){const at=S.ef.filter(e=>e.status==='Ativo'),fe=S.ef.filter(e=>e.status==='Férias'),rc=S.rec.filter(r=>!['Incorporado','Reprovado'].includes(r.etapa));const t=today();const pt=presHoje();
  const sv=S.ef.filter(e=>e.emServico>0).length;$('#kp').innerHTML=[[at.length,lw(at.length,'militar ativo','militares ativos')],[sv,'em serviço agora'],[pt,lw(pt,'presente hoje','presentes hoje')],[rc.length,lw(rc.length,'candidato em andamento','candidatos em andamento')]].map(k=>'<div class="card"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('');
  const mx=Math.max(1,...SET.map(s=>at.filter(e=>e.setor===s).length));$('#bySet').innerHTML=SET.map(s=>{const n=at.filter(e=>e.setor===s).length;return '<div class="sb"><b>'+s+'</b><div class="bar"><i style="width:'+(n/mx*100)+'%"></i></div><span>'+n+'</span></div>'}).join('');
@@ -1841,8 +1844,41 @@ $('#eAdd').addEventListener('click',()=>openEf(null));
 $('#eCan').addEventListener('click',()=>$('#dE').close());
 $('#eF').addEventListener('submit',async e=>{e.preventDefault();const q=$('#fQ').value.trim();if(!q){$('#eErr').textContent='Informe o QRA.';return}const old=edId?efById(edId):null;const base=old?Object.fromEntries(Object.entries(old).filter(([k])=>k!=='id')):{};const d={...base,qra:q,discord:$('#fD').value.trim().replace(/^@/,''),patente:$('#fP').value,setor:$('#fS').value,equipe:$('#fE').value,status:$('#fT').value,genero:$('#fG').value,funcao:$('#fF').value,idJogo:$('#fJ').value.trim(),discordId:$('#fDi').value.replace(/\D/g,''),recrutador:$('#fR').value.trim(),instrutor:$('#fI').value.trim(),ingresso:$('#fN').value,obs:$('#fO').value.trim(),ferFim:old&&old.ferFim||'',atualizadoPor:me(),atualizadoEm:today()};if(d.status!=='Ativo')d.emServico=0;const id=edId||uid();
  if(await W(()=>S.db.doc('efetivo/'+id).set(d))){$('#dE').close();toast(gw(d,'Militar salvo','Militar salva'));if(old&&old.patente!==d.patente){const up=PT.indexOf(d.patente)>PT.indexOf(old.patente);W(()=>S.db.collection('ocorrencias').doc().set({mid:id,qra:q,tipo:up?'Promoção':'Rebaixamento',motivo:'['+old.patente+'] → ['+d.patente+']',regra:'',prova:'',por:me(),data:today()}))}}});
-$('#eDel').addEventListener('click',async()=>{if(!delArm){delArm=true;$('#eDel').textContent='Clique de novo para excluir';return}if(await W(()=>S.db.doc('efetivo/'+edId).delete())){$('#dE').close();toast('Militar excluído')}});
+$('#eDel').addEventListener('click',async()=>{if(!delArm){delArm=true;$('#eDel').textContent='Clique de novo para excluir';return}if(await W(()=>delSafe('efetivo',edId))){$('#dE').close();toast('Militar excluído')}});
 
+/* ---------- BACKUP E LIXEIRA ---------- */
+/* tudo que é apagado vai antes para a lixeira; o Alto Comando baixa o backup completo e restaura quando precisar */
+const BKC=['efetivo','usuarios','triagem','recrutamento','ocorrencias','exoneracoes','denuncias','chamadas','checkins','justificativas','ponto','cronograma','reunioes','comunicados','honrarias','torneios','sobrevivencia','idmil','fotos','config','lixeira'];
+const BKN={efetivo:'Efetivo',usuarios:'Contas',triagem:'Candidaturas',recrutamento:'Recrutamento',ocorrencias:'Ocorrências',exoneracoes:'Exonerações',denuncias:'Denúncias',chamadas:'Chamadas',checkins:'Confirmações de presença',justificativas:'Justificativas',ponto:'Ponto',cronograma:'Agenda',reunioes:'Reuniões',comunicados:'Comunicados',honrarias:'Honrarias',torneios:'Torneios',sobrevivencia:'Sobrevivência',idmil:'Identidades',fotos:'Fotos 3x4',config:'Configurações',lixeira:'Lixeira'};
+S.bk=null;S.lix=[];
+async function delSafe(col,id,rot){const r=S.db.doc(col+'/'+id),s=await r.get();if(s.exists){await S.db.doc('lixeira/'+col+'__'+id+'__'+Date.now().toString(36)).set({col,orig:id,dados:s.data(),rotulo:String(rot||'').slice(0,120),por:me(),em:Date.now()})}await r.delete()}
+const bkDias=()=>S.bk&&S.bk.em?Math.floor((Date.now()-S.bk.em)/864e5):null;
+function rBkWarn(){const w=$('#bkWarn');if(!w)return;const d=bkDias(),show=lvl()>=3&&S.loaded&&(d===null||d>=7);w.hidden=!show;if(show)w.innerHTML='<b>'+(d===null?'Nenhum backup feito ainda.':'Último backup há '+pl(d,'dia','dias')+'.')+'</b> Baixe um backup e guarde no Google Drive. <button type="button" data-bkgo>Fazer backup agora</button>'}
+$('#bkWarn').addEventListener('click',e=>{if(e.target.closest('[data-bkgo]')){cTab='backup';showTab();rBk()}});
+function rBk(){rBkWarn();const b=$('#bkB');if(!b||cTab!=='backup')return;
+ if(lvl()<3&&S.fb){b.innerHTML='<p class="mute">O backup é exclusivo do Alto Comando.</p>';return}
+ if(!$('#bkLast'))b.innerHTML='<div class="card"><h3 style="margin:0 0 6px">Backup completo</h3><p class="small mute" style="margin:0 0 10px">Baixa num arquivo todos os dados do Exército: efetivo, contas, candidaturas, ocorrências, presença, ponto, agenda, comunicados, identidades e a lixeira. As mensagens privadas e o chat não entram, por privacidade. Guarde o arquivo no Google Drive.</p><p style="margin:0 0 12px" id="bkLast"></p><div class="row"><button type="button" class="pri" id="bkDl">Baixar backup</button></div><p class="small mute" id="bkSt" role="status" style="margin:8px 0 0"></p></div>'
+ +'<div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">Restaurar a partir de um backup</h3><p class="small mute" style="margin:0 0 10px">Escolha o arquivo baixado antes. O site mostra o que tem nele antes de gravar qualquer coisa.</p><input type="file" id="bkF" accept=".json,application/json"><div id="bkR" style="margin-top:10px"></div></div>'
+ +'<div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px" id="bkLxH">Lixeira</h3><p class="small mute" style="margin:0 0 10px">Tudo o que é excluído no site fica guardado aqui e pode voltar com um clique.</p><div id="bkLx"></div></div>';
+ const d=bkDias(),L=S.lix.slice().sort((a,c)=>c.em-a.em);
+ $('#bkLast').innerHTML='<b>Último backup:</b> '+(S.bk&&S.bk.em?new Date(S.bk.em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})+' por '+esc(S.bk.por||'—')+(S.bk.docs?' · '+S.bk.docs+' registros':''):'nenhum')+(d!==null&&d>=7?' <span class="badge r">atrasado</span>':'');
+ $('#bkLxH').textContent='Lixeira ('+L.length+')';
+ $('#bkLx').innerHTML=L.length?'<div class="lxl">'+L.slice(0,60).map(x=>'<div class="lxr"><div><b>'+esc(x.rotulo||x.dados&&(x.dados.qra||x.dados.titulo||x.dados.nome)||x.orig)+'</b><div class="small mute">'+esc(BKN[x.col]||x.col)+' · excluído '+fmtDH(x.em)+' por '+esc(x.por||'—')+'</div></div><button type="button" data-lx="'+esc(x.lid)+'">Restaurar</button></div>').join('')+'</div>':'<p class="mute">Nada na lixeira.</p>'}
+let bkData=null;
+$('#bkB').addEventListener('click',async e=>{const t=e.target;
+ if(t.id==='bkDl'){t.disabled=true;const st=$('#bkSt'),out={app:'qg-exercito-lomita',v:1,em:Date.now(),por:me(),cols:{}},falha=[];let n=0;
+  for(const c of BKC){st.textContent='Lendo '+(BKN[c]||c)+'…';try{const s=await S.db.collection(c).get();out.cols[c]={};s.docs.forEach(d=>{out.cols[c][d.id]=d.data();n++})}catch(x){falha.push(BKN[c]||c)}}
+  const blob=new Blob([JSON.stringify(out)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-exercito-lomita-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+  await W(()=>S.db.doc('sistema/backup').set({em:Date.now(),por:me(),docs:n}));st.textContent='Backup baixado: '+n+' registros.'+(falha.length?' Sem acesso a: '+falha.join(', ')+'.':'');t.disabled=false;return}
+ const lx=t.closest('[data-lx]');if(lx){const x=S.lix.find(y=>y.lid===lx.dataset.lx);if(!x)return;
+  if(await W(async()=>{await S.db.doc(x.col+'/'+x.orig).set(x.dados);await S.db.doc('lixeira/'+x.lid).delete()}))toast('Restaurado: '+(BKN[x.col]||x.col));return}
+ if(t.dataset.bkgo){const mode=t.dataset.bkgo,st=$('#bkRs');if(mode==='tudo'&&t.dataset.arm!=='1'){t.dataset.arm='1';t.textContent='Confirmar: substituir tudo';setTimeout(()=>{if(t.isConnected){t.dataset.arm='';t.textContent='Substituir tudo pelo backup'}},4000);return}t.disabled=true;let ok=0,pul=0,er=0;
+  for(const [c,docs] of Object.entries(bkData.cols)){if(!BKC.includes(c))continue;let ex=new Set();if(mode==='faltando'){try{(await S.db.collection(c).get()).docs.forEach(d=>ex.add(d.id))}catch(x){}}
+   for(const [id,dd] of Object.entries(docs)){if(ex.has(id)){pul++;continue}st.textContent='Gravando '+(BKN[c]||c)+'… '+(ok+er);try{await S.db.doc(c+'/'+id).set(dd);ok++}catch(x){er++}}}
+  st.textContent='Pronto: '+ok+' registros gravados'+(pul?', '+pul+' que já existiam foram mantidos':'')+(er?', '+er+' recusados pelo banco (por exemplo, contas de outras pessoas)':'')+'.';toast('Restauração concluída');t.disabled=false}});
+$('#bkB').addEventListener('change',e=>{if(e.target.id!=='bkF')return;const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(j.app!=='qg-exercito-lomita'||!j.cols)throw 0;bkData=j;
+  const rows=Object.entries(j.cols).filter(([c])=>BKC.includes(c)).map(([c,d])=>'<tr><td>'+esc(BKN[c]||c)+'</td><td>'+Object.keys(d).length+'</td></tr>').join('');
+  $('#bkR').innerHTML='<p style="margin:0 0 8px">Backup de <b>'+new Date(j.em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})+'</b>, feito por '+esc(j.por||'—')+'.</p><div class="tw"><table class="fqt"><thead><tr><th>Dados</th><th>Registros</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><button type="button" class="pri" data-bkgo="faltando">Repor só o que está faltando</button><button type="button" data-bkgo="tudo">Substituir tudo pelo backup</button></div><p class="small mute" style="margin:8px 0 0">"Repor só o que está faltando" traz de volta o que foi apagado e não mexe no resto. "Substituir tudo" volta cada registro ao estado do backup, desfazendo alterações feitas depois dele.</p><p class="small" id="bkRs" role="status"></p>'}catch(x){$('#bkR').innerHTML='<p style="color:var(--red)">Esse arquivo não é um backup do QG.</p>'}};r.readAsText(f)});
 /* ---------- PRESENÇA NOS EVENTOS (chamada) ---------- */
 /* cada atividade da agenda (e cada evento da base) vira uma chamada no dia: o comando abre, mostra um código de 4 dígitos, o militar confirma no Ponto e o comando confere e corrige */
 const dowOf=d=>{const [y,m,x]=d.split('-').map(Number);const w=new Date(y,m-1,x).getDay();return w===0?7:w};
@@ -1964,7 +2000,7 @@ let rId=null,rDelArm=false;
 function openRec(id){rId=id;rDelArm=false;const r=id?S.rec.find(x=>x.id===id):{qra:'',discord:'',level:'',idade:'',setor:'Sem preferência',recrutador:me(),obs:'',quiz:[]};$('#rTi').textContent=id?'Candidato':'Novo candidato';$('#rQ').value=r.qra;$('#rD').value=r.discord||'';$('#rL').value=r.level||'';$('#rI').value=r.idade||'';$('#rS').value=r.setor||'Sem preferência';$('#rR').value=r.recrutador||'';$('#rO').value=r.obs||'';$('#rG').value=r.genero||'M';$$('#rZ input').forEach(c=>c.checked=(r.quiz||[]).includes(+c.dataset.q));scoreTxt();$('#rDel').hidden=!id;$('#rDel').textContent='Excluir';$('#rErr').textContent='';$('#dR').showModal()}
 $('#rAdd').addEventListener('click',()=>openRec(null));$('#rCan').addEventListener('click',()=>$('#dR').close());
 $('#rF').addEventListener('submit',async e=>{e.preventDefault();const q=$('#rQ').value.trim();if(!q){$('#rErr').textContent='Informe o QRA.';return}const old=rId?S.rec.find(x=>x.id===rId):null;const quiz=$$('#rZ input:checked').map(c=>+c.dataset.q);const d={qra:q,discord:$('#rD').value.trim().replace(/^@/,''),level:+$('#rL').value||'',idade:+$('#rI').value||'',setor:$('#rS').value,recrutador:$('#rR').value.trim(),obs:$('#rO').value.trim(),quiz,score:quiz.length?quiz.length:(old&&old.score!=null?old.score:null),etapa:old?old.etapa:'Inscrito',data:old?old.data:today(),efId:old&&old.efId||'',genero:$('#rG').value};if(d.idade&&d.idade<16){$('#rErr').textContent='Idade mínima: 16 anos.';return}const id=rId||uid();if(await W(()=>S.db.doc('recrutamento/'+id).set(d))){$('#dR').close();toast(gw(d,'Candidato salvo','Candidata salva'))}});
-$('#rDel').addEventListener('click',async()=>{if(!rDelArm){rDelArm=true;$('#rDel').textContent='Clique de novo para excluir';return}if(await W(()=>S.db.doc('recrutamento/'+rId).delete())){$('#dR').close();toast('Candidato excluído')}});
+$('#rDel').addEventListener('click',async()=>{if(!rDelArm){rDelArm=true;$('#rDel').textContent='Clique de novo para excluir';return}if(await W(()=>delSafe('recrutamento',rId))){$('#dR').close();toast('Candidato excluído')}});
 $('#kb').addEventListener('click',async e=>{const o=e.target.closest('[data-rd]');if(o){openRec(o.dataset.rd);return}const b=e.target.closest('[data-mv]');if(!b)return;const r=S.rec.find(x=>x.id===b.dataset.mv);if(!r)return;const to=b.dataset.to;
  if(to==='Incorporado'){const eid=r.efId||uid();const ok=await W(async()=>{await S.db.doc('efetivo/'+eid).set({qra:r.qra,discord:r.discord||'',patente:'REC',setor:'S.I.E.P',equipe:'—',status:'Ativo',genero:r.genero||'M',funcao:'Efetivo',idJogo:'',recrutador:r.recrutador||'',instrutor:'',ingresso:today(),obs:gw(r,'Incorporado','Incorporada')+' pelo recrutamento. Setor de preferência: '+(r.setor||'—')+'.',ferFim:'',atualizadoPor:me(),atualizadoEm:today()});await S.db.doc('recrutamento/'+r.id).update({etapa:'Incorporado',efId:eid})});if(ok)toast(r.qra+' '+gw(r,'incorporado','incorporada')+' como Recruta')}
  else if(await W(()=>S.db.doc('recrutamento/'+r.id).update({etapa:to})))toast(r.qra+': '+to)});
@@ -2263,7 +2299,7 @@ function openCr(id){const x=id?S.cro.find(y=>y.id===id):null;crId=id||null;crDel
 $('#crA').addEventListener('click',()=>openCr(null));
 $('#crW').addEventListener('click',e=>{const b=e.target.closest('[data-ce]');if(b)openCr(b.dataset.ce)});
 $('#crC').addEventListener('click',()=>$('#dCr').close());
-$('#crDel').addEventListener('click',async()=>{if(!crId)return;if(!crDelArm){crDelArm=true;$('#crDel').textContent='Clique de novo para excluir';return}if(await W(()=>S.db.doc('cronograma/'+crId).delete())){$('#dCr').close();toast('Atividade excluída')}});
+$('#crDel').addEventListener('click',async()=>{if(!crId)return;if(!crDelArm){crDelArm=true;$('#crDel').textContent='Clique de novo para excluir';return}if(await W(()=>delSafe('cronograma',crId))){$('#dCr').close();toast('Atividade excluída')}});
 $('#crF').addEventListener('submit',async e=>{e.preventDefault();const k=$('#crE').value,t=$('#crT').value.trim(),h=$('#crH').value,fi=$('#crFi').value,ds=$$('#crD input').filter(c=>c.checked).map(c=>+c.value);const er=[];
  if(!canAg(k))er.push('Sem permissão para este cronograma.');if(t.length<3)er.push('Informe a atividade.');if(!/^\d\d:\d\d$/.test(h))er.push('Informe o horário de início.');if(fi&&toM(fi)<=toM(h))er.push('O término deve ser depois do início.');if(!ds.length)er.push('Escolha pelo menos um dia.');
  $('#crErr').textContent=er.join(' ');if(er.length)return;const em=myEf();
@@ -2308,7 +2344,7 @@ function rReu(){if(!isEfv())return;$('#reA').hidden=!(lvl()>=2||!S.fb);
   const det=r.tipo==='individual'?'Com '+(r.partNomes||[]).join(', '):r.tipo==='setor'?scN(r.setor):RT[r.tipo];
   const can=r.criadorUid===myUid||lvl()>=3||!S.fb;
   return '<div class="ri"><div class="rd"><span>'+dw+'</span><b>'+d+'/'+m+'</b><span>'+esc(r.hora)+'</span></div><div><h4>'+esc(r.titulo)+'</h4><div class="small"><span class="badge">'+RT[r.tipo]+'</span> '+esc(det)+'</div><div class="small mute" style="margin-top:4px">'+esc(r.local)+' · agendada por '+esc(r.por)+'</div>'+(r.pauta?'<div class="small" style="margin-top:4px">Pauta: '+esc(r.pauta)+'</div>':'')+'</div>'+(can?'<button type="button" class="dng" data-rx="'+esc(r.id)+'">'+(reArm===r.id?'Confirmar':'Cancelar')+'</button>':'<span></span>')+'</div>'}).join(''):'<p class="mute" style="margin:0">'+(reTab==='prox'?'Nenhuma reunião agendada.':'Nenhuma reunião anterior.')+'</p>'}
-$('#reL').addEventListener('click',async e=>{const b=e.target.closest('[data-rx]');if(!b)return;const id=b.dataset.rx;if(reArm!==id){reArm=id;rReu();setTimeout(()=>{if(reArm===id){reArm=null;rReu()}},4000);return}reArm=null;if(await W(()=>S.db.doc('reunioes/'+id).delete()))toast('Reunião cancelada')});
+$('#reL').addEventListener('click',async e=>{const b=e.target.closest('[data-rx]');if(!b)return;const id=b.dataset.rx;if(reArm!==id){reArm=id;rReu();setTimeout(()=>{if(reArm===id){reArm=null;rReu()}},4000);return}reArm=null;if(await W(()=>delSafe('reunioes',id)))toast('Reunião cancelada')});
 function reShow(){const k=$('#reK').value;$('#reSw').hidden=k!=='setor';$('#rePw').hidden=k!=='individual'}
 $('#reK').addEventListener('change',reShow);
 $('#reA').addEventListener('click',()=>{$('#reK').innerHTML=Object.entries(RT).filter(([k])=>k!=='alto'||lvl()>=3||!S.fb).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
@@ -2355,7 +2391,7 @@ $('#muF').addEventListener('change',rMur);
 let muId=null,muDelArm=false;
 function openMu(id){const x=id?S.mur.find(y=>y.id===id):null;muId=id||null;muDelArm=false;$('#muTi').textContent=x?'Editar comunicado':'Novo comunicado';$('#muT').value=x?x.titulo:'';$('#muK').value=x?x.tipo:'Aviso';$('#muX').checked=!!(x&&x.fixado);$('#muP').checked=!!(x&&x.publico);$('#muC').value=x?x.corpo:'';$('#muDel').hidden=!x;$('#muDel').textContent='Excluir';$('#muErr').textContent='';$('#dMu').showModal()}
 $('#muA').addEventListener('click',()=>openMu(null));$('#muL').addEventListener('click',e=>{const b=e.target.closest('[data-me]');if(b)openMu(b.dataset.me)});$('#muCa').addEventListener('click',()=>$('#dMu').close());
-$('#muDel').addEventListener('click',async()=>{if(!muId)return;if(!muDelArm){muDelArm=true;$('#muDel').textContent='Clique de novo para excluir';return}if(await W(()=>S.db.doc('comunicados/'+muId).delete())){$('#dMu').close();toast('Comunicado excluído')}});
+$('#muDel').addEventListener('click',async()=>{if(!muId)return;if(!muDelArm){muDelArm=true;$('#muDel').textContent='Clique de novo para excluir';return}if(await W(()=>delSafe('comunicados',muId))){$('#dMu').close();toast('Comunicado excluído')}});
 $('#muFm').addEventListener('submit',async e=>{e.preventDefault();const t=$('#muT').value.trim(),c=$('#muC').value.trim();if(t.length<3||c.length<10){$('#muErr').textContent='Preencha o título e o texto.';return}
  const old=muId?S.mur.find(y=>y.id===muId):null;const d={titulo:t.slice(0,100),tipo:$('#muK').value,fixado:$('#muX').checked,publico:$('#muP').checked,corpo:c.slice(0,4000),por:old?old.por:me(),data:old?old.data:today(),criadoEm:old?old.criadoEm:Date.now(),editadoPor:me()};
  if(await W(()=>S.db.doc('comunicados/'+(muId||'mur_'+uid())).set(d))){$('#dMu').close();toast(muId?'Comunicado atualizado':'Comunicado publicado')}});
@@ -2393,7 +2429,7 @@ $('#toB').addEventListener('click',async e=>{const id=e.target.id;
  if(id==='elS'){const o={};$$('#toB [data-el]').forEach(t=>{o[t.dataset.el]=t.value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6)});if(await W(()=>S.db.doc('torneios/elite').set({...o,por:me(),em:today()})))toast('Composição salva');return}
  if(id==='soCsv'){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const csv=['Posição,Jogador,Pontos,Vitórias,2º lugar,3º lugar,Partidas',...sobRank().sort((a,b)=>b.p-a.p).map((x,i)=>[i+1,x.n,x.p,x.v,x.s2,x.s3,x.j].map(q).join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='ranking-sobrevivencia.csv';document.body.appendChild(a);a.click();a.remove();return}
  if(id==='soA'){$('#soD').value=today();$('#soN').value=(Math.max(0,...S.sob.map(p=>+p.num||0))+1);['so1','so2','so3','soO'].forEach(k=>$('#'+k).value='');$('#soErr').textContent='';$('#dSo').showModal();return}
- const sx=e.target.closest('[data-sx]');if(sx){if(soArm!==sx.dataset.sx){soArm=sx.dataset.sx;rTor();return}soArm=null;if(await W(()=>S.db.doc('sobrevivencia/'+sx.dataset.sx).delete()))toast('Partida excluída')}});
+ const sx=e.target.closest('[data-sx]');if(sx){if(soArm!==sx.dataset.sx){soArm=sx.dataset.sx;rTor();return}soArm=null;if(await W(()=>delSafe('sobrevivencia',sx.dataset.sx)))toast('Partida excluída')}});
 $('#toB').addEventListener('input',e=>{if(e.target.id==='soQ'){LS.set('sobq',e.target.value);const p=e.target.selectionStart;rTorForce();const i=$('#soQ');i.focus();i.setSelectionRange(p,p)}});
 $('#toB').addEventListener('change',e=>{if(e.target.id==='soO2'){LS.set('sobo',e.target.value);rTorForce()}});
 function rTorForce(){const a=document.activeElement;if(a)a.blur();rTor()}
@@ -2525,6 +2561,7 @@ function startSubs(){if(S.subStarted)return;S.subStarted=true;S.subLevel=S.papel
  if(lvl()>=2){S.db.collection('checkins').where('data','>=',d62).onSnapshot(s=>{S.chk=s.docs.map(d=>({id:d.id,...d.data()}));rEvAll()},()=>{});S.db.collection('chamadaCod').where('data','>=',addDays(today(),-3)).onSnapshot(s=>{const o={};s.docs.forEach(d=>{o[d.id]=d.data()});S.ccod=o;rEvAll()},()=>{});S.db.collection('justificativas').where('data','>=',d62).onSnapshot(s=>{S.jus=s.docs.map(d=>({id:d.id,...d.data()}));rEvAll()},()=>{})}
  else if(S.subMid){S.db.collection('checkins').where('mid','==',S.subMid).onSnapshot(s=>{S.chk=s.docs.map(d=>({id:d.id,...d.data()}));rEvAll()},()=>{});S.db.collection('justificativas').where('mid','==',S.subMid).onSnapshot(s=>{S.jus=s.docs.map(d=>({id:d.id,...d.data()}));rEvAll()},()=>{})}
 
+ if(lvl()>=3||!S.fb){S.db.doc('sistema/backup').onSnapshot(s=>{S.bk=s.exists?s.data():null;rBk()},()=>{});S.db.collection('lixeira').onSnapshot(s=>{S.lix=s.docs.map(d=>({lid:d.id,...d.data()}));rBk()},()=>{})}
  if(lvl()>=2){sub('triagem',a=>S.tri=a.filter(x=>x.qra));sub('exoneracoes',a=>S.exo=a.filter(x=>x.qra));sub('recrutamento',a=>S.rec=a.filter(x=>x.qra));sub('ocorrencias',a=>S.oc=a);S.db.collection('usuarios').onSnapshot(s=>{S.users=s.docs.map(d=>({id:d.id,...d.data()}));rUsers()},()=>{})}}
 function gate(id,title,msg,login,logout){const g=$('#'+id);g.hidden=!title;if(!title)return;g.querySelector('.gt').textContent=title;g.querySelector('.gm').textContent=msg;g.querySelector('.glog').hidden=!login;g.querySelector('.gout').hidden=!logout}
 function renderGate(){if(!S.fb)return;const L=lvl(),u=S.user;
