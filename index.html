@@ -316,6 +316,19 @@ body.cmdv .nc{display:none!important}
 .chban{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:90;display:flex;gap:10px;align-items:center;width:max-content;max-width:min(640px,94vw);background:var(--ol);color:#f3ecd3;border:2px solid #d3ad56;border-radius:12px;padding:10px 10px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-weight:600}.chban button[data-x]{background:none;border:0;color:inherit;font-size:24px;min-height:40px;min-width:40px;padding:0}.chban button[data-go]{white-space:nowrap}
 @media(max-width:1180px){.chw{grid-template-columns:230px minmax(0,1fr)}.cho{display:none;position:absolute;right:0;top:0;bottom:0;width:min(290px,88%);box-shadow:-8px 0 24px rgba(0,0,0,.25);z-index:3}.chw.ol .cho{display:block}.chol{display:inline-flex}}
 @media(max-width:760px){.chw{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);height:calc(100dvh - 260px);min-height:440px}.chr{display:flex;gap:6px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}.chr .chg{display:none}.chr select{flex:0 0 auto;width:auto;margin:0}.chr button[data-r],.chnew{flex:0 0 auto;width:auto;max-width:210px;min-height:44px;border:1px solid var(--line)}.chrn small{display:none}.chmsg{max-width:88%}.chh{padding:8px 10px}.chh b{font-size:16px}.chh small{font-size:12.5px}.chban{flex-wrap:wrap;top:8px}}
+.evbox h3{font-size:19px}.evpct{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.evpct b{font:800 30px/1 var(--dsp)}.evpct span{font-size:12.5px;color:var(--mute)}.evpct small{font-size:12px;color:var(--mute)}
+.evl{display:flex;flex-direction:column;gap:8px;margin-top:12px}.evr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.evr.on{border-color:var(--ok);box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 25%,transparent)}
+.evst{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.evck{display:flex;gap:6px}.evck input{width:96px;text-align:center;font-weight:800;letter-spacing:.2em}.evjf{flex-basis:100%;display:flex;flex-direction:column;gap:6px}.evjf textarea{min-height:70px}
+.badge.r{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.evhn{display:block;margin:0 0 10px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--ok) 18%,transparent);color:inherit;text-decoration:none;border:1px solid var(--ok)}
+.pev{display:flex;flex-direction:column;gap:10px}.pec{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--pan)}.pec.on{border-color:var(--ok)}
+.pech{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.pect{display:flex;gap:12px;align-items:flex-start}.pect>b{font:800 18px/1.3 var(--dsp);min-width:54px}.pecs{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.pea{margin-top:10px;gap:6px;flex-wrap:wrap}.pcod{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--ok) 14%,transparent)}.pcod span{font-size:13px;color:var(--mute)}.pcod b{font:800 34px/1 var(--dsp);letter-spacing:.18em}.pcod small{color:var(--mute)}
+.pvl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}.pvg{display:flex;flex-direction:column;gap:2px}.pvg>b{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}.pvg label{display:flex;gap:10px;align-items:center;justify-content:flex-start;min-height:38px;cursor:pointer}.pvg input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;margin:0;flex:none;accent-color:var(--ol)}.pvg label span{flex:1;min-width:0}
+.kp4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.kp4 .card{padding:12px 14px}.kp4 b{display:block;font:800 26px/1.1 var(--dsp)}.kp4 span{font-size:13px;color:var(--mute)}
+.tw{overflow-x:auto}.fqt{width:100%;border-collapse:collapse;font-size:14px}.fqt th,.fqt td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}.fqt tr.al td{background:color-mix(in srgb,var(--red) 9%,transparent)}.fqt button{min-height:34px;padding:0 10px}
+.jsc{margin-bottom:10px}
+@media(max-width:700px){.kp4{grid-template-columns:1fr 1fr 1fr}.kp4 b{font-size:20px}.evpct{align-items:flex-start;text-align:left}}
 #homeMore>h2:first-child,#vals{display:none}#homeMore>h2{margin-top:0!important}
 </style>
 <div class="wrap ing v-only" id="ingresso">
@@ -719,6 +732,7 @@ body.cmdv .nc{display:none!important}
   <div class="stat" id="ptS"><span class="dot am"></span><span>Conectando ao banco do comando…</span></div>
   <div class="card gate" id="gateP" hidden><div class="gin"><svg aria-hidden="true"><use href="#embs"/></svg><div><h3 class="gt"></h3><p class="gm mute"></p><div class="row"><button type="button" class="pri glog" hidden>Entrar ou criar conta</button><button type="button" class="gout" hidden>Sair</button></div></div></div></div>
   <div id="ptArea">
+  <div class="card evbox" id="evBox" hidden style="margin-top:16px"></div>
   <div class="two" style="margin-top:16px">
    <div class="card term">
     <div><label for="tM">Militar</label><select id="tM"></select></div>
@@ -781,10 +795,18 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--pan);col
   </div>
 
   <div data-tab="presenca" hidden>
-   <div class="pfil"><div><label for="pD">Data</label><input id="pD" type="date"></div><div><label for="pS">Evento</label><select id="pS"></select></div><div><label for="pF">Setor</label><select id="pF"></select></div><div style="align-self:end"><button id="pCp" type="button" style="width:100%;justify-content:center">Copiar lista</button></div></div>
+   <div class="seg" id="pvT" role="tablist" aria-label="Presença" style="margin-bottom:14px"><button type="button" role="tab" data-k="ch">Chamadas</button><button type="button" role="tab" data-k="fr">Frequência</button><button type="button" role="tab" data-k="js">Justificativas<span class="nb" data-nbj hidden></span></button></div>
+   <div id="pvCh">
+    <div class="pfil"><div><label for="pD">Data</label><input id="pD" type="date"></div><div><label for="pF">Setor</label><select id="pF"></select></div></div>
+    <p class="small mute" id="pN" style="margin:10px 0"></p>
+    <div id="pEv" class="pev"></div>
+   </div>
+   <div id="pvFr" hidden>
+    <div class="pfil"><div><label for="fqP">Período</label><select id="fqP"><option value="7d">Últimos 7 dias</option><option value="mes">Mês atual</option><option value="ant">Mês anterior</option></select></div><div><label for="fqS">Setor</label><select id="fqS"></select></div><div><label for="fqL">Limite de faltas</label><input id="fqL" type="number" min="1" max="20" value="3"></div><div style="align-self:end"><button id="fqC" type="button" style="width:100%;justify-content:center">Copiar para o Discord</button></div></div>
+    <div id="fqSum" style="margin:14px 0"></div><div id="fqT"></div>
+   </div>
+   <div id="pvJs" hidden><div id="jsL"></div></div>
    <style>.pfil{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:700px){.pfil{grid-template-columns:1fr 1fr}}</style>
-   <p class="small mute" id="pN" style="margin:10px 0"></p>
-   <div class="pl" id="pL"></div>
   </div>
 
   <div data-tab="disciplina" hidden>
@@ -1766,7 +1788,7 @@ function rConsL(){const q=pfQ.trim().toLowerCase();const L=S.ef.filter(x=>x.stat
 $('#pfB').addEventListener('click',async ev=>{const b=ev.target.closest('[data-cv]');if(!b)return;const x=efById(b.dataset.cv);if(!x)return;const v=$('#pfCv');if(!x.idMil){v.innerHTML='<div class="card"><p class="mute" style="margin:0">'+esc(nomeM(x))+' ainda não tem identidade militar.</p></div>';return}v.innerHTML=idCard(efCard(x,FOTO[x.idMil]||''));const img=await getFoto(x.idMil);if(img&&v.isConnected)v.innerHTML=idCard(efCard(x,img))+'<div class="row" style="margin-top:10px"><button type="button" id="pfCd">Baixar imagem</button></div>';const d=$('#pfCd');if(d)d.addEventListener('click',()=>idDown(efCard(x,img)))});
 
 /* ---------- PAINEL DO COMANDO ---------- */
-const S={db:null,ro:false,ef:[],rec:[],oc:[],pres:{},ponto:{},tri:[],exo:[],den:[],cro:[],reu:{},reuQ:{},mur:[],hon:[],sob:[],tor:{},cfg:{},loaded:false};
+const S={db:null,ro:false,ef:[],rec:[],oc:[],cham:{},chk:[],jus:[],ccod:{},ponto:{},tri:[],exo:[],den:[],cro:[],reu:{},reuQ:{},mur:[],hon:[],sob:[],tor:{},cfg:{},loaded:false};
 $('#me').value=LS.get('me','');$('#me').addEventListener('input',()=>LS.set('me',$('#me').value));
 const me=()=>{const v=$('#me').value.trim();if(v)return v;if(S.user){const e=S.profile&&S.profile.militarId?efById(S.profile.militarId):null;return e?nomeM(e):(S.user.displayName||S.user.email||'Comando')}return 'Comando'};
 const TABS=[['visao','Visão geral'],['presenca','Presença'],['disciplina','Disciplina'],['recrutamento','Recrutamento'],['exoneracoes','Exonerações'],['geradores','Geradores de texto']];
@@ -1782,7 +1804,7 @@ const opt=(a,sel)=>a.map(x=>'<option'+(x===sel?' selected':'')+'>'+esc(x)+'</opt
 const PT=PAT.map(p=>p.t);
 $('#fP').innerHTML=opt(PT);$('#fF').innerHTML=opt(FUNC);$('#fS').innerHTML=setGrp();$('#fE').innerHTML=opt(EQ);$('#rS').innerHTML=opt([...SET.slice(0,6),'Sem preferência']);
 $('#eFs').innerHTML='<option value="">Todos os setores</option>'+setGrp();$('#eFp').innerHTML='<option value="">Todas as patentes</option>'+opt(PT);$('#eFf').innerHTML='<option value="">Todas as funções</option>'+opt(FUNC);$('#eFg').innerHTML='<option value="">Todos os grupos</option><option>ETROM</option><option>GATS</option>';
-$('#pF').innerHTML='<option value="">Todos os setores</option>'+opt(SET);$('#pS').innerHTML=PSLOT.map(s=>'<option value="'+s.k+'">'+s.n+'</option>').join('');$('#pD').value=today();
+$('#pF').innerHTML='<option value="">Todos os setores</option>'+opt(SET);$('#fqS').innerHTML='<option value="">Todos os setores</option>'+setGrp();$('#pD').value=today();
 $('#oR').innerHTML=opt(['—',...DOUT['Conduta militar'].map(i=>i[0]),...DOUT['Regras do Exército (Discord)'].map(i=>i[0]),'Falta em formação / QTX sem justificativa','Inatividade (3 dias)','AFK','Uso indevido de VTR','Interação com faccionado']);
 
 function setStatus(kind,msg){const c={on:'on',am:'am',off:'off'}[kind];$('#dbS').innerHTML='<span class="dot '+c+'"></span><span></span>';$('#dbS span:last-child').textContent=msg}
@@ -1790,12 +1812,12 @@ const canW=()=>{if(!S.db){toast('Banco do comando indisponível nesta visualiza�
 async function W(fn){if(!canW())return false;try{await fn();return true}catch(e){if(e&&e.code==='permission-denied'){toast('Sem permissão para esta ação');return false}if(e&&e.code==='invalid_argument'){S.ro=true;setStatus('am','Somente leitura: seu acesso não permite alterar os dados do comando.');toast('Sem permissão para salvar')}else if(e&&e.code==='quota_exceeded'){toast('Limite do banco atingido: apague registros antigos')}else{toast('Não foi possível salvar. Tente de novo.')}return false}}
 
 const efById=id=>S.ef.find(x=>x.id===id);
-const lastPres=id=>{let l='';for(const [d,doc] of Object.entries(S.pres)){const sl=doc.slots||{};for(const k in sl){if(sl[k]&&sl[k][id]===true&&d>l)l=d}}return l};
+
 const repN=(id,days=30)=>S.oc.filter(o=>o.mid===id&&o.tipo==='Reprimida'&&diffDays(o.data,today())<=days).length;
 const advN=(id)=>S.oc.filter(o=>o.mid===id&&o.tipo==='Advertência').length;
 
-function rAll(){msgEnsure();chEnsure();chSync();rMsg();rPerfil();rKP();rEf();rPres();rOc();rKb();fillMil();rGen();rPonto();rSet();rUsers();rTri();rExo();rDnForm();rCed();rMil();rPub()}
-function rKP(){const at=S.ef.filter(e=>e.status==='Ativo'),fe=S.ef.filter(e=>e.status==='Férias'),rc=S.rec.filter(r=>!['Incorporado','Reprovado'].includes(r.etapa));const t=today();const pres=S.pres[t];let pt=0;if(pres&&pres.slots){const set=new Set();for(const k in pres.slots)for(const id in pres.slots[k])if(pres.slots[k][id]===true)set.add(id);pt=set.size}
+function rAll(){msgEnsure();chEnsure();chSync();rMsg();rPerfil();rKP();rEf();rPv();rEvMe();rOc();rKb();fillMil();rGen();rPonto();rSet();rUsers();rTri();rExo();rDnForm();rCed();rMil();rPub()}
+function rKP(){const at=S.ef.filter(e=>e.status==='Ativo'),fe=S.ef.filter(e=>e.status==='Férias'),rc=S.rec.filter(r=>!['Incorporado','Reprovado'].includes(r.etapa));const t=today();const pt=presHoje();
  const sv=S.ef.filter(e=>e.emServico>0).length;$('#kp').innerHTML=[[at.length,lw(at.length,'militar ativo','militares ativos')],[sv,'em serviço agora'],[pt,lw(pt,'presente hoje','presentes hoje')],[rc.length,lw(rc.length,'candidato em andamento','candidatos em andamento')]].map(k=>'<div class="card"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('');
  const mx=Math.max(1,...SET.map(s=>at.filter(e=>e.setor===s).length));$('#bySet').innerHTML=SET.map(s=>{const n=at.filter(e=>e.setor===s).length;return '<div class="sb"><b>'+s+'</b><div class="bar"><i style="width:'+(n/mx*100)+'%"></i></div><span>'+n+'</span></div>'}).join('');
  const al=[];for(const e of at){const r=repN(e.id);if(r>=3)al.push(['r',e,r+' reprimidas em 30 dias: '+gw(e,'sujeito','sujeita')+' à exoneração.']);else if(r===2)al.push(['w',e,'2 reprimidas em 30 dias: a próxima leva à exoneração.']);const lp=lastPres(e.id);const ref=lp||e.ingresso;if(ref&&diffDays(ref,t)>=3)al.push(['w',e,(lp?'Sem presença há '+pl(diffDays(lp,t),'dia','dias'):'Nenhuma presença desde o ingresso')+'. Risco de abandono: 3 dias sem entrar resultam em reprimida e exoneração.']);if(e.emServico>0&&Date.now()-e.emServico>12*36e5)al.push(['w',e,'Ponto aberto há mais de 12 horas: verificar se '+gw(e,'ele','ela')+' esqueceu de encerrar o serviço.'])}
@@ -1821,17 +1843,109 @@ $('#eF').addEventListener('submit',async e=>{e.preventDefault();const q=$('#fQ')
  if(await W(()=>S.db.doc('efetivo/'+id).set(d))){$('#dE').close();toast(gw(d,'Militar salvo','Militar salva'));if(old&&old.patente!==d.patente){const up=PT.indexOf(d.patente)>PT.indexOf(old.patente);W(()=>S.db.collection('ocorrencias').doc().set({mid:id,qra:q,tipo:up?'Promoção':'Rebaixamento',motivo:'['+old.patente+'] → ['+d.patente+']',regra:'',prova:'',por:me(),data:today()}))}}});
 $('#eDel').addEventListener('click',async()=>{if(!delArm){delArm=true;$('#eDel').textContent='Clique de novo para excluir';return}if(await W(()=>S.db.doc('efetivo/'+edId).delete())){$('#dE').close();toast('Militar excluído')}});
 
-/* presença */
-function rPres(){const d=$('#pD').value||today(),k=$('#pS').value,fs=$('#pF').value;const doc=S.pres[d]||{};const sl=(doc.slots||{})[k]||{};const list=S.ef.filter(e=>e.status==='Ativo'&&(!fs||e.setor===fs)).sort((a,b)=>a.setor.localeCompare(b.setor)||PT.indexOf(b.patente)-PT.indexOf(a.patente));const n=list.filter(e=>sl[e.id]===true).length;
- $('#pN').textContent=S.loaded?(n+' de '+list.length+' '+lw(n,'presente','presentes')+' · '+PSLOT.find(s=>s.k===k).n+' · '+fmtD(d)):'Carregando…';
- const act=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.pid:null;
- $('#pL').innerHTML=list.map(e=>'<label><input type="checkbox" data-pid="'+esc(e.id)+'"'+(sl[e.id]===true?' checked':'')+'><span><b>['+esc(e.patente)+'] '+esc(e.qra)+'</b><span class="small mute"> · '+esc(e.setor)+'</span></span></label>').join('')||'<p class="mute">Nenhum militar ativo'+(fs?' neste setor':'')+'.</p>';
- if(act){const el=$('#pL [data-pid="'+CSS.escape(act)+'"]');if(el)el.focus()}}
-['#pD','#pS','#pF'].forEach(s=>$(s).addEventListener('input',rPres));
-const pq=[];let pBusy=false;
-async function pFlush(){if(pBusy)return;pBusy=true;while(pq.length){const j=pq.shift();const ok=await W(async()=>{const ref=S.db.doc('presenca/'+j.d);const cur=S.pres[j.d];if(cur){await ref.update({slots:{[j.k]:{[j.id]:j.v}}})}else{const g=await ref.get();if(g.exists)await ref.update({slots:{[j.k]:{[j.id]:j.v}}});else await ref.set({date:j.d,slots:{[j.k]:{[j.id]:j.v}}})}});if(!ok){rPres();pq.length=0}}pBusy=false}
-$('#pL').addEventListener('change',e=>{const c=e.target.closest('[data-pid]');if(!c)return;pq.push({d:$('#pD').value||today(),k:$('#pS').value,id:c.dataset.pid,v:c.checked});pFlush()});
-$('#pCp').addEventListener('click',()=>{const d=$('#pD').value||today(),k=$('#pS').value;const sl=((S.pres[d]||{}).slots||{})[k]||{};const pres=S.ef.filter(e=>sl[e.id]===true);const by={};pres.forEach(e=>(by[e.setor]=by[e.setor]||[]).push('['+e.patente+'] '+e.qra));let t='**LISTA DE PRESENÇA · '+PSLOT.find(s=>s.k===k).n.toUpperCase()+' · '+fmtD(d)+'**\n';for(const s of SET)if(by[s])t+='\n**'+s+'** ('+by[s].length+')\n'+by[s].map(x=>'• '+x).join('\n')+'\n';t+='\nTotal: '+pl(pres.length,'militar presente','militares presentes')+'\nResponsável: '+me();copy(t)});
+/* ---------- PRESENÇA NOS EVENTOS (chamada) ---------- */
+/* cada atividade da agenda (e cada evento da base) vira uma chamada no dia: o comando abre, mostra um código de 4 dígitos, o militar confirma no Ponto e o comando confere e corrige */
+const dowOf=d=>{const [y,m,x]=d.split('-').map(Number);const w=new Date(y,m-1,x).getDay();return w===0?7:w};
+const evScope=e=>{const c=chainOf(e.setor);if(UNITS.includes(e.equipe))c.push(e.equipe);return c};
+const evK=ev=>ev.escopo==='base'?'geral':ev.escopo;
+const evLbl=ev=>ev.escopo==='base'?'Base · todos':scN(ev.escopo)+(ev.unidade?' · '+scN(ev.unidade):'');
+function evExpected(ev){const k=evK(ev);return S.ef.filter(e=>e.status==='Ativo'&&(!e.ingresso||e.ingresso<=ev.data)&&evScope(e).includes(k)&&(!ev.unidade||e.setor===ev.unidade)).map(e=>e.id)}
+function evsOn(d){const w=dowOf(d);const L=S.cro.filter(x=>+x.dia===w).map(x=>({id:d+'_'+x.id,cro:x.id,data:d,hora:x.hora,fim:x.fim||'',titulo:x.titulo,tipo:x.tipo,escopo:x.escopo,unidade:x.unidade||''}));
+ EV.forEach(v=>L.push({id:d+'_'+v.k,cro:v.k,data:d,hora:v.h,fim:'',titulo:'Evento da base',tipo:'Evento',escopo:'base',unidade:''}));
+ Object.values(S.cham).filter(c=>c.data===d&&!L.some(x=>x.id===c.id)).forEach(c=>L.push({...c}));
+ return L.sort((a,b)=>toM(a.hora)-toM(b.hora))}
+const chkOf=(cid,mid)=>S.chk.find(k=>k.ch===cid&&k.mid===mid);
+const jusOf=(cid,mid)=>S.jus.find(j=>j.ch===cid&&j.mid===mid);
+function presOf(c,mid){const p=(c.pres||{})[mid];if(p===false)return '';if(p===true)return 'comando';return chkOf(c.id,mid)?'código':''}
+const chFech=c=>c.status==='encerrada'||(!!c.ate&&Date.now()>c.ate)||c.data<today();
+const evMs=(d,h)=>{const [y,m,x]=d.split('-').map(Number);const [a,b]=String(h||'0:0').split(':').map(Number);return new Date(y,m-1,x,a||0,b||0).getTime()};
+function freq(mid,from,to){let esp=0,pre=0,preEx=0,jus=0,fal=0;const fl=[];
+ Object.values(S.cham).forEach(c=>{if(c.data<from||c.data>to)return;const ex=(c.esperados||[]).includes(mid),p=presOf(c,mid);
+  if(p){pre++;if(ex){esp++;preEx++}return}if(!ex||!chFech(c))return;esp++;const j=jusOf(c.id,mid);if(j&&j.status==='aceita'){jus++;return}fal++;fl.push(c)});
+ const base=esp-jus;return {esp,pre,preEx,jus,fal,fl,pct:base>0?Math.round(preEx/base*100):null}}
+const perOf=k=>{const t=today(),m0=t.slice(0,8)+'01';if(k==='mes')return [m0,t,'no mês atual'];if(k==='ant'){const p=addDays(m0,-1);return [p.slice(0,8)+'01',p,'no mês anterior']}return [addDays(t,-6),t,'nos últimos 7 dias']};
+const lastPres=id=>{let l='';Object.values(S.cham).forEach(c=>{if(c.data>l&&presOf(c,id))l=c.data});return l};
+function presHoje(){const t=today(),s=new Set();Object.values(S.cham).forEach(c=>{if(c.data!==t)return;S.ef.forEach(e=>{if(presOf(c,e.id))s.add(e.id)})});return s.size}
+function evOpenMe(){const e=myEf();if(!e)return [];return Object.values(S.cham).filter(c=>c.data===today()&&!chFech(c)&&evScope(e).includes(evK(c))&&!presOf(c,e.id))}
+/* militar: confirmar presença e justificar falta (página Ponto) */
+let evJ='';
+function rEvMe(){const b=$('#evBox');if(!b)return;const e=myEf();if(!isEfv()||!e){b.hidden=true;return}b.hidden=false;if(busy('#evBox'))return;
+ const d=today(),L=Object.values(S.cham).filter(c=>c.data>=addDays(d,-14)&&((c.esperados||[]).includes(e.id)||presOf(c,e.id)||(!chFech(c)&&evScope(e).includes(evK(c))))).sort((a,b)=>(b.data+b.hora).localeCompare(a.data+a.hora));
+ const f=freq(e.id,d.slice(0,8)+'01',d);
+ const row=c=>{const p=presOf(c,e.id),ab=!chFech(c),j=jusOf(c.id,e.id);let st;
+  if(p)st='<span class="badge g">Presente</span>';
+  else if(ab)st='<form class="evck" data-ck="'+esc(c.id)+'"><input inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Código" aria-label="Código da chamada" required><button class="pri" type="submit">Confirmar presença</button></form>';
+  else if(j)st='<span class="badge'+(j.status==='aceita'?' g':j.status==='recusada'?' r':'')+'">Justificativa '+(j.status==='aceita'?'aceita':j.status==='recusada'?'recusada':'em análise')+'</span>';
+  else if((c.esperados||[]).includes(e.id))st='<span class="badge r">Falta</span>'+(c.data>=addDays(d,-7)?' <button type="button" class="evjb" data-jb="'+esc(c.id)+'">Justificar</button>':'');
+  else st='';
+  return '<div class="evr'+(ab&&!p?' on':'')+'"><div><b>'+esc(c.titulo)+'</b><div class="small mute">'+(c.data===d?'Hoje':fmtD(c.data))+' às '+esc(c.hora)+' · '+esc(evLbl(c))+(ab?' · chamada aberta até '+hhmm(c.ate):'')+'</div></div><div class="evst">'+st+'</div>'+(evJ===c.id?'<form class="evjf" data-jf="'+esc(c.id)+'"><label for="evJt">Por que você faltou?</label><textarea id="evJt" maxlength="600" required placeholder="Ex.: estava sem internet, avisei o comando no Discord"></textarea><div class="row"><button class="pri" type="submit">Enviar justificativa</button><button type="button" data-jx>Cancelar</button></div></form>':'')+'</div>'};
+ b.innerHTML='<div class="row" style="justify-content:space-between;align-items:flex-start;gap:12px"><div><h3 style="margin:0">Presença nos eventos</h3><p class="small mute" style="margin:4px 0 0">Quando o comando abrir a chamada, digite aqui o código que ele passar no evento.</p></div><div class="evpct"><b>'+(f.pct==null?'—':f.pct+'%')+'</b><span>frequência no mês</span><small>'+pl(f.preEx,'presença','presenças')+' · '+pl(f.fal,'falta','faltas')+(f.jus?' · '+pl(f.jus,'justificada','justificadas'):'')+'</small></div></div>'+(L.length?'<div class="evl">'+L.map(row).join('')+'</div>':'<p class="mute" style="margin:12px 0 0">Nenhuma chamada nos últimos 14 dias.</p>')}
+$('#evBox').addEventListener('submit',async ev=>{ev.preventDefault();const fm=ev.target,e=myEf();if(!e)return;
+ if(fm.dataset.ck){const cid=fm.dataset.ck,c=S.cham[cid],code=fm.querySelector('input').value.trim();if(!/^\d{4}$/.test(code)){toast('O código tem 4 números');return}
+  if(!S.fb){const cc=S.ccod[cid];if(!cc||cc.codigo!==code||Date.now()>cc.ate){toast('Código incorreto ou chamada encerrada');return}}
+  const btn=fm.querySelector('button');btn.disabled=true;
+  try{await S.db.doc('checkins/'+cid+'__'+e.id).set({ch:cid,mid:e.id,data:c.data,codigo:code,em:Date.now()});toast('Presença confirmada')}catch(x){toast('Código incorreto ou chamada encerrada')}btn.disabled=false;return}
+ if(fm.dataset.jf){const cid=fm.dataset.jf,c=S.cham[cid],t=$('#evJt').value.trim();if(t.length<5){toast('Explique o motivo');return}
+  const ok=await W(()=>S.db.doc('justificativas/'+cid+'__'+e.id).set({ch:cid,mid:e.id,nome:nomeM(e),setor:e.setor,data:c.data,titulo:c.titulo,hora:c.hora,motivo:t.slice(0,600),status:'pendente',em:Date.now()}));
+  if(ok){evJ='';toast('Justificativa enviada ao comando');rEvMe()}}});
+$('#evBox').addEventListener('click',e=>{const j=e.target.closest('[data-jb]');if(j){evJ=j.dataset.jb;rEvMe();const t=$('#evJt');t&&t.focus();return}if(e.target.closest('[data-jx]')){evJ='';rEvMe()}});
+/* comando: chamadas, frequência e justificativas (Administração → Presença) */
+let pvTab=LS.get('pvtab','ch'),pOpen='';
+const canCh=()=>lvl()>=2||!S.fb;
+function pvShow(){$$('#pvT [data-k]').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===pvTab));$('#pvCh').hidden=pvTab!=='ch';$('#pvFr').hidden=pvTab!=='fr';$('#pvJs').hidden=pvTab!=='js'}
+$('#pvT').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;pvTab=b.dataset.k;LS.set('pvtab',pvTab);pvShow();rPv()});
+function pfDef(){const e=myEf();if(!$('#pF').dataset.t){$('#pF').dataset.t='1';if(e&&lvl()<3&&SET.includes(e.setor))$('#pF').value=e.setor;if(e&&lvl()<3&&SET.includes(e.setor))$('#fqS').value=e.setor}}
+function rPv(){const n=S.jus.filter(j=>j.status==='pendente').length;$$('[data-nbj]').forEach(b=>{b.hidden=!n;b.textContent=n});if(!$('#pvCh'))return;pfDef();pvShow();
+ if(pvTab==='ch')rPvCh();else if(pvTab==='fr')rPvFr();else rPvJs()}
+function rPvCh(){if(busy('#pEv'))return;const d=$('#pD').value||today(),fs=$('#pF').value,t=today();
+ const L=evsOn(d).filter(ev=>!fs||chainOf(fs).includes(evK(ev))&&(!ev.unidade||ev.unidade===fs));
+ const nCh=L.filter(ev=>S.cham[ev.id]).length;$('#pN').textContent=S.loaded?(fmtD(d)+' · '+pl(L.length,'atividade','atividades')+' · '+pl(nCh,'chamada feita','chamadas feitas')):'Carregando…';
+ $('#pEv').innerHTML=L.length?L.map(ev=>{const c=S.cham[ev.id],cod=S.ccod[ev.id],ab=c&&!chFech(c);let st,acts='';
+  const esp=c?(c.esperados||[]):evExpected(ev),pres=c?S.ef.filter(e=>presOf(c,e.id)).length:0;
+  if(!c){st='<span class="badge">Sem chamada</span>';acts=d>t?'':'<button type="button" class="pri" data-po="'+esc(ev.id)+'">'+(d===t?'Abrir chamada':'Lançar presença')+'</button>'}
+  else if(ab){st='<span class="badge g">Chamada aberta</span>';acts='<button type="button" data-pnc="'+esc(ev.id)+'">Novo código</button><button type="button" data-pe="'+esc(ev.id)+'">Encerrar</button>'}
+  else st='<span class="badge">Encerrada</span>';
+  if(c)acts+='<button type="button" data-pl="'+esc(ev.id)+'">'+(pOpen===ev.id?'Fechar lista':'Ver lista')+'</button><button type="button" data-pcp="'+esc(ev.id)+'">Copiar para o Discord</button>';
+  const list=c&&pOpen===ev.id?pvList(c):'';
+  return '<div class="pec'+(ab?' on':'')+'"><div class="pech"><div class="pect"><b>'+esc(ev.hora)+(ev.fim?'–'+esc(ev.fim):'')+'</b><div><b>'+esc(ev.titulo)+'</b><div class="small mute">'+esc(evLbl(ev))+(c?' · aberta por '+esc(c.abertaPor||'—'):'')+'</div></div></div><div class="pecs">'+st+(c?'<span class="small"><b>'+pres+'</b> de '+esp.length+' presentes</span>':'<span class="small mute">'+pl(esp.length,'militar esperado','militares esperados')+'</span>')+'</div></div>'+(ab&&cod?'<div class="pcod"><span>Código da chamada</span><b>'+esc(cod.codigo)+'</b><small>Passe no evento (/r ou Discord). Vale até '+hhmm(cod.ate)+'.</small></div>':'')+(acts&&canCh()?'<div class="row pea">'+acts+'</div>':'')+list+'</div>'}).join(''):'<p class="mute">Nenhuma atividade neste dia'+(fs?' para '+esc(fs):'')+'. Lance as atividades na Agenda do Início.</p>'}
+function pvList(c){const ids=[...new Set([...(c.esperados||[]),...S.chk.filter(k=>k.ch===c.id).map(k=>k.mid),...Object.keys(c.pres||{})])];const ms=ids.map(efById).filter(Boolean);const by={};ms.forEach(e=>(by[e.setor]=by[e.setor]||[]).push(e));
+ return '<div class="pvl">'+SETA.filter(s=>by[s]).map(s=>'<div class="pvg"><b>'+esc(setN(s))+'</b>'+by[s].sort((a,b)=>PT.indexOf(b.patente)-PT.indexOf(a.patente)||a.qra.localeCompare(b.qra)).map(e=>{const p=presOf(c,e.id),j=jusOf(c.id,e.id),ex=(c.esperados||[]).includes(e.id);
+  return '<label><input type="checkbox" data-pm="'+esc(e.id)+'" data-pc="'+esc(c.id)+'"'+(p?' checked':'')+(canCh()?'':' disabled')+'><span>'+esc(nomeM(e))+(p?' <small class="mute">· '+p+'</small>':j?' <small class="mute">· justificativa '+(j.status==='pendente'?'em análise':j.status)+'</small>':'')+(ex?'':' <small class="mute">· extra</small>')+'</span></label>'}).join('')+'</div>').join('')+'</div>'}
+const newCod=()=>String(1000+Math.floor(Math.random()*9000));
+$('#pEv').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!canCh())return;const t=today(),now=Date.now();
+ if(b.dataset.po){const d=$('#pD').value||t,ev=evsOn(d).find(x=>x.id===b.dataset.po);if(!ev)return;const live=d===t;const end=evMs(d,ev.fim||ev.hora)+(ev.fim?0:60*6e4);const ate=live?Math.max(now+30*6e4,end+30*6e4):now;const em=myEf();
+  const base={data:d,hora:ev.hora,fim:ev.fim||'',titulo:ev.titulo,tipo:ev.tipo,escopo:ev.escopo,unidade:ev.unidade||'',cro:ev.cro,status:live?'aberta':'encerrada',abertaEm:now,ate,abertaPor:me(),porMid:em?em.id:'',esperados:evExpected(ev),pres:{}};
+  const ok=await W(async()=>{await S.db.doc('chamadas/'+ev.id).set(base);if(live)await S.db.doc('chamadaCod/'+ev.id).set({codigo:newCod(),ate,data:d})});if(ok){pOpen=ev.id;toast(live?'Chamada aberta: passe o código no evento':'Marque quem esteve presente');rPv()}return}
+ if(b.dataset.pnc){const id=b.dataset.pnc,c=S.cham[id];if(await W(()=>S.db.doc('chamadaCod/'+id).set({codigo:newCod(),ate:c.ate,data:c.data})))toast('Novo código gerado');return}
+ if(b.dataset.pe){const id=b.dataset.pe;if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmar encerramento';setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.textContent='Encerrar'}},3000);return}
+  const c=S.cham[id],esp=(c.esperados&&c.esperados.length)?c.esperados:evExpected(c);
+  if(await W(async()=>{await S.db.doc('chamadas/'+id).update({status:'encerrada',ate:now,fechadaPor:me(),esperados:esp});if(S.ccod[id])await S.db.doc('chamadaCod/'+id).update({ate:now})}))toast('Chamada encerrada. Quem não confirmou fica com falta, salvo justificativa.');return}
+ if(b.dataset.pl){pOpen=pOpen===b.dataset.pl?'':b.dataset.pl;rPvCh();return}
+ if(b.dataset.pcp){const c=S.cham[b.dataset.pcp];const P=[],A=[];(c.esperados||[]).concat(S.chk.filter(k=>k.ch===c.id).map(k=>k.mid)).filter((x,i,a)=>a.indexOf(x)===i).map(efById).filter(Boolean).forEach(e=>(presOf(c,e.id)?P:A).push(e));
+  const grp=arr=>{const by={};arr.forEach(e=>(by[e.setor]=by[e.setor]||[]).push(e));return SETA.filter(s=>by[s]).map(s=>'**'+setN(s)+'** ('+by[s].length+')\n'+by[s].map(e=>{const j=jusOf(c.id,e.id);return '• '+nomeM(e)+(j&&j.status==='aceita'?' (justificado)':'')}).join('\n')).join('\n\n')};
+  copy('**LISTA DE PRESENÇA · '+c.titulo.toUpperCase()+' · '+fmtD(c.data)+' '+c.hora+'**\n\n'+(P.length?grp(P):'Ninguém presente.')+'\n\n**Ausentes ('+A.length+')**\n'+(A.length?A.map(e=>'• '+nomeM(e)).join('\n'):'Nenhum')+'\n\nPresentes: '+P.length+' de '+(c.esperados||[]).length+'\nResponsável: '+me());return}});
+$('#pEv').addEventListener('change',async e=>{const c=e.target.closest('[data-pm]');if(!c||!canCh())return;const id=c.dataset.pc,mid=c.dataset.pm,v=c.checked;
+ if(!await W(()=>S.db.doc('chamadas/'+id).update({pres:{[mid]:v}})))c.checked=!v});
+['#pD','#pF'].forEach(s=>$(s).addEventListener('input',()=>{pOpen='';rPvCh()}));
+function rPvFr(){const [a,b,txt]=perOf($('#fqP').value),fs=$('#fqS').value,lim=Math.max(1,+$('#fqL').value||3);
+ const ms=S.ef.filter(e=>e.status!=='Exonerado'&&(!fs||e.setor===fs)).map(e=>({e,f:freq(e.id,a,b)})).filter(x=>x.f.esp||x.f.pre);
+ const nCh=Object.values(S.cham).filter(c=>c.data>=a&&c.data<=b).length;
+ ms.sort((x,y)=>y.f.fal-x.f.fal||(x.f.pct??101)-(y.f.pct??101)||x.e.qra.localeCompare(y.e.qra));
+ const tot=ms.reduce((s,x)=>{s.p+=x.f.preEx;s.b+=x.f.esp-x.f.jus;return s},{p:0,b:0});const acima=ms.filter(x=>x.f.fal>=lim);
+ $('#fqSum').innerHTML='<div class="kp4"><div class="card"><b>'+(tot.b?Math.round(tot.p/tot.b*100)+'%':'—')+'</b><span>frequência média '+txt+'</span></div><div class="card"><b>'+nCh+'</b><span>'+lw(nCh,'chamada','chamadas')+' no período</span></div><div class="card"><b>'+acima.length+'</b><span>com '+lim+' faltas ou mais</span></div></div>';
+ $('#fqT').innerHTML=ms.length?'<div class="tw"><table class="fqt"><thead><tr><th>Militar</th><th>Setor</th><th>Esperado</th><th>Presente</th><th>Justif.</th><th>Faltas</th><th>%</th><th></th></tr></thead><tbody>'+ms.map(({e,f})=>'<tr'+(f.fal>=lim?' class="al"':'')+'><td><b>'+esc(nomeM(e))+'</b></td><td>'+esc(setN(e.setor))+'</td><td>'+f.esp+'</td><td>'+f.preEx+(f.pre>f.preEx?' <small class="mute">+'+(f.pre-f.preEx)+'</small>':'')+'</td><td>'+f.jus+'</td><td><b>'+f.fal+'</b></td><td>'+(f.pct==null?'—':f.pct+'%')+'</td><td>'+(f.fal>=lim&&canCh()?'<button type="button" data-adv="'+esc(e.id)+'">Advertência</button>':'')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="mute">Nenhuma chamada '+txt+(fs?' para '+esc(fs):'')+'.</p>'}
+['#fqP','#fqS','#fqL'].forEach(s=>$(s).addEventListener('input',rPvFr));
+$('#fqT').addEventListener('click',e=>{const b=e.target.closest('[data-adv]');if(!b)return;const [a,z]=perOf($('#fqP').value),f=freq(b.dataset.adv,a,z);
+ cTab='disciplina';showTab();$('#oM').value=b.dataset.adv;$('#oT').value='Advertência';const r=[...$('#oR').options].find(o=>/Falta em formação/.test(o.value));if(r)$('#oR').value=r.value;
+ $('#oX').value=f.fal+' faltas sem justificativa em eventos entre '+fmtD(a)+' e '+fmtD(z)+': '+f.fl.sort((x,y)=>(x.data+x.hora).localeCompare(y.data+y.hora)).map(c=>c.titulo+' ('+fmtD(c.data).slice(0,5)+' '+c.hora+')').join('; ')+'.';$('#oX').focus();toast('Confira e registre a advertência')});
+$('#fqC').addEventListener('click',()=>{const [a,b,txt]=perOf($('#fqP').value),fs=$('#fqS').value,lim=Math.max(1,+$('#fqL').value||3);const ms=S.ef.filter(e=>e.status!=='Exonerado'&&(!fs||e.setor===fs)).map(e=>({e,f:freq(e.id,a,b)})).filter(x=>x.f.esp);
+ ms.sort((x,y)=>(y.f.pct??-1)-(x.f.pct??-1));copy('**FREQUÊNCIA NOS EVENTOS'+(fs?' · '+fs:'')+' · '+fmtD(a)+' a '+fmtD(b)+'**\n\n'+ms.map(({e,f})=>(f.fal>=lim?'⚠️ ':'• ')+nomeM(e)+': '+(f.pct==null?'—':f.pct+'%')+' ('+f.preEx+'/'+(f.esp-f.jus)+(f.fal?', '+f.fal+' '+lw(f.fal,'falta','faltas'):'')+')').join('\n')+'\n\nResponsável: '+me())});
+function rPvJs(){const P=S.jus.filter(j=>j.status==='pendente').sort((a,b)=>a.em-b.em),H=S.jus.filter(j=>j.status!=='pendente').sort((a,b)=>(b.decididoEm||0)-(a.decididoEm||0)).slice(0,20);
+ const card=j=>'<div class="card jsc"><div class="row" style="justify-content:space-between"><b>'+esc(j.nome)+'</b><span class="small mute">'+esc(setN(j.setor||''))+'</span></div><div class="small mute">Faltou em: '+esc(j.titulo)+' · '+fmtD(j.data)+' às '+esc(j.hora||'')+'</div><p style="margin:8px 0">'+esc(j.motivo)+'</p>'+(j.status==='pendente'?(canCh()?'<div class="row"><button type="button" class="pri" data-ja="'+esc(j.id)+'">Aceitar</button><button type="button" data-jr="'+esc(j.id)+'">Recusar</button></div>':''):'<span class="badge'+(j.status==='aceita'?' g':' r')+'">'+(j.status==='aceita'?'Aceita':'Recusada')+'</span> <span class="small mute">por '+esc(j.decididoPor||'—')+'</span>')+'</div>';
+ $('#jsL').innerHTML='<h3 style="margin:0 0 10px">Aguardando decisão ('+P.length+')</h3>'+(P.length?P.map(card).join(''):'<p class="mute">Nenhuma justificativa pendente.</p>')+(H.length?'<h3 style="margin:22px 0 10px">Decididas recentemente</h3>'+H.map(card).join(''):'')}
+$('#jsL').addEventListener('click',async e=>{const b=e.target.closest('[data-ja],[data-jr]');if(!b||!canCh())return;const id=b.dataset.ja||b.dataset.jr;
+ if(await W(()=>S.db.doc('justificativas/'+id).update({status:b.dataset.ja?'aceita':'recusada',decididoPor:me(),decididoEm:Date.now()})))toast(b.dataset.ja?'Justificativa aceita: a falta não conta':'Justificativa recusada')});
+function rEvAll(){rEvMe();rPv();rKP();rEf();if(document.querySelector('[data-view=inicio]:not([hidden])')&&isEfv())rMil()}
 
 /* disciplina */
 function fillMil(){const cur=$('#oM').value;const l=S.ef.filter(e=>e.status!=='Exonerado').sort((a,b)=>a.qra.localeCompare(b.qra));$('#oM').innerHTML=l.length?l.map(e=>'<option value="'+esc(e.id)+'">'+esc('['+e.patente+'] '+e.qra+' · '+e.setor)+'</option>').join(''):'<option value="">Nenhum militar cadastrado</option>';if(cur&&l.some(e=>e.id===cur))$('#oM').value=cur}
@@ -1952,7 +2066,10 @@ async function seedDemo(db){const t=today(),now=Date.now(),H=36e5;const M=[['Raf
  for(let i=0;i<M.length;i++){const m=M[i];await db.doc('efetivo/demo'+i).set({qra:m[0],discord:m[1],patente:m[2],setor:m[3],genero:m[4],funcao:m[5],equipe:i===2?'ETROM':i===7?'GATS':'—',status:i===9?'Férias':'Ativo',idJogo:String(10230+i*37),recrutador:'Rafael Torres',instrutor:i>9?'Júlia Fernandes':'',ingresso:addDays(t,-(40-i*3)),obs:'',ferFim:i===9?addDays(t,2):'',emServico:i===1||i===6?now-(1.5+i/4)*H:0,atualizadoPor:'Demonstração',atualizadoEm:t})}
  const by={};for(let d=1;d<=9;d++){for(let i=0;i<9;i++){if((i+d)%3===0)continue;const ini=new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()-d,10+(i%5)*2,(i*7)%60).getTime();const dur=(1+((i*d)%4)*.75)*H;const k='demo'+i+'_'+mesOf(ini);(by[k]=by[k]||{mid:'demo'+i,mes:mesOf(ini),sess:[]}).sess.push({i:ini,o:ini+dur,por:'Demonstração'})}}
  for(const [k,v] of Object.entries(by))await db.doc('ponto/'+k).set(v);
- for(let d=0;d<4;d++){const dt=addDays(t,-d);await db.doc('presenca/'+dt).set({date:dt,slots:{e1900:{demo0:true,demo1:true,demo3:true,demo5:d!==1,demo7:true},e2115:{demo0:true,demo2:true,demo4:d!==2,demo8:true}}})}
+ const atv=M.map((m,i)=>'demo'+i).filter((x,i)=>i!==9);
+ for(let d=1;d<=4;d++){const dt=addDays(t,-d);for(const [k,h,pr] of [['e1900','19:00',{demo0:true,demo1:true,demo3:true,demo5:d!==1,demo7:true}],['e2115','21:15',{demo0:true,demo2:true,demo4:d!==2,demo8:true}]])await db.doc('chamadas/'+dt+'_'+k).set({data:dt,hora:h,fim:'',titulo:'Evento da base',tipo:'Evento',escopo:'base',unidade:'',cro:k,status:'encerrada',abertaEm:now-d*864e5,ate:now-d*864e5+36e5,abertaPor:'[MAJ-GEN] Rafael Torres',porMid:'demo0',esperados:atv,pres:pr})}
+ await db.doc('justificativas/'+addDays(t,-2)+'_e2115__demo4').set({ch:addDays(t,-2)+'_e2115',mid:'demo4',nome:'[SD] Caio Nunes',setor:'SUL',data:addDays(t,-2),titulo:'Evento da base',hora:'21:15',motivo:'Caiu a internet na hora do evento; avisei a Bianca no Discord.',status:'pendente',em:now-864e5});
+
  await db.doc('ocorrencias/demo1').set({mid:'demo4',qra:'[SD] Caio Nunes',tipo:'Reprimida',motivo:'AFK por mais de 5 minutos durante o evento das 19h.',regra:'AFK',prova:'',por:'[MAJ-GEN] Rafael Torres',data:addDays(t,-3)});
  await db.doc('ocorrencias/demo2').set({mid:'demo3',qra:'[SGT] Larissa Prado',tipo:'Elogio',motivo:'Conduziu a ronda com ótima comunicação no /flobby.',regra:'—',prova:'',por:'[CEL] Bianca Rocha',data:addDays(t,-1)});
  await db.doc('ocorrencias/demo3').set({mid:'demo4',qra:'[SD] Caio Nunes',tipo:'Advertência',motivo:'Não atendeu a formação em 5 minutos.',regra:'Falta em formação / QTX sem justificativa',prova:'',por:'[CEL] Bianca Rocha',data:addDays(t,-6)});
@@ -2080,7 +2197,8 @@ const visU=(x,k)=>!x.unidade||k==='geral'||k===x.unidade||(REGK[k]&&REGK[k].s.in
 const RT={individual:'Individual',setor:'Com o setor',comandos:'Com os comandos',alto:'Com o Alto Comando'};
 const scN=e=>e==='geral'?'Geral do EB':REGK[e]?REGK[e].n:UNITS.includes(e)?e:REGK.reg3.s.includes(e)?(e==='GOIE'?'G.O.I.E':e):'Setor '+e;
 const regK=s=>Object.keys(REGK).find(k=>REGK[k].s.includes(s));
-const chainOf=k=>k==='geral'?['geral']:REGK[k]?['geral',k]:UNITS.includes(k)?['geral',k]:['geral',regK(k),k].filter(Boolean);
+const AREGK={'1º Regimento':'reg1','2º Regimento':'reg2','Forças Especiais':'reg3'};
+const chainOf=k=>k==='geral'||k==='Comando-Geral'?['geral']:AREGK[k]?['geral',AREGK[k]]:REGK[k]?['geral',k]:UNITS.includes(k)?['geral',k]:['geral',regK(k),k].filter(Boolean);
 const myEq=()=>{const e=myEf();return e&&UNITS.includes(e.equipe)?e.equipe:''};
 const myChain=()=>{const e=myEf();if(!e)return ['geral'];const c=chainOf(e.setor);if(myEq())c.push(myEq());return [...new Set(c)]};
 const isEfv=()=>S.fb?(!!S.user&&lvl()>=1):!!S.db;
@@ -2091,7 +2209,7 @@ function canAg(k){if(!isEfv())return false;if(!S.fb&&!(S.profile&&S.profile.mili
  if(k==='geral')return gen;
  if(UNITS.includes(k)&&gen)return true;
  if(!m)return false;const eq=myEq();
- if(REGK[k])return m.patente==='TEN-GEN'&&REGK[k].s.includes(m.setor);
+ if(REGK[k])return m.patente==='TEN-GEN'&&(REGK[k].s.includes(m.setor)||m.setor===REGK[k].n);
  if(SET.includes(k))return m.patente==='MAJ-GEN'&&m.setor===k;
  if(UNITS.includes(k))return m.patente==='MAJ-GEN'&&eq===k;return false}
 const brF=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -2120,6 +2238,7 @@ function rMil(){const on=isEfv();const was=document.body.classList.contains('efv
  const oc=occ();const now=oc.filter(o=>o.on),nx=oc.find(o=>o.st>0);const n=brNow();
  const today=oc.filter(o=>!o.on&&o.st>0&&Math.floor((n.min+o.st)/1440)===0);
  $('#mpNx').innerHTML='<span class="lbl2">'+(e?'Próxima atividade · '+esc(e.setor):'Próxima atividade')+'</span>'+(now.length?'<p style="margin:8px 0 0"><span class="badge g">Agora</span> '+now.map(o=>'<b>'+esc(o.t)+'</b>'+(o.local?' · '+esc(o.local):'')).join(' · ')+'</p>':'')+(nx?'<div class="big">'+esc(nx.t)+'</div><div class="mute">'+esc(whenTxt(nx))+(nx.local?' · '+esc(nx.local):'')+(nx.k!=='base'?' · '+esc(scN(nx.k)):'')+'</div><div class="cd" data-st="'+nx.st+'">em '+dur(nx.st)+'</div>':'<p class="mute">Nenhuma atividade programada.</p>')+(today.length>1?'<div class="tdl">'+today.slice(1,6).map(o=>'<div><b>'+esc(o.h)+'</b><span>'+esc(o.t)+(o.local?' · '+esc(o.local):'')+'</span></div>').join('')+'</div>':'');
+ const eo=evOpenMe();if(eo.length)$('#mpNx').insertAdjacentHTML('afterbegin','<a class="evhn" href="#ponto"><b>Chamada aberta</b> · '+esc(eo[0].titulo)+' ('+esc(eo[0].hora)+'): confirme sua presença no Ponto</a>');
  const rr=myReu().filter(r=>r.fut).sort((a,b)=>reuKey(a).localeCompare(reuKey(b)));const r0=rr[0];
  $('#mpRe').innerHTML='<span class="lbl2">Próxima reunião</span>'+(r0?'<div style="font:800 24px/1.15 var(--dsp);margin:8px 0 4px">'+esc(r0.titulo)+'</div><div class="mute">'+esc(fmtD(r0.data)+' às '+r0.hora+' · '+r0.local)+'</div><div style="margin-top:6px"><span class="badge">'+RT[r0.tipo]+'</span></div>'+(rr.length>1?'<p class="small mute" style="margin:10px 0 0">Mais '+pl(rr.length-1,'reunião agendada','reuniões agendadas')+'.</p>':''):'<p class="mute" style="margin:8px 0 0">Nenhuma reunião agendada para você.</p>');
  rCro();rReu()}
@@ -2401,7 +2520,11 @@ const lvl=()=>({visitante:0,pendente:0,militar:1,comando:2,alto:3}[S.papel]||0);
 function startSubs(){if(S.subStarted)return;S.subStarted=true;S.subLevel=S.papel;if(lvl()>=1){sub('cronograma',a=>S.cro=a.filter(x=>x.titulo));subReu()}S.subCed=!!(S.profile&&S.profile.ced);S.subMid=(S.profile&&S.profile.militarId)||'';if(isCEDu()){sub('denuncias',a=>S.den=a.filter(x=>x.relato));if(lvl()<2){sub('exoneracoes',a=>S.exo=a.filter(x=>x.qra));sub('ocorrencias',a=>S.oc=a)}}const nm=mesOf(Date.now()),pm=mesOf(new Date(new Date().getFullYear(),new Date().getMonth()-1,15).getTime());
  S.db.collection('ponto').where('mes','in',[pm,nm]).onSnapshot(s=>{const o={};s.docs.forEach(d=>{o[d.id]={id:d.id,...d.data()}});S.ponto=o;rPonto();rSet();rKP()},()=>{});
  sub('efetivo',a=>S.ef=a.filter(x=>x.qra));
- S.db.collection('presenca').where('date','>=',addDays(today(),-45)).onSnapshot(s=>{const o={};s.docs.forEach(d=>{o[d.id]=d.data()});S.pres=o;rKP();rEf();rPres()},()=>{});
+ const d62=addDays(today(),-62);
+ S.db.collection('chamadas').where('data','>=',d62).onSnapshot(s=>{const o={};s.docs.forEach(d=>{o[d.id]={id:d.id,...d.data()}});S.cham=o;rEvAll()},()=>{});
+ if(lvl()>=2){S.db.collection('checkins').where('data','>=',d62).onSnapshot(s=>{S.chk=s.docs.map(d=>({id:d.id,...d.data()}));rEvAll()},()=>{});S.db.collection('chamadaCod').where('data','>=',addDays(today(),-3)).onSnapshot(s=>{const o={};s.docs.forEach(d=>{o[d.id]=d.data()});S.ccod=o;rEvAll()},()=>{});S.db.collection('justificativas').where('data','>=',d62).onSnapshot(s=>{S.jus=s.docs.map(d=>({id:d.id,...d.data()}));rEvAll()},()=>{})}
+ else if(S.subMid){S.db.collection('checkins').where('mid','==',S.subMid).onSnapshot(s=>{S.chk=s.docs.map(d=>({id:d.id,...d.data()}));rEvAll()},()=>{});S.db.collection('justificativas').where('mid','==',S.subMid).onSnapshot(s=>{S.jus=s.docs.map(d=>({id:d.id,...d.data()}));rEvAll()},()=>{})}
+
  if(lvl()>=2){sub('triagem',a=>S.tri=a.filter(x=>x.qra));sub('exoneracoes',a=>S.exo=a.filter(x=>x.qra));sub('recrutamento',a=>S.rec=a.filter(x=>x.qra));sub('ocorrencias',a=>S.oc=a);S.db.collection('usuarios').onSnapshot(s=>{S.users=s.docs.map(d=>({id:d.id,...d.data()}));rUsers()},()=>{})}}
 function gate(id,title,msg,login,logout){const g=$('#'+id);g.hidden=!title;if(!title)return;g.querySelector('.gt').textContent=title;g.querySelector('.gm').textContent=msg;g.querySelector('.glog').hidden=!login;g.querySelector('.gout').hidden=!logout}
 function renderGate(){if(!S.fb)return;const L=lvl(),u=S.user;
@@ -2514,7 +2637,7 @@ function showView(){const v=VIEWS.includes(location.hash.slice(1))?location.hash
  if(cl){$('#rsT').textContent='Área dos comandos';$('#rsM').textContent='O efetivo e as candidaturas ficam com os comandos dos setores e o Alto Comando.';$('#rsL').hidden=true}else if(lock){const pend=!!(S.fb&&S.user);$('#rsT').textContent=pend?'Cadastro aguardando aprovação':'Área dos militares';$('#rsM').textContent=pend?'Sua conta já existe, mas ainda não foi aprovada pelo comando. Quando for liberada, '+PRIV[v]+' aparece aqui.':'Esta parte do QG é exclusiva para militares com cadastro aprovado. Entre na sua conta para ver '+PRIV[v]+'.';$('#rsL').hidden=pend}
  return v}
 const NAVMAP={doutrina:'manual',hierarquia:'manual',organizacao:'manual',operacoes:'manual',codigos:'manual',macros:'manual',perfil:'manual'};
-function route(){if(location.hash==='#chat'){cmMode='chat';LS.set('cmm','chat');history.replaceState(null,'','#comunicacao')}if(location.hash==='#candidaturas'){efTab='aprov';LS.set('eftab','aprov');history.replaceState(null,'','#efetivo')}const v=showView();if(v==='efetivo'){cdDefault();showEfTab();rAll()}if(v==='comunicacao'){msgEnsure();chEnsure();rMsg(true)}if(v==='perfil'){pfVer='';rPerfil(true)}const nv=v==='mural'&&isEfv()?'comunicacao':NAVMAP[v]||v;$$('#nav a, .bnav a').forEach(a=>{if(a.getAttribute('href')==='#'+nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$$('#sheetL a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const inMain=['inicio','alistamento','ponto','recruta','denuncia','mural','efetivo','manual','comunicacao'].includes(nv);if(inMain)$('#bmore').removeAttribute('aria-current');else $('#bmore').setAttribute('aria-current','page');menuOpen(false);sheetOpen(false);window.scrollTo(0,0)}
+function route(){if(location.hash==='#chat'){cmMode='chat';LS.set('cmm','chat');history.replaceState(null,'','#comunicacao')}if(location.hash==='#candidaturas'){efTab='aprov';LS.set('eftab','aprov');history.replaceState(null,'','#efetivo')}const v=showView();if(v==='efetivo'){cdDefault();showEfTab();rAll()}if(v==='comunicacao'){msgEnsure();chEnsure();rMsg(true)}if(v==='perfil'){pfVer='';rPerfil(true)}if(v==='ponto'){rEvMe();rPonto()}if(v==='comando')rPv();if(v==='inicio'&&isEfv())rMil();const nv=v==='mural'&&isEfv()?'comunicacao':NAVMAP[v]||v;$$('#nav a, .bnav a').forEach(a=>{if(a.getAttribute('href')==='#'+nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$$('#sheetL a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const inMain=['inicio','alistamento','ponto','recruta','denuncia','mural','efetivo','manual','comunicacao'].includes(nv);if(inMain)$('#bmore').removeAttribute('aria-current');else $('#bmore').setAttribute('aria-current','page');menuOpen(false);sheetOpen(false);window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();window.__rr=1;rAll();
 }
 </script>

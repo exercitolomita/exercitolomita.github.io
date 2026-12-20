@@ -45,9 +45,9 @@ service cloud.firestore {
     // quem pode registrar no cronograma de cada escopo
     function canAgenda(e) {
       return (e == 'geral' && agendaGeral())
-        || (e == 'reg1' && pat() == 'TEN-GEN' && mySet() in ['SUL', 'TERRA', 'PAPA'])
-        || (e == 'reg2' && pat() == 'TEN-GEN' && mySet() in ['CENTRO', 'NORTE', 'LESTE'])
-        || (e == 'reg3' && pat() == 'TEN-GEN' && mySet() in ['COE', 'GOIE', 'EAGLE'])
+        || (e == 'reg1' && pat() == 'TEN-GEN' && mySet() in ['SUL', 'TERRA', 'PAPA', '1º Regimento'])
+        || (e == 'reg2' && pat() == 'TEN-GEN' && mySet() in ['CENTRO', 'NORTE', 'LESTE', '2º Regimento'])
+        || (e == 'reg3' && pat() == 'TEN-GEN' && mySet() in ['COE', 'GOIE', 'EAGLE', 'Forças Especiais'])
         || (setorValido(e) && pat() == 'MAJ-GEN' && mySet() == e)
         || (isUnit(e) && (agendaGeral() || (pat() == 'MAJ-GEN' && myEq() == e)));
     }
@@ -179,6 +179,42 @@ service cloud.firestore {
     match /presenca/{dia} {
       allow read: if isMilitar();
       allow write: if isComando();
+    }
+    // chamada de cada evento: o comando abre, marca e encerra; todos os militares veem
+    match /chamadas/{id} {
+      allow read: if isMilitar();
+      allow write: if isComando();
+    }
+    // o código da chamada fica separado: só o comando lê
+    match /chamadaCod/{id} {
+      allow read, write: if isComando();
+    }
+    function codDe(ch) { return get(/databases/$(database)/documents/chamadaCod/$(ch)).data; }
+    // o militar confirma a própria presença com o código, enquanto a chamada estiver aberta
+    match /checkins/{id} {
+      allow read: if isComando() || (isMilitar() && resource.data.mid == myMilitar());
+      allow create: if isMilitar() && linked()
+        && request.resource.data.keys().hasOnly(['ch', 'mid', 'data', 'codigo', 'em'])
+        && request.resource.data.mid == myMilitar()
+        && id == request.resource.data.ch + '__' + myMilitar()
+        && exists(/databases/$(database)/documents/chamadaCod/$(request.resource.data.ch))
+        && codDe(request.resource.data.ch).codigo == request.resource.data.codigo
+        && request.time.toMillis() < codDe(request.resource.data.ch).ate;
+      allow delete: if isComando();
+    }
+    // justificativa de falta: o militar envia, o comando aceita ou recusa
+    match /justificativas/{id} {
+      allow read: if isComando() || (isMilitar() && resource.data.mid == myMilitar());
+      allow create: if isMilitar() && linked()
+        && request.resource.data.mid == myMilitar()
+        && id == request.resource.data.ch + '__' + myMilitar()
+        && request.resource.data.status == 'pendente'
+        && request.resource.data.motivo is string && request.resource.data.motivo.size() <= 600
+        && request.resource.data.keys().hasOnly(['ch', 'mid', 'nome', 'setor', 'data', 'titulo', 'hora', 'motivo', 'status', 'em']);
+      allow update: if isComando()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'decididoPor', 'decididoEm'])
+        && request.resource.data.status in ['aceita', 'recusada'];
+      allow delete: if isComando() || (isMilitar() && resource.data.mid == myMilitar() && resource.data.status == 'pendente');
     }
 
     // ---------- Disciplina ----------
